@@ -122,8 +122,12 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .sl.on{opacity:1}
 #hp .sl{animation:none!important}
 .pw{background:radial-gradient(70% 60% at 35% 30%,#fff 0%,#f3f2ee 58%,#e8e6e1 100%)}
-.pf{position:absolute;margin:0;left:50%;top:39%;width:var(--fw,min(30vw,64vh));translate:-50% -50%}
-.pf .hs{position:relative;aspect-ratio:3/2;overflow:hidden;background:#e5e4df}
+.pf{--bw:min(26vw,56vh);--bh:min(40vh,380px);position:absolute;margin:0;left:50%;top:39%;display:flex;flex-direction:column;align-items:center;translate:-50% -50%}
+.pf .lab{align-self:stretch}
+.pf .pr,#hero .hf .pr{width:auto}
+/* a framed slideshow takes the shape of the photo it shows: portrait stays portrait, landscape stays landscape */
+.pf .hs,#hero .hs{position:relative;overflow:hidden;width:min(var(--bw),calc(var(--bh) * var(--r,1.5)));height:min(var(--bh),calc(var(--bw) / var(--r,1.5)));transition:width .9s var(--e),height .9s var(--e)}
+.pf .hs{background:#e5e4df}
 .pf .lab{margin-top:16px;color:#5b5a57}
 #home .lab .t{color:#121212}
 #home .lab b{color:#8a8883}
@@ -190,7 +194,7 @@ body.inpage #cur{display:none}
  .half.mu .lay{transform:translate3d(0,calc(var(--s) * .5%),0)}
  .sm,.bw{transform:translate3d(0,calc((var(--s) - 50) * 1%),0)}
  .sm::before{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px;margin:-.5px 0 0;background:linear-gradient(90deg,transparent,rgba(150,150,150,.55) 25%,rgba(150,150,150,.55) 75%,transparent)}
- .pf{--fw:min(84vw,calc((50vh - 230px) * 1.5),340px);top:calc(25% + 150px);translate:-50% 0}
+ .pf{--bw:calc(min(84vw,340px) - 34px);--bh:max(150px,calc(50vh - 200px));top:calc(25% + 152px);translate:-50% 0}
  .pf .lab{display:none}
  .vin{--vd:min(78vw,calc(50vh - 120px));left:66%;top:calc(50% - 45px)}
  #home .eq{height:14%}
@@ -200,7 +204,7 @@ body.inpage #cur{display:none}
  .half h2{font-size:clamp(40px,11vw,56px)}
  .half h2 .ar{display:block}
  .half .hc p.d,.half .go,.hint{display:none}
- .badge{width:88px}
+ .badge{width:84px;left:calc(100% - var(--g) - 40px)}
  .top .id{display:none}
  .top{justify-content:space-between}
  .top .lang button{color:#8a8883}
@@ -215,10 +219,10 @@ body.inpage #cur{display:none}
    <div class="lay pw">
     <figure class="pf">
      <div class="pr"><div class="hs">
-      <img class="sl on" src="img/22.webp" style="--pos:50% 45%" alt="Person im Schneefall an einem Geländer, von hinten" draggable="false" fetchpriority="high" decoding="async" data-cde="Menschen, Winter" data-cen="People, winter">
-      <img class="sl" src="img/25.webp" style="--pos:50% 34%" alt="Porträt einer Frau in der Altstadt" draggable="false" decoding="async" data-cde="Porträts, Altstadt" data-cen="Portraits, old town">
-      <img class="sl" src="img/14.webp" style="--pos:50% 46%" alt="Nebelmeer im Tal, Alpen am Horizont" draggable="false" decoding="async" data-cde="Nebelmeer, Schweiz" data-cen="Sea of fog, Switzerland">
-      <img class="sl" src="img/20.webp" style="--pos:50% 38%" alt="Zytglogge in der Altstadt von Solothurn bei Nacht" draggable="false" decoding="async" data-cde="Altstadt bei Nacht, Solothurn" data-cen="Old town at night, Solothurn">
+      <img class="sl on" src="img/22.webp" width="1200" height="800" style="--pos:50% 45%" alt="Person im Schneefall an einem Geländer, von hinten" draggable="false" fetchpriority="high" decoding="async" data-cde="Menschen, Winter" data-cen="People, winter">
+      <img class="sl" src="img/25.webp" width="960" height="1707" style="--pos:50% 34%" alt="Porträt einer Frau in der Altstadt" draggable="false" decoding="async" data-cde="Porträts, Altstadt" data-cen="Portraits, old town">
+      <img class="sl" src="img/14.webp" width="960" height="1536" style="--pos:50% 46%" alt="Nebelmeer im Tal, Alpen am Horizont" draggable="false" decoding="async" data-cde="Nebelmeer, Schweiz" data-cen="Sea of fog, Switzerland">
+      <img class="sl" src="img/20.webp" width="960" height="1440" style="--pos:50% 38%" alt="Zytglogge in der Altstadt von Solothurn bei Nacht" draggable="false" decoding="async" data-cde="Altstadt bei Nacht, Solothurn" data-cen="Old town at night, Solothurn">
      </div></div>
      <figcaption class="lab"><b id="hcnt"></b><span class="t" id="hcap"></span><span>Roland Bibaj</span></figcaption>
     </figure>
@@ -337,7 +341,8 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 .hx h1{font-size:clamp(54px,7.4vw,122px);line-height:.92;max-width:9ch}
 .hx .lede{margin-top:22px;font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:34ch}
 .hf{margin:0}
-.hf .hs{position:relative;aspect-ratio:3/2;overflow:hidden;background:#e8e7e3}
+#hero .hf{--bw:min(44vw,620px);--bh:min(62vh,580px);display:grid;justify-content:center}
+#hero .hs{background:#e8e7e3}
 #hero .sl{animation:none!important;transform:none}
 .pc{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:20px}
 .lab{display:grid;gap:4px;font-size:13.5px;line-height:1.35;color:var(--soft)}
@@ -390,7 +395,7 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 .ab li span:first-child{color:var(--mute)}
 .ab li span+span{text-align:right}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
-.card{position:relative;isolation:isolate;min-height:clamp(420px,48vw,620px);overflow:hidden;display:flex;align-items:flex-end;color:#f3f2ee;border:clamp(5px,.6vw,8px) solid #151515;box-shadow:0 26px 40px -22px rgba(0,0,0,.4)}
+.card{position:relative;isolation:isolate;aspect-ratio:3/4;overflow:hidden;display:flex;align-items:flex-end;color:#f3f2ee;border:clamp(5px,.6vw,8px) solid #151515;box-shadow:0 26px 40px -22px rgba(0,0,0,.4)}
 .card>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--o)}
 .card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(4,5,7,.9),rgba(4,5,7,.05) 62%)}
 .card:hover>img{transform:scale(1.05)}
@@ -405,7 +410,7 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 .mi{background:#cfd8de}
 .mi img{width:100%;height:auto;aspect-ratio:2400/1601}
 .ml{padding-top:18px}
-@media (max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}.ab .pr{max-width:280px}.hx{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:440px}}
+@media (max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}.ab .pr{max-width:280px}.hx{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.cards{grid-template-columns:minmax(0,1fr)}#hero .hf{--bw:calc(100vw - 2 * var(--g) - 34px);--bh:min(60vh,520px)}}
 @media (max-width:600px){.hero{padding-top:92px}.hx .acts .btn+.btn{display:none}.wall{--H:min(46vh,420px);--mw:74vw;gap:26px;padding-top:40px}.rh .rc{flex-basis:100%;order:3}.rb{margin-left:auto}.flt{gap:0 20px}.flt sup{display:none}.own .btn{flex:1 1 auto}.lab .t,.wall figcaption span:first-of-type{font-size:17px}}
 </style>
 <section class="page" id="pg-ph" aria-label="Fotografie">
@@ -419,10 +424,10 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
    </div>
    <figure class="hf rv" style="--i:2">
     <div class="pr"><div class="hs">
-     <img class="sl on" src="img/22.webp" style="--pos:50% 45%" alt="" decoding="async">
-     <img class="sl" src="img/25.webp" style="--pos:50% 34%" alt="" decoding="async">
-     <img class="sl" src="img/14.webp" style="--pos:50% 46%" alt="" decoding="async">
-     <img class="sl" src="img/20.webp" style="--pos:50% 38%" alt="" decoding="async">
+     <img class="sl on" src="img/22.webp" width="1200" height="800" style="--pos:50% 45%" alt="" decoding="async">
+     <img class="sl" src="img/25.webp" width="960" height="1707" style="--pos:50% 34%" alt="" decoding="async">
+     <img class="sl" src="img/14.webp" width="960" height="1536" style="--pos:50% 46%" alt="" decoding="async">
+     <img class="sl" src="img/20.webp" width="960" height="1440" style="--pos:50% 38%" alt="" decoding="async">
     </div></div>
     <figcaption class="pc"><span class="lab"><b id="cnt"></b><span class="t" id="cap"></span><span>Roland Bibaj</span></span><span class="ticks" role="group" aria-label="Fotos"><button type="button" aria-label="Foto 1"></button><button type="button" aria-label="Foto 2"></button><button type="button" aria-label="Foto 3"></button><button type="button" aria-label="Foto 4"></button></span></figcaption>
    </figure>
@@ -866,7 +871,7 @@ $$('[data-al-en]').forEach(e=>{e.dataset.alDe=e.getAttribute('aria-label')});
 /* slideshow, shared by the left half and the photo hero */
 const homeSl=$$('#hp .sl'),heroSl=$$('#hero .sl'),ticks=$$('.ticks button');
 let si=0,timer=null;
-function setCap(){const s=homeSl[si],c=lang==='en'?s.dataset.cen:s.dataset.cde,n=(si+1)+' / '+homeSl.length;$('cap').textContent=c;$('cnt').textContent=n;$('hcap').textContent=c;$('hcnt').textContent=n}
+function setCap(){const s=homeSl[si],c=lang==='en'?s.dataset.cen:s.dataset.cde,n=(si+1)+' / '+homeSl.length;$('cap').textContent=c;$('cnt').textContent=n;$('hcap').textContent=c;$('hcnt').textContent=n;const r=(+s.getAttribute('width')||3)/(+s.getAttribute('height')||2);$$('#hp .pf,#hero .hf').forEach(f=>f.style.setProperty('--r',r.toFixed(4)))}
 /* outgoing photo keeps drifting while it fades, so there is no jump; the next one is decoded first */
 const outT=new WeakMap();
 function swap(a,from,to){
