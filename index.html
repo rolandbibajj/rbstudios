@@ -11,6 +11,11 @@
 <meta property="og:description" content="Fotografie und Musik aus einem Studio in Subingen.">
 <meta property="og:url" content="https://rbstudios.ch/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://rbstudios.ch/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_CH">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://rbstudios.ch/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
@@ -21,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"RB Studios","url":"https://rbstudios.ch/","telephone":"+41768349300","email":"info@rbstudios.ch","founder":{"@type":"Person","name":"Roland Bibaj"},"address":{"@type":"PostalAddress","addressLocality":"Subingen","addressRegion":"SO","addressCountry":"CH"},"sameAs":["https://www.instagram.com/rolandbibajj/","https://www.youtube.com/@rolandbeats","https://open.spotify.com/artist/2viWJ5lIPiSjWwtUyqgiTH"]}</script>
 <style>
 /* IDEA one studio, two worlds: a chrome RB seal that splits the screen in two. Left the photographs, right the record. You pull the seam toward the world you want. */
-:root{color-scheme:dark;--bg:#080808;--ink:#f2f2f2;--soft:#b4b4b4;--mute:#8c8c8c;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.28);--deep:#0b0b0b;--chrome:linear-gradient(180deg,#ffffff 0%,#e4e4e4 50%,#bcbcbc 100%);--serif:"Cormorant Garamond",Cormorant,Garamond,"Hoefler Text",Georgia,serif;--sans:Jost,"Futura PT","Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;--g:max(5vw,16px);--e:cubic-bezier(.65,0,.35,1);--o:cubic-bezier(.16,1,.3,1)}
+:root{color-scheme:dark;--bg:#080808;--ink:#f2f2f2;--soft:#b4b4b4;--mute:#8c8c8c;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.28);--deep:#0b0b0b;--chrome:#f2f2f2;--serif:"Cormorant Garamond",Cormorant,Garamond,"Hoefler Text",Georgia,serif;--sans:Jost,"Futura PT","Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;--g:max(5vw,16px);--e:cubic-bezier(.65,0,.35,1);--o:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -40,8 +45,8 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .btn:hover{transform:translateY(-2px);border-color:var(--ink);background:rgba(255,255,255,.08)}
 .btn svg.i{transition:transform .4s var(--o)}
 .btn:hover svg.i{transform:translateX(3px)}
-.btn.ch{background:var(--chrome);color:#070a0e;border-color:transparent;box-shadow:inset 0 1px 0 #fff,0 14px 36px -14px rgba(255,255,255,.22)}
-.btn.ch:hover{background:var(--chrome);box-shadow:inset 0 1px 0 #fff,0 20px 46px -12px rgba(255,255,255,.38)}
+.btn.ch{background:#f2f2f2;color:#0a0a0a;border-color:transparent;box-shadow:0 14px 36px -18px rgba(255,255,255,.25)}
+.btn.ch:hover{background:#fff;box-shadow:0 20px 46px -16px rgba(255,255,255,.35)}
 .btn.ch::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%);transform:translateX(-130%);animation:shine 5s ease-in-out 3.4s infinite}
 .lang{display:flex}
 .lang button{min-width:40px;min-height:44px;padding:0 6px;color:var(--mute);font:500 13px/1 var(--sans)}
@@ -276,7 +281,9 @@ body.inpage #pb{display:block}
 .pn a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .45s var(--o)}
 .pn a[aria-current=page]::after,.pn a:hover::after{transform:scaleX(1)}
 #pb .btn{min-height:44px;padding:0 20px;font-size:14px}
-#fab{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;z-index:39;display:none;min-height:54px;box-shadow:inset 0 1px 0 #fff,0 16px 40px -10px rgba(0,0,0,.8)}
+#fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:39;display:none;width:56px;height:56px;min-height:56px;padding:0;border-radius:50%;box-shadow:0 16px 40px -10px rgba(0,0,0,.8)}
+#fab svg.i{width:22px;height:22px}
+#fab:hover svg.i{transform:none}
 .sec{padding:clamp(76px,10vw,144px) 0;border-top:1px solid var(--line)}
 .sh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(30px,4vw,56px)}
 .sh h2,.cta h2{font-size:clamp(44px,6vw,88px)}
@@ -306,7 +313,7 @@ body.inpage #pb{display:block}
  <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
  <button class="btn ch" type="button" data-book=""><span data-en="Book a session">Termin anfragen</span></button>
 </div></header>
-<button class="btn ch" id="fab" type="button" data-book=""><span data-en="Book a session">Termin anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<button class="btn ch" id="fab" type="button" data-book="" aria-label="Termin anfragen" data-al-en="Book a session"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
 
 <style>
 /* Photography is a white-walled gallery: framed prints with a mat, museum labels, rooms you walk along sideways */
@@ -374,6 +381,14 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 .own p b{color:var(--ink);font-weight:500}
 .own div{display:flex;flex-wrap:wrap;gap:10px}
 .own .btn{min-height:46px}
+.ab{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(36px,6vw,110px);align-items:center}
+.ab .pr{max-width:400px}
+.ab h2{font-size:clamp(44px,6vw,88px)}
+.ab .tx{margin-top:20px;font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:46ch}
+.ab ul{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line)}
+.ab li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ab li span:first-child{color:var(--mute)}
+.ab li span+span{text-align:right}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
 .card{position:relative;isolation:isolate;min-height:clamp(420px,48vw,620px);overflow:hidden;display:flex;align-items:flex-end;color:#f3f2ee;border:clamp(5px,.6vw,8px) solid #151515;box-shadow:0 26px 40px -22px rgba(0,0,0,.4)}
 .card>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--o)}
@@ -390,7 +405,7 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 .mi{background:#cfd8de}
 .mi img{width:100%;height:auto;aspect-ratio:2400/1601}
 .ml{padding-top:18px}
-@media (max-width:860px){.hx{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:440px}}
+@media (max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}.ab .pr{max-width:280px}.hx{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:440px}}
 @media (max-width:600px){.hero{padding-top:92px}.hx .acts .btn+.btn{display:none}.wall{--H:min(46vh,420px);--mw:74vw;gap:26px;padding-top:40px}.rh .rc{flex-basis:100%;order:3}.rb{margin-left:auto}.flt{gap:0 20px}.flt sup{display:none}.own .btn{flex:1 1 auto}.lab .t,.wall figcaption span:first-of-type{font-size:17px}}
 </style>
 <section class="page" id="pg-ph" aria-label="Fotografie">
@@ -427,7 +442,7 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
    <input id="upf" class="vh" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
   </div>
   <nav class="flt" aria-label="Räume" data-al-en="Rooms">
-   <button type="button" class="on" aria-pressed="true" data-cat="now"><span data-en="Latest">Aktuell</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="portraits"><span data-en="People">Menschen</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="nature"><span data-en="Nature">Natur</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="city"><span data-en="City">Stadt</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="cars"><span>Cars</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="products"><span data-en="Products">Produkte</span><sup></sup></button>
+   <button type="button" class="on" aria-pressed="true" data-cat="now"><span data-en="Latest">Aktuell</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="portraits"><span data-en="People">Menschen</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="nature"><span data-en="Nature">Natur</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="city"><span data-en="City">Stadt</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="cars"><span data-en="Cars">Autos</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="products"><span data-en="Products">Produkte</span><sup></sup></button>
   </nav>
  </div>
  <div class="gal" id="gal">
@@ -450,23 +465,31 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
    <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Paarporträt in Florenz"><img loading="lazy" src="img/02.webp" alt="Paarporträt in Florenz" width="1200" height="797" decoding="async"></button><figcaption><span data-en="Couples / Portraits">Paare / Porträts</span><span data-en="Florence">Florenz</span></figcaption></figure>
    <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Smaragdgrüner Bergsee"><img loading="lazy" src="img/05.webp" alt="Smaragdgrüner Bergsee" width="1020" height="1536" decoding="async"></button><figcaption><span data-en="Nature">Natur</span></figcaption></figure>
    <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Abendliche Strassenfotografie in der Schweiz"><img loading="lazy" src="img/01.webp" alt="Abendliche Strassenfotografie in der Schweiz" width="1200" height="801" decoding="async"></button><figcaption><span data-en="City after dark">Stadt bei Nacht</span><span data-en="Switzerland">Schweiz</span></figcaption></figure>
-   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Porträt an einem ruhigen See"><img loading="lazy" src="img/06.webp" alt="Porträt an einem ruhigen See" width="864" height="1536" decoding="async"></button><figcaption><span data-en="Portraits">Porträts</span></figcaption></figure>
-   <figure data-cat="cars"><button class="pr" type="button" aria-label="Foto öffnen: Auto in einer beleuchteten Garage"><img loading="lazy" src="img/04.webp" alt="Auto in einer beleuchteten Garage" width="1200" height="675" decoding="async"></button><figcaption><span>Automotive</span></figcaption></figure>
    <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Fassade in Florenz"><img loading="lazy" src="img/07.webp" alt="Fassade in Florenz" width="960" height="1446" decoding="async"></button><figcaption><span data-en="Architecture">Architektur</span><span data-en="Florence">Florenz</span></figcaption></figure>
    <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Spontanes Gruppenporträt"><img loading="lazy" src="img/08.webp" alt="Spontanes Gruppenporträt" width="960" height="638" decoding="async"></button><figcaption><span data-en="People">Menschen</span></figcaption></figure>
    <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Baum unter dramatischem Himmel"><img loading="lazy" src="img/09.webp" alt="Baum unter dramatischem Himmel" width="960" height="1439" decoding="async"></button><figcaption><span data-en="Landscapes">Landschaften</span></figcaption></figure>
    <figure data-cat="cars"><button class="pr" type="button" aria-label="Foto öffnen: Automotive-Fotografie"><img loading="lazy" src="img/10.webp" alt="Automotive-Fotografie" width="960" height="640" decoding="async"></button><figcaption><span data-en="Cars">Autos</span></figcaption></figure>
-   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Arkaden und Bogengang"><img loading="lazy" src="img/11.webp" alt="Arkaden und Bogengang" width="960" height="1444" decoding="async"></button><figcaption><span>Details</span></figcaption></figure>
    <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Vogel auf einem Ast"><img loading="lazy" src="img/12.webp" alt="Vogel auf einem Ast" width="1200" height="797" decoding="async"></button><figcaption><span data-en="Wildlife">Wildtiere</span></figcaption></figure>
    <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Kurvige Passstrasse von oben"><img loading="lazy" src="img/03.webp" alt="Kurvige Passstrasse von oben" width="960" height="540" decoding="async"></button><figcaption><span data-en="Landscapes">Landschaften</span></figcaption></figure>
  </div>
 </div>
 
+ <div class="sec" id="ueber"><div class="w ab">
+  <figure class="hf"><div class="pr"><img src="img/28.webp" alt="Kameraobjektiv vor schwarzem Hintergrund" width="960" height="1440" loading="lazy" decoding="async"></div><figcaption class="pc"><span class="lab"><b>RB Studios</b><span class="t">Roland Bibaj</span><span data-en="Photographer &amp; producer">Fotograf &amp; Produzent</span></span></figcaption></figure>
+  <div>
+   <p class="kick" data-en="About me">Über mich</p>
+   <h2 data-en="Behind the lens.">Hinter der Linse.</h2>
+   <p class="tx" data-en="I'm Roland Bibaj, photographer and music producer from the Solothurn region. With the camera I capture people, nature, cities and cars; in the studio I produce beats, remixes and recordings. RB Studios brings both together: picture and sound from one hand.">Ich bin Roland Bibaj, Fotograf und Musikproduzent aus der Region Solothurn. Mit der Kamera halte ich Menschen, Natur, Städte und Autos fest, im Studio produziere ich Beats, Remixes und Aufnahmen. Unter RB Studios bringe ich beides zusammen: Bild und Ton aus einer Hand.</p>
+   <p class="tx" data-en="I plan every shoot and every session with you personally, from the first message to the finished picture or track.">Jedes Shooting und jede Session plane ich persönlich mit dir, von der ersten Nachricht bis zum fertigen Bild oder Track.</p>
+   <ul><li><span data-en="Photography">Fotografie</span><span data-en="Portraits, couples, events, cars, nature, products">Porträts, Paare, Events, Autos, Natur, Produkte</span></li><li><span data-en="Music">Musik</span><span data-en="Beats, recording, production">Beats, Aufnahme, Produktion</span></li><li><span>Studio</span><span data-en="Subingen, Solothurn">Subingen, Solothurn</span></li><li><span>Streams</span><span data-en="10M+ across my productions">10M+ über meine Produktionen</span></li></ul>
+  </div>
+ </div></div>
+
  <div class="sec"><div class="w">
   <div class="sh"><h2 data-en="Your shoot.">Dein Shooting.</h2><p data-en="Pick what fits. You get a personal reply to every request.">Wähle, was passt. Jede Anfrage beantworte ich persönlich.</p></div>
   <div class="cards">
-   <article class="card"><img loading="lazy" src="img/06.webp" alt="" width="864" height="1536" style="object-position:50% 30%"><div class="cc"><h3 data-en="Photoshoot / Portrait">Fotoshooting / Porträt</h3><p data-en="Portraits, couples and groups.">Porträts, Paare und Gruppen.</p><button class="btn ch" type="button" data-book="photo"><span data-en="Book a shoot">Shooting anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></article>
-   <article class="card"><img loading="lazy" src="img/08.webp" alt="" width="960" height="638"><div class="cc"><h3>Event / Content</h3><p data-en="Photos and content for events, brands and social media.">Bilder und Content für Events, Marken und Social Media.</p><button class="btn ch" type="button" data-book="event"><span data-en="Enquire about an event">Event anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></article>
+   <article class="card"><img loading="lazy" src="img/25.webp" alt="" width="960" height="1707" style="object-position:50% 28%"><div class="cc"><h3 data-en="Photoshoot / Portrait">Fotoshooting / Porträt</h3><p data-en="Portraits, couples and groups.">Porträts, Paare und Gruppen.</p><button class="btn ch" type="button" data-book="photo"><span data-en="Book a shoot">Shooting anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></article>
+   <article class="card"><img loading="lazy" src="img/24.webp" alt="" width="960" height="1439" style="object-position:50% 24%"><div class="cc"><h3>Event / Content</h3><p data-en="Photos and content for events, brands and social media.">Bilder und Content für Events, Marken und Social Media.</p><button class="btn ch" type="button" data-book="event"><span data-en="Enquire about an event">Event anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></article>
   </div>
  </div></div>
 
@@ -533,7 +556,16 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 .ls svg.i{width:30px;height:30px;transition:transform .5s var(--o)}
 .ls a:hover svg.i{transform:translate(5px,-5px)}
 #pg-mu .sec,#pg-mu .cta{border-color:var(--line)}
-@media (max-width:860px){.mg{grid-template-columns:minmax(0,1fr)}.mcards{grid-template-columns:minmax(0,1fr)}.mh{padding-top:104px}}
+.lsn{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.player{position:relative;min-height:352px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(80% 90% at 18% 22%,#252525,#0d0d0d 70%)}
+.pl0{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;min-height:352px;padding:clamp(22px,3vw,36px)}
+.vin2{position:relative;width:clamp(110px,13vw,168px);aspect-ratio:1}
+.pl0 h3{margin-top:6px;font-size:clamp(28px,3vw,40px)}
+.pl0 .note{margin-top:10px;font-size:14px;color:var(--mute)}
+.pl0 .btn{margin-top:22px}
+.player iframe{display:block;width:100%;height:352px;border:0}
+@media (max-width:520px){.pl0{grid-template-columns:minmax(0,1fr)}.vin2{width:112px}}
+@media (max-width:860px){.lsn{grid-template-columns:minmax(0,1fr)}.mg{grid-template-columns:minmax(0,1fr)}.mcards{grid-template-columns:minmax(0,1fr)}.mh{padding-top:104px}}
 </style>
 <section class="page" id="pg-mu" aria-label="Musik">
  <div class="mh">
@@ -542,7 +574,7 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
    <div>
     <p class="kick rv" style="--i:0" data-en="Music by Roland Bibaj">Musik von Roland Bibaj</p>
     <h1 class="rv" style="--i:1" data-en="From idea to a hit.">Von der Idee zum Hit.</h1>
-    <p class="lede rv" style="--i:2" data-en="Beats, remixes, recording & production. Music is more than a hobby.">Beats, Remixes, Recording &amp; Produktion. Musik ist mehr als ein Hobby.</p>
+    <p class="lede rv" style="--i:2" data-en="Beats, remixes, recording & production. Music is more than a hobby.">Beats, Remixes, Aufnahmen &amp; Produktion. Musik ist mehr als ein Hobby.</p>
     <div class="acts rv" style="--i:3"><button class="btn ch" type="button" data-book="recording"><span data-en="Book a session">Session anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><a class="btn" href="https://open.spotify.com/artist/2viWJ5lIPiSjWwtUyqgiTH" target="_blank" rel="noopener"><span data-en="Listen on Spotify">Auf Spotify hören</span></a></div>
     <div class="stats rv" style="--i:4"><div><b data-n="10">10M+</b><span data-en="Streams across my productions">Streams über meine Produktionen</span></div><div><b data-n="7">7M+</b><span data-en="YouTube views, PËR TY (Remix)">YouTube-Aufrufe, PËR TY (Remix)</span></div></div>
    </div>
@@ -556,18 +588,24 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
  <div class="sec"><div class="w">
   <div class="sh"><h2 data-en="In the studio.">Im Studio.</h2><p data-en="Recording and production in Subingen, from the first idea to the finished track.">Aufnahme und Produktion in Subingen, von der ersten Idee bis zum fertigen Track.</p></div>
   <div class="mcards">
-   <article class="mc"><div class="vis"><div class="wave" data-bars="44"></div></div><h3>Recording / Vocals</h3><p data-en="Vocal recording for your song.">Gesangsaufnahmen für deinen Song.</p><button class="btn ch" type="button" data-book="recording"><span data-en="Book recording">Recording anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></article>
+   <article class="mc"><div class="vis"><div class="wave" data-bars="44"></div></div><h3 data-en="Recording / Vocals">Aufnahme / Gesang</h3><p data-en="Vocal recording for your song.">Gesangsaufnahmen für deinen Song.</p><button class="btn ch" type="button" data-book="recording"><span data-en="Book recording">Aufnahme anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></article>
    <article class="mc"><div class="vis"><div class="pads"></div></div><h3 data-en="Beats / Production">Beats / Produktion</h3><p data-en="Beats, remixes and production.">Beats, Remixes und Produktion.</p><button class="btn ch" type="button" data-book="production"><span data-en="Enquire about a beat">Beat anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></article>
   </div>
  </div></div>
 
  <div class="sec"><div class="w">
-  <div class="sh"><h2 data-en="Have a listen.">Reinhören.</h2><p data-en="My productions on Spotify, YouTube and Instagram.">Meine Produktionen auf Spotify, YouTube und Instagram.</p></div>
+  <div class="sh"><h2 data-en="Have a listen.">Reinhören.</h2><p data-en="Play my productions right here, or open them on Spotify, YouTube and Instagram.">Spiel meine Produktionen direkt hier ab, oder öffne sie auf Spotify, YouTube und Instagram.</p></div>
+  <div class="lsn">
+  <div class="player" id="sp"><div class="pl0">
+   <div class="vin2"><div class="disc"><img src="img/mark-white.svg" alt=""></div><div class="gl"></div></div>
+   <div><p class="kick" data-en="Spotify player">Spotify-Player</p><h3 data-en="My productions, right here.">Meine Produktionen, direkt hier.</h3><p class="note" data-en="The player loads from Spotify when you tap.">Der Player wird erst beim Tippen von Spotify geladen.</p><button class="btn ch" type="button" id="spl"><svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-en="Load player">Player laden</span></button></div>
+  </div></div>
   <ul class="ls">
    <li><a href="https://open.spotify.com/artist/2viWJ5lIPiSjWwtUyqgiTH" target="_blank" rel="noopener"><div><b>Spotify</b><span data-en="All productions">Alle Produktionen</span></div><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
    <li><a href="https://www.youtube.com/@rolandbeats" target="_blank" rel="noopener"><div><b>YouTube</b><span data-en="@rolandbeats · PËR TY (Remix) and more">@rolandbeats · PËR TY (Remix) und mehr</span></div><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
    <li><a href="https://www.instagram.com/rolandbibajj/" target="_blank" rel="noopener"><div><b>Instagram</b><span>@rolandbibajj</span></div><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
   </ul>
+  </div>
  </div></div>
 
  <div class="sec"><div class="w">
@@ -575,7 +613,7 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
   <ol class="steps">
    <li><h3 data-en="Send a request">Anfrage senden</h3><p data-en="Service, preferred date and your idea, via WhatsApp or email.">Service, Wunschtermin und deine Idee, per WhatsApp oder E-Mail.</p></li>
    <li><h3 data-en="Talk about the sound">Sound besprechen</h3><p data-en="References, style and the goal of your song.">Referenzen, Stil und Ziel deines Songs.</p></li>
-   <li><h3>Session</h3><p data-en="Recording or production in the studio in Subingen.">Recording oder Produktion im Studio in Subingen.</p></li>
+   <li><h3>Session</h3><p data-en="Recording or production in the studio in Subingen.">Aufnahme oder Produktion im Studio in Subingen.</p></li>
    <li><h3 data-en="Your track">Dein Track</h3><p data-en="You receive your recording or your beat.">Du bekommst deine Aufnahme oder deinen Beat.</p></li>
   </ol>
  </div></div>
@@ -607,14 +645,14 @@ body.inpage #ft{display:block}
   <div><h4 data-en="Follow">Folgen</h4><a href="https://www.instagram.com/rolandbibajj/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@rolandbeats" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/artist/2viWJ5lIPiSjWwtUyqgiTH" target="_blank" rel="noopener">Spotify</a></div>
   <div><h4 data-en="Pages">Seiten</h4><a href="#start" data-en="Start">Start</a><a href="#fotografie" data-en="Photography">Fotografie</a><a href="#musik" data-en="Music">Musik</a><button type="button" data-book="" data-en="Book a session">Termin anfragen</button></div>
  </div>
- <div class="fb"><span>© <span id="yr">2026</span> RB Studios / Roland Bibaj</span><span>Visual &amp; Sound, Subingen</span><button class="lgn" type="button" id="lgn">Login</button></div>
+ <div class="fb"><span>© <span id="yr">2026</span> RB Studios / Roland Bibaj</span><span>Visual &amp; Sound, Subingen</span><button class="lgn" type="button" id="imp" data-en="Imprint &amp; privacy">Impressum &amp; Datenschutz</button><button class="lgn" type="button" id="lgn">Login</button></div>
 </div></footer>
 
 <style>
-#bk,#us,#lg{position:fixed;inset:0;z-index:120;display:flex;justify-content:flex-end}
-#bk[hidden],#us[hidden],#lg[hidden]{display:none}
-#bk .scrim,#us .scrim,#lg .scrim{position:absolute;inset:0;background:rgba(2,4,8,.66);animation:fadeIn .35s ease both}
-#bk .pnl,#us .pnl,#lg .pnl{position:relative;width:min(560px,100%);height:100%;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#161616,#0b0b0b 40%);border-left:1px solid var(--line);padding:clamp(24px,3.4vw,44px);animation:slideIn .6s var(--o) both;touch-action:pan-y}
+#bk,#us,#lg,#im{position:fixed;inset:0;z-index:120;display:flex;justify-content:flex-end}
+#bk[hidden],#us[hidden],#lg[hidden],#im[hidden]{display:none}
+#bk .scrim,#us .scrim,#lg .scrim,#im .scrim{position:absolute;inset:0;background:rgba(2,4,8,.66);animation:fadeIn .35s ease both}
+#bk .pnl,#us .pnl,#lg .pnl,#im .pnl{position:relative;width:min(560px,100%);height:100%;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#161616,#0b0b0b 40%);border-left:1px solid var(--line);padding:clamp(24px,3.4vw,44px);animation:slideIn .6s var(--o) both;touch-action:pan-y}
 @keyframes slideIn{from{transform:translateX(100%)}}
 @keyframes slideUp{from{transform:translateY(100%)}}
 #bkx,.shx{position:absolute;top:14px;right:14px;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:50%;transition:border-color .2s,rotate .4s var(--o)}
@@ -649,7 +687,7 @@ body.inpage #ft{display:block}
 .ct small{font-size:14px;color:var(--mute)}
 .ct a{overflow-wrap:anywhere}
 .ct a:hover{color:var(--soft)}
-@media (max-width:700px){#bk,#us,#lg{align-items:flex-end}#bk .pnl,#us .pnl,#lg .pnl{height:auto;max-height:94svh;border-left:0;border-top:1px solid var(--line2);border-radius:20px 20px 0 0;animation-name:slideUp;padding-bottom:max(28px,env(safe-area-inset-bottom))}}
+@media (max-width:700px){#bk,#us,#lg,#im{align-items:flex-end}#bk .pnl,#us .pnl,#lg .pnl,#im .pnl{height:auto;max-height:94svh;border-left:0;border-top:1px solid var(--line2);border-radius:20px 20px 0 0;animation-name:slideUp;padding-bottom:max(28px,env(safe-area-inset-bottom))}}
 @media (max-width:440px){.svcs{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="bk" role="dialog" aria-modal="true" aria-labelledby="bkt" hidden>
@@ -663,7 +701,7 @@ body.inpage #ft{display:block}
    <div class="svcs" role="radiogroup" aria-labelledby="svl">
     <label class="chip"><input type="radio" name="svc" value="photo"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-en="Photoshoot / Portrait">Fotoshooting / Porträt</span></label>
     <label class="chip"><input type="radio" name="svc" value="event"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg><span>Event / Content</span></label>
-    <label class="chip"><input type="radio" name="svc" value="recording"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Recording / Vocals</span></label>
+    <label class="chip"><input type="radio" name="svc" value="recording"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-en="Recording / Vocals">Aufnahme / Gesang</span></label>
     <label class="chip"><input type="radio" name="svc" value="production"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M5 7V4M12 20v-5M12 11V4M19 20v-3M19 13V4M3 9h4M10 13h4M17 15h4"/></svg><span data-en="Beats / Production">Beats / Produktion</span></label>
     <label class="chip x"><input type="radio" name="svc" value="other"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-en="Other request">Andere Anfrage</span></label>
    </div>
@@ -693,6 +731,11 @@ body.inpage #ft{display:block}
 .lgn{min-height:44px;margin:-12px 0;color:var(--mute);font-size:13.5px;text-decoration:underline;text-underline-offset:5px}
 .lgn:hover{color:var(--ink)}
 #lg .pnl{width:min(460px,100%)}
+.legal{display:grid;gap:14px;margin-top:22px;font-size:15px;line-height:1.55;color:var(--soft)}
+.legal h3{margin-top:14px;font-size:32px;color:var(--ink)}
+.legal b{color:var(--ink);font-weight:500}
+.legal a{text-decoration:underline;text-underline-offset:3px}
+.fb .lgn+.lgn{margin-left:-10px}
 .ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
 .ul li{display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
 .ul img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#121212}
@@ -722,6 +765,26 @@ body.inpage #ft{display:block}
    <div class="fa"><button class="btn ch" type="submit"><span data-en="Log in">Anmelden</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
    <p class="status" id="ls" role="status" aria-live="polite"></p>
   </form>
+ </div>
+</div>
+<div id="im" role="dialog" aria-modal="true" aria-labelledby="imt" hidden>
+ <div class="scrim" data-x></div>
+ <div class="pnl">
+  <button class="shx" type="button" data-x aria-label="Schliessen" data-al-en="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="imt">Impressum</h2>
+  <div class="legal">
+   <p><b>RB Studios</b><br>Roland Bibaj<br>Subingen, Kanton Solothurn<br>Schweiz</p>
+   <p>Telefon: <a href="tel:+41768349300">+41 76 834 93 00</a><br>E-Mail: <a href="mailto:info@rbstudios.ch">info@rbstudios.ch</a></p>
+   <h3>Datenschutz</h3>
+   <p>Verantwortlich für diese Website ist Roland Bibaj (Kontakt oben). Personendaten bearbeite ich nach dem Schweizer Datenschutzgesetz (DSG).</p>
+   <p><b>Hosting.</b> Die Website liegt bei GitHub Pages (GitHub, Inc., USA). Beim Aufruf werden technisch nötige Daten wie deine IP-Adresse und die Uhrzeit verarbeitet.</p>
+   <p><b>Schriften.</b> Die Schriften werden von Google Fonts (Google, USA) geladen. Dabei wird deine IP-Adresse an Google übermittelt.</p>
+   <p><b>Spotify-Player.</b> Der Player auf der Musikseite wird erst geladen, wenn du ihn antippst. Ab dann gelten die Datenschutzbestimmungen von Spotify.</p>
+   <p><b>Anfragen.</b> Wenn du mir per WhatsApp (Meta) oder E-Mail schreibst, verwende ich deine Angaben nur, um deine Anfrage zu beantworten. Das Anfrageformular auf der Website speichert selbst nichts.</p>
+   <p><b>Cookies.</b> Die Website setzt keine Cookies. Im Browser wird nur deine Sprachwahl gespeichert.</p>
+   <p><b>Deine Rechte.</b> Du kannst jederzeit Auskunft, Berichtigung oder Löschung deiner Daten verlangen: <a href="mailto:info@rbstudios.ch">info@rbstudios.ch</a></p>
+   <p class="note">Stand: Dezember 2026</p>
+  </div>
  </div>
 </div>
 <div id="us" role="dialog" aria-modal="true" aria-labelledby="ust" hidden>
@@ -777,7 +840,7 @@ $$('.pads').forEach(el=>{el.innerHTML=pat.map(r=>[...r].map((v,c)=>'<i class="'+
 /* MODE 'claude': saves through Claude. MODE 'server': on rbstudios.ch, api.php does the login and keeps the photos in /uploads */
 const MODE='static';
 document.getElementById('lgn').hidden=true;
-const CATS={portraits:['Menschen','People'],nature:['Natur','Nature'],city:['Stadt','City'],cars:['Cars','Cars'],products:['Produkte','Products']};
+const CATS={portraits:['Menschen','People'],nature:['Natur','Nature'],city:['Stadt','City'],cars:['Autos','Cars'],products:['Produkte','Products']};
 let UP=[];
 try{const a=MODE==='server'?window.RB_UP:JSON.parse($('updata').textContent||'[]');if(Array.isArray(a))UP=a.filter(p=>p&&typeof p.id==='string'&&/^[\w.-]{1,128}$/.test(p.id)&&p.id.indexOf('..')<0)}catch(e){}
 const SRC=id=>(MODE==='server'?'uploads/':'/_blob/')+id;
@@ -913,7 +976,7 @@ if(FINE){
 
 /* swipe back to the start from a page */
 let ts=null;
-addEventListener('touchstart',e=>{if(view==='start'||busy||!$('lb').hidden||!$('bk').hidden||!$('us').hidden||!$('lg').hidden||e.touches.length>1||e.target.closest('input,textarea,.flt,.ticks,.wall'))return;const t=e.touches[0];ts={x:t.clientX,y:t.clientY,t:Date.now()}},{passive:true});
+addEventListener('touchstart',e=>{if(view==='start'||busy||!$('lb').hidden||!$('bk').hidden||!$('us').hidden||!$('lg').hidden||!$('im').hidden||e.touches.length>1||e.target.closest('input,textarea,.flt,.ticks,.wall'))return;const t=e.touches[0];ts={x:t.clientX,y:t.clientY,t:Date.now()}},{passive:true});
 addEventListener('touchend',e=>{
  if(!ts)return;const t=e.changedTouches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y,dt=Date.now()-ts.t;ts=null;
  if(dt>700||Math.abs(dx)<90||Math.abs(dx)<Math.abs(dy)*2.2)return;
@@ -934,7 +997,7 @@ if(FINE&&!RM){
 /* gallery and lightbox */
 const gal=$('gal'),cards=$$('#gal figure'),fb=$$('.flt button');
 /* the exhibition: the newest works hang in "Aktuell", the rest in one room per subject; each wall scrolls sideways */
-const NEW=6,ROOMS=[['now','Aktuell','Latest'],['portraits','Menschen','People'],['nature','Natur','Nature'],['city','Stadt','City'],['cars','Cars','Cars'],['products','Produkte','Products']],ROM=['I','II','III','IV','V','VI'];
+const NEW=6,ROOMS=[['now','Aktuell','Latest'],['portraits','Menschen','People'],['nature','Natur','Nature'],['city','Stadt','City'],['cars','Autos','Cars'],['products','Produkte','Products']],ROM=['I','II','III','IV','V','VI'];
 let vis=[];
 const mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
 const txt=(e,de,en)=>{e.dataset.de=de;e.dataset.en=en;e.textContent=lang==='en'?en:de;return e};
@@ -1013,6 +1076,7 @@ document.addEventListener('keydown',e=>{
  if(!lb.hidden){if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')lbShow(li-1);if(e.key==='ArrowRight')lbShow(li+1);return}
  if(!bk.hidden){if(e.key==='Escape')closeBook();return}
  if(!$('lg').hidden){if(e.key==='Escape')closeSh($('lg'));return}
+ if(!$('im').hidden){if(e.key==='Escape')closeSh($('im'));return}
  if(!$('us').hidden){if(e.key==='Escape'&&!busyUp)closeSh($('us'));return}
  if(view==='start'&&!busy&&!e.target.closest('input,textarea')){if(e.key==='ArrowLeft')location.hash='fotografie';if(e.key==='ArrowRight')location.hash='musik'}
 });
@@ -1062,8 +1126,13 @@ function capsP(){
  return caps;
 }
 function openSh(el,f){shBack=document.activeElement;el.hidden=false;body.classList.add('sheet');setTimeout(()=>{if(f)f.focus()},60)}
-function closeSh(el){if(el.hidden)return;el.hidden=true;if(lb.hidden&&bk.hidden)body.classList.remove('sheet');if(shBack&&shBack.focus)shBack.focus()}
+function closeSh(el){if(el.hidden)return;el.hidden=true;if(lb.hidden&&bk.hidden&&$('im').hidden&&$('us').hidden&&$('lg').hidden)body.classList.remove('sheet');if(shBack&&shBack.focus)shBack.focus()}
 $$('[data-x]',lg).forEach(b=>b.addEventListener('click',()=>closeSh(lg)));
+const im=$('im');
+$$('[data-x]',im).forEach(b=>b.addEventListener('click',()=>closeSh(im)));
+$('imp').addEventListener('click',()=>openSh(im,im.querySelector('.shx')));
+/* Spotify player: loads only when tapped */
+$('spl').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/artist/2viWJ5lIPiSjWwtUyqgiTH?utm_source=generator&theme=0';f.title='Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';$('sp').replaceChildren(f)});
 $$('[data-x]',us).forEach(b=>b.addEventListener('click',()=>{if(!busyUp)closeSh(us)}));
 async function hash(u,p){
  const enc=new TextEncoder(),k=await crypto.subtle.importKey('raw',enc.encode(u+':'+p),'PBKDF2',false,['deriveBits']);
