@@ -97,91 +97,132 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <button id="skip" type="button" data-en="Skip">Überspringen</button>
 
 <style>
-/* The split is a mask reveal: each half slides, its inside slides back, so only transforms move (GPU, no relayout). --s is the seam in vw. */
-#home{position:fixed;inset:0;z-index:20;--s:50;overflow:hidden;background:var(--bg);touch-action:none;-webkit-user-select:none;user-select:none;transition:opacity .6s ease}
+/* Start: two rooms. Left (on top on phones) the bright gallery with a framed print, right (below) the dark studio with a spinning record.
+   Each half is a mask: the half slides, its inside slides back, so only transforms move. --s is the seam in % of the screen. */
+#home{position:fixed;inset:0;z-index:20;--s:50;overflow:hidden;background:#0b0b0b;touch-action:none;-webkit-user-select:none;user-select:none;transition:opacity .6s ease}
 #home.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s .6s}
 #home.off *:not(.sl){animation-play-state:paused!important}
-.half,.half .in,.lay{position:absolute;inset:0}
+.half,.half .in,.lay,.sm,.bw{position:absolute;inset:0}
 .half{overflow:hidden;-webkit-tap-highlight-color:transparent}
-.half,.half .in,.lay,.sm,.badge,.hint{transition:transform 1s var(--e);will-change:transform}
-.half.ph{transform:translate3d(calc((var(--s) - 100) * 1vw),0,0)}
-.half.ph .in{transform:translate3d(calc((100 - var(--s)) * 1vw),0,0)}
-.half.ph .lay{transform:translate3d(calc((var(--s) - 100) * .5vw),0,0)}
-.half.mu{transform:translate3d(calc(var(--s) * 1vw),0,0)}
-.half.mu .in{transform:translate3d(calc(var(--s) * -1vw),0,0)}
-.half.mu .lay{transform:translate3d(calc(var(--s) * .5vw),0,0)}
-#home.drag .half,#home.drag .in,#home.drag .lay,#home.drag .sm,#home.drag .badge,#home.drag .hint{transition:none}
+.half,.half .in,.lay,.sm,.bw{transition:transform 1s var(--e);will-change:transform}
+.half.ph{transform:translate3d(calc((var(--s) - 100) * 1%),0,0)}
+.half.ph .in{transform:translate3d(calc((100 - var(--s)) * 1%),0,0)}
+.half.ph .lay{transform:translate3d(calc((var(--s) - 100) * .5%),0,0)}
+.half.mu{transform:translate3d(calc(var(--s) * 1%),0,0)}
+.half.mu .in{transform:translate3d(calc(var(--s) * -1%),0,0)}
+.half.mu .lay{transform:translate3d(calc(var(--s) * .5%),0,0)}
+.sm,.bw{pointer-events:none;transform:translate3d(calc((var(--s) - 50) * 1%),0,0)}
+#home.drag .half,#home.drag .in,#home.drag .lay,#home.drag .sm,#home.drag .bw{transition:none}
 .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);opacity:0;transition:opacity 1.6s ease;backface-visibility:hidden}
-.sl.on,.sl.out{animation:kb 9s linear both}
 .sl.on{opacity:1}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
-.half .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,5,9,.85),rgba(3,5,9,.08) 55%,rgba(3,5,9,.4))}
-.mbg{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 38%,#2c2c2c 0%,#141414 42%,#060606 100%)}
-.vin{position:absolute;left:50%;top:40%;width:min(74vh,62vw);aspect-ratio:1;translate:-50% -50%}
+#hp .sl{animation:none!important}
+.pw{background:radial-gradient(70% 60% at 35% 30%,#fff 0%,#f3f2ee 58%,#e8e6e1 100%)}
+.pf{position:absolute;margin:0;left:50%;top:39%;width:var(--fw,min(30vw,64vh));translate:-50% -50%}
+.pf .hs{position:relative;aspect-ratio:3/2;overflow:hidden;background:#e5e4df}
+.pf .lab{margin-top:16px;color:#5b5a57}
+#home .lab .t{color:#121212}
+#home .lab b{color:#8a8883}
+.mbg{position:absolute;inset:0;background:radial-gradient(55% 50% at 50% 40%,#2a2a2a 0%,#121212 48%,#060606 100%)}
+.vin{position:absolute;left:50%;top:41%;width:var(--vd,min(56vh,32vw));aspect-ratio:1;translate:-50% -50%}
 .disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#0b0b0b 0 1.4px,#191919 1.4px 2.8px);box-shadow:0 40px 90px -30px #000,inset 0 0 0 6px #090909;animation:spin 5s linear infinite;will-change:transform}
 .disc img{position:absolute;left:33%;top:33%;width:34%;height:34%;box-sizing:border-box;padding:3.5%;border-radius:50%;background:#0c0c0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .disc::after{content:"";position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#030303}
 .gl{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,transparent 0 5%,rgba(255,255,255,.16) 11%,transparent 19% 55%,rgba(255,255,255,.1) 61%,transparent 69%);pointer-events:none}
 .eq{position:absolute;left:0;right:0;bottom:0;height:30%;display:flex;align-items:flex-end;gap:clamp(2px,.35vw,5px);padding:0 var(--g);pointer-events:none}
 .eq i{flex:1;height:100%;border-radius:2px 2px 0 0;background:linear-gradient(to top,rgba(255,255,255,0),rgba(255,255,255,.38));transform-origin:bottom;animation:eq var(--t,1s) ease-in-out var(--d,0s) infinite alternate}
-.half .hc{position:absolute;left:var(--g);bottom:clamp(30px,8vh,84px);width:calc(50vw - 2 * var(--g));display:flex;flex-direction:column;align-items:flex-start;gap:16px;text-shadow:0 2px 28px rgba(0,0,0,.5);transition:opacity .4s ease}
-.half.mu .hc{left:auto;right:var(--g);align-items:flex-end;text-align:right}
-.half h2{font-size:clamp(58px,9vw,150px);line-height:.88}
-.half .hc p{color:#dedede;max-width:25ch;font-size:17px;line-height:1.45}
-.go{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:15px;background:rgba(5,8,13,.3);text-shadow:none;transition:background .35s,color .35s,gap .35s var(--o),border-color .35s}
-.half:hover .go,.half:focus-visible .go{background:#fff;color:#080808;border-color:#fff;gap:14px}
-.sm{position:absolute;top:0;bottom:0;left:0;width:1px;transform:translate3d(calc(var(--s) * 1vw - .5px),0,0);background:linear-gradient(transparent,rgba(255,255,255,.75) 22%,rgba(255,255,255,.75) 78%,transparent);pointer-events:none}
-.badge{position:absolute;left:0;top:50%;width:clamp(108px,13vw,170px);aspect-ratio:1;transform:translate3d(calc(var(--s) * 1vw - 50%),-50%,0);pointer-events:none}
-.badge::before{content:"";position:absolute;inset:3%;border-radius:50%;background:rgba(4,7,12,.72);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 60px -16px rgba(0,0,0,.9)}
+#home .eq{height:16%;opacity:.28}
+.half .hc{position:absolute;left:var(--g);bottom:clamp(30px,7vh,72px);width:calc(50% - 2 * var(--g));display:flex;flex-direction:column;align-items:flex-start;gap:14px;transition:opacity .4s ease}
+.half.ph .hc{color:#121212}
+.half.mu .hc{left:auto;right:var(--g);align-items:flex-end;text-align:right;color:#f2f2f2}
+.half .rk{font-size:14px;color:#8a8883}
+.half.mu .rk{color:#9a9a9a}
+.half h2{display:flex;align-items:center;gap:.25em;font-size:clamp(54px,7vw,118px);line-height:.92}
+.half h2 .ar{display:none;width:.42em;height:.42em;stroke-width:1.3}
+.half .hc p.d{max-width:26ch;font-size:17px;line-height:1.45;color:#5b5a57}
+.half.mu .hc p.d{color:#cfcfcf}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-size:15px;transition:background .35s,color .35s,gap .35s var(--o),border-color .35s}
+.half.ph .go{border:1px solid rgba(18,18,18,.35);color:#121212}
+.half.mu .go{border:1px solid rgba(255,255,255,.4);color:#f2f2f2}
+.half.ph:hover .go,.half.ph:focus-visible .go{background:#121212;color:#f3f2ee;border-color:#121212;gap:14px}
+.half.mu:hover .go,.half.mu:focus-visible .go{background:#fff;color:#080808;border-color:#fff;gap:14px}
+.sm::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:linear-gradient(transparent,rgba(150,150,150,.55) 25%,rgba(150,150,150,.55) 75%,transparent)}
+.badge{position:absolute;left:50%;top:50%;width:clamp(104px,11vw,150px);aspect-ratio:1;translate:-50% -50%}
+.badge::before{content:"";position:absolute;inset:3%;border-radius:50%;background:rgba(10,10,10,.86);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 60px -16px rgba(0,0,0,.7)}
 .badge>img{position:absolute;inset:21%;width:58%;height:58%}
 .badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 28s linear infinite}
 .badge text{fill:#e8e8e8;font:500 15px var(--sans)}
-.top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:14px;padding:14px var(--g);transition:opacity .4s}
-.top .id{margin-right:auto;font-size:14px;line-height:1.35;color:var(--soft)}
-.top .id b{display:block;color:var(--ink);font-weight:500;font-size:15px}
-.top .btn{min-height:44px;padding:0 20px;font-size:14px}
-.hint{position:absolute;left:0;top:calc(50% + clamp(54px,6.5vw,85px) + 16px);transform:translate3d(calc(var(--s) * 1vw - 50%),0,0);display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:14px;color:#e4e4e4;text-shadow:0 1px 14px rgba(0,0,0,.7);pointer-events:none}
+.hint{position:absolute;left:50%;top:calc(50% + clamp(52px,5.5vw,75px) + 16px);translate:-50% 0;display:flex;align-items:center;gap:10px;white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgba(10,10,10,.78);font-size:13.5px;color:#e8e8e8}
 .hint b{font-weight:400;display:inline-block;animation:nl 1.8s ease-in-out infinite}
 .hint b+span+b{animation-name:nr}
 @keyframes nl{50%{transform:translateX(-5px)}}
 @keyframes nr{50%{transform:translateX(5px)}}
-.badge,.sm,.hint{transition:transform 1s var(--e),opacity .4s ease}
+.badge,.hint,.sm::before{transition:opacity .4s ease}
+.top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:14px;padding:14px var(--g);transition:opacity .4s}
+.top .id{margin-right:auto;font-size:14px;line-height:1.35;color:#5b5a57}
+.top .id b{display:block;color:#121212;font-weight:500;font-size:15px}
+.top .btn{min-height:44px;padding:0 20px;font-size:14px}
 #home.exp .hc,#home.exp .badge,#home.exp .sm,#home.exp .hint,#home.exp .top{opacity:0}
-body:not(.ready) #home .hc>*,body:not(.ready) #home .badge,body:not(.ready) #home .hint,body:not(.ready) #home .top{opacity:0}
+body:not(.ready) #home .hc>*,body:not(.ready) #home .badge,body:not(.ready) #home .hint,body:not(.ready) #home .top,body:not(.ready) #home .pf,body:not(.ready) #home .vin{opacity:0}
 body.ready #home .hc>*{animation:rise 1.2s var(--o) both;animation-delay:calc(.25s + var(--i,0) * .1s)}
+body.ready #home .pf,body.ready #home .vin{animation:hang 1.4s var(--o) .05s both}
+@keyframes hang{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 body.ready #home .badge{animation:pop 1.2s var(--o) .1s both}
 body.ready #home .hint,body.ready #home .top{animation:fadeIn 1.2s ease .8s both}
 @keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
-#cur{position:fixed;left:0;top:0;z-index:150;width:16px;height:16px;margin:-8px 0 0 -8px;border:1px solid rgba(255,255,255,.85);border-radius:50%;pointer-events:none;display:grid;place-items:center;font-size:14px;font-weight:500;color:#05080d;opacity:0;will-change:transform;transition:width .45s var(--o),height .45s var(--o),margin .45s var(--o),background .3s,opacity .3s}
+#cur{position:fixed;left:0;top:0;z-index:150;width:16px;height:16px;margin:-8px 0 0 -8px;border:1px solid #fff;border-radius:50%;pointer-events:none;display:grid;place-items:center;font-size:14px;font-weight:500;color:#000;opacity:0;mix-blend-mode:difference;will-change:transform;transition:width .45s var(--o),height .45s var(--o),margin .45s var(--o),background .3s,opacity .3s}
 #cur.on{opacity:1}
 #cur.big{width:96px;height:96px;margin:-48px 0 0 -48px;background:#fff;border-color:#fff}
 #cur span{opacity:0;transition:opacity .2s}
 #cur.big span{opacity:1}
 body.inpage #cur{display:none}
-@media (max-width:640px){
- .half h2{writing-mode:vertical-rl;rotate:180deg;font-size:clamp(56px,17vw,82px);line-height:.95}
- .half .hc{gap:12px}
- .half .hc p{font-size:14px;max-width:100%}
- .go{min-height:44px;padding:0 14px;font-size:14px}
+/* phones and tall screens: the rooms sit one above the other */
+@media (max-aspect-ratio:4/5){
+ .half.ph{transform:translate3d(0,calc((var(--s) - 100) * 1%),0)}
+ .half.ph .in{transform:translate3d(0,calc((100 - var(--s)) * 1%),0)}
+ .half.ph .lay{transform:translate3d(0,calc((var(--s) - 100) * .5%),0)}
+ .half.mu{transform:translate3d(0,calc(var(--s) * 1%),0)}
+ .half.mu .in{transform:translate3d(0,calc(var(--s) * -1%),0)}
+ .half.mu .lay{transform:translate3d(0,calc(var(--s) * .5%),0)}
+ .sm,.bw{transform:translate3d(0,calc((var(--s) - 50) * 1%),0)}
+ .sm::before{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px;margin:-.5px 0 0;background:linear-gradient(90deg,transparent,rgba(150,150,150,.55) 25%,rgba(150,150,150,.55) 75%,transparent)}
+ .pf{--fw:min(84vw,calc((50vh - 230px) * 1.5),340px);top:calc(25% + 150px);translate:-50% 0}
+ .pf .lab{display:none}
+ .vin{--vd:min(78vw,calc(50vh - 120px));left:66%;top:calc(50% - 45px)}
+ #home .eq{height:14%}
+ .half .hc{width:auto;gap:4px}
+ .half.ph .hc{top:clamp(70px,9vh,84px);bottom:auto}
+ .half.mu .hc{left:var(--g);right:auto;bottom:26px;align-items:flex-start;text-align:left}
+ .half h2{font-size:clamp(40px,11vw,56px)}
+ .half h2 .ar{display:block}
+ .half .hc p.d,.half .go,.hint{display:none}
+ .badge{width:88px}
  .top .id{display:none}
  .top{justify-content:space-between}
- .eq{height:24%}
+ .top .lang button{color:#8a8883}
+ .top .lang button[aria-pressed=true]{color:#121212}
+ .top .btn.ch{background:#121212;color:#f3f2ee;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+ .top .btn.ch::after{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%)}
 }
 </style>
 <main id="home">
  <a class="half ph" id="hp" href="#fotografie" draggable="false" aria-label="Fotografie öffnen" data-al-en="Open photography">
   <div class="in">
-   <div class="lay hs">
-    <img class="sl on" src="img/01.webp" style="--pos:50% 50%" alt="Abendliche Strassenfotografie in der Schweiz" draggable="false" fetchpriority="high" decoding="async" data-cde="Stadt bei Nacht, Schweiz" data-cen="City after dark, Switzerland">
-    <img class="sl" src="img/02.webp" style="--pos:68% 50%" alt="Paarporträt in Florenz" draggable="false" decoding="async" data-cde="Paare, Florenz" data-cen="Couples, Florence">
-    <img class="sl" src="img/03.webp" style="--pos:52% 50%" alt="Kurvige Passstrasse von oben" draggable="false" decoding="async" data-cde="Landschaften" data-cen="Landscapes">
-    <img class="sl" src="img/04.webp" style="--pos:32% 50%" alt="Auto in einer beleuchteten Garage" draggable="false" decoding="async" data-cde="Automotive" data-cen="Automotive">
+   <div class="lay pw">
+    <figure class="pf">
+     <div class="pr"><div class="hs">
+      <img class="sl on" src="img/22.webp" style="--pos:50% 45%" alt="Person im Schneefall an einem Geländer, von hinten" draggable="false" fetchpriority="high" decoding="async" data-cde="Menschen, Winter" data-cen="People, winter">
+      <img class="sl" src="img/25.webp" style="--pos:50% 34%" alt="Porträt einer Frau in der Altstadt" draggable="false" decoding="async" data-cde="Porträts, Altstadt" data-cen="Portraits, old town">
+      <img class="sl" src="img/14.webp" style="--pos:50% 46%" alt="Nebelmeer im Tal, Alpen am Horizont" draggable="false" decoding="async" data-cde="Nebelmeer, Schweiz" data-cen="Sea of fog, Switzerland">
+      <img class="sl" src="img/20.webp" style="--pos:50% 38%" alt="Zytglogge in der Altstadt von Solothurn bei Nacht" draggable="false" decoding="async" data-cde="Altstadt bei Nacht, Solothurn" data-cen="Old town at night, Solothurn">
+     </div></div>
+     <figcaption class="lab"><b id="hcnt"></b><span class="t" id="hcap"></span><span>Roland Bibaj</span></figcaption>
+    </figure>
    </div>
-   <div class="shade"></div>
    <div class="hc">
-    <h2 style="--i:0" data-en="Photography">Fotografie</h2>
-    <p style="--i:1" data-en="Portraits, couples, events, cars and nature.">Porträts, Paare, Events, Autos und Natur.</p>
-    <span class="go" style="--i:2"><svg class="i" viewBox="0 0 24 24" style="rotate:180deg"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><span data-en="View">Ansehen</span></span>
+    <p class="rk" style="--i:0" data-en="The exhibition">Die Ausstellung</p>
+    <h2 style="--i:1"><span data-en="Photography">Fotografie</span><svg class="i ar" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h2>
+    <p class="d" style="--i:2" data-en="Portraits, couples, events, cars and nature.">Porträts, Paare, Events, Autos und Natur.</p>
+    <span class="go" style="--i:3"><span data-en="Enter the exhibition">Ausstellung betreten</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
    </div>
   </div>
  </a>
@@ -193,18 +234,21 @@ body.inpage #cur{display:none}
     <div class="eq" data-bars="40"></div>
    </div>
    <div class="hc">
-    <h2 style="--i:0" data-en="Music">Musik</h2>
-    <p style="--i:1" data-en="Beats, recording and production. 10M+ streams.">Beats, Recording und Produktion. 10M+ Streams.</p>
-    <span class="go" style="--i:2"><span data-en="Listen">Reinhören</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+    <p class="rk" style="--i:0" data-en="The studio">Das Studio</p>
+    <h2 style="--i:1"><span data-en="Music">Musik</span><svg class="i ar" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h2>
+    <p class="d" style="--i:2" data-en="Beats, recording and production. 10M+ streams.">Beats, Recording und Produktion. 10M+ Streams.</p>
+    <span class="go" style="--i:3"><span data-en="Enter the studio">Studio betreten</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
    </div>
   </div>
  </a>
  <span class="sm"></span>
- <div class="badge" aria-hidden="true">
-  <svg viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#cp" textLength="496" lengthAdjust="spacing">Visual &amp; Sound · by Roland Bibaj · RB Studios ·</textPath></text></svg>
-  <img src="img/mark-white.svg" alt="" draggable="false">
+ <div class="bw">
+  <div class="badge" aria-hidden="true">
+   <svg viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#cp" textLength="496" lengthAdjust="spacing">Visual &amp; Sound · by Roland Bibaj · RB Studios ·</textPath></text></svg>
+   <img src="img/mark-white.svg" alt="" draggable="false">
+  </div>
+  <p class="hint" aria-hidden="true"><b>←</b><span data-en="Swipe or tap">Wische oder tippe</span><b>→</b></p>
  </div>
- <p class="hint" aria-hidden="true"><b>←</b><span data-en="Swipe or tap">Wische oder tippe</span><b>→</b></p>
  <header class="top">
   <p class="id"><b>RB Studios</b><span data-en="Subingen, Solothurn">Subingen, Solothurn</span></p>
   <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
@@ -360,10 +404,10 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
    </div>
    <figure class="hf rv" style="--i:2">
     <div class="pr"><div class="hs">
-     <img class="sl on" src="img/01.webp" style="--pos:50% 50%" alt="" decoding="async">
-     <img class="sl" src="img/02.webp" style="--pos:68% 50%" alt="" decoding="async">
-     <img class="sl" src="img/03.webp" style="--pos:52% 50%" alt="" decoding="async">
-     <img class="sl" src="img/04.webp" style="--pos:32% 50%" alt="" decoding="async">
+     <img class="sl on" src="img/22.webp" style="--pos:50% 45%" alt="" decoding="async">
+     <img class="sl" src="img/25.webp" style="--pos:50% 34%" alt="" decoding="async">
+     <img class="sl" src="img/14.webp" style="--pos:50% 46%" alt="" decoding="async">
+     <img class="sl" src="img/20.webp" style="--pos:50% 38%" alt="" decoding="async">
     </div></div>
     <figcaption class="pc"><span class="lab"><b id="cnt"></b><span class="t" id="cap"></span><span>Roland Bibaj</span></span><span class="ticks" role="group" aria-label="Fotos"><button type="button" aria-label="Foto 1"></button><button type="button" aria-label="Foto 2"></button><button type="button" aria-label="Foto 3"></button><button type="button" aria-label="Foto 4"></button></span></figcaption>
    </figure>
@@ -759,7 +803,7 @@ $$('[data-al-en]').forEach(e=>{e.dataset.alDe=e.getAttribute('aria-label')});
 /* slideshow, shared by the left half and the photo hero */
 const homeSl=$$('#hp .sl'),heroSl=$$('#hero .sl'),ticks=$$('.ticks button');
 let si=0,timer=null;
-function setCap(){const s=homeSl[si];$('cap').textContent=lang==='en'?s.dataset.cen:s.dataset.cde;$('cnt').textContent=(si+1)+' / '+homeSl.length}
+function setCap(){const s=homeSl[si],c=lang==='en'?s.dataset.cen:s.dataset.cde,n=(si+1)+' / '+homeSl.length;$('cap').textContent=c;$('cnt').textContent=n;$('hcap').textContent=c;$('hcnt').textContent=n}
 /* outgoing photo keeps drifting while it fades, so there is no jump; the next one is decoded first */
 const outT=new WeakMap();
 function swap(a,from,to){
@@ -841,20 +885,22 @@ $$('[data-to]').forEach(b=>b.addEventListener('click',()=>{const t=$(b.dataset.t
 /* drag the seam on the start screen: pull right for photography, left for music */
 let d=null,noClick=0;
 const reset=()=>{if(view==='start'&&!busy)seam(50)};
-home.addEventListener('pointerdown',e=>{if(view!=='start'||busy||e.button>0||e.target.closest('.top'))return;d={x:e.clientX,id:e.pointerId,moved:false}});
+const STACK=matchMedia('(max-aspect-ratio: 4/5)');
+const pos=e=>STACK.matches?e.clientY:e.clientX,axisLen=()=>STACK.matches?innerHeight:innerWidth;
+home.addEventListener('pointerdown',e=>{if(view!=='start'||busy||e.button>0||e.target.closest('.top'))return;d={x:pos(e),id:e.pointerId,moved:false}});
 let raf=0,lastX=0;
 addEventListener('pointermove',e=>{
  if(!d||e.pointerId!==d.id)return;
- const dx=e.clientX-d.x;
+ const dx=pos(e)-d.x;
  if(!d.moved){if(Math.abs(dx)<8)return;d.moved=true;home.classList.add('drag')}
- lastX=dx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(d)seam(Math.min(94,Math.max(6,50+lastX/innerWidth*100)).toFixed(2))});
+ lastX=dx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(d)seam(Math.min(94,Math.max(6,50+lastX/axisLen()*100)).toFixed(2))});
 },{passive:true});
 function endDrag(e){
  if(!d||e.pointerId!==d.id)return;
- const dx=e.clientX-d.x,moved=d.moved;d=null;home.classList.remove('drag');
+ const dx=pos(e)-d.x,moved=d.moved;d=null;home.classList.remove('drag');
  if(!moved)return;
  noClick=performance.now()+400;
- if(Math.abs(dx)>Math.min(90,innerWidth*.16))location.hash=dx>0?'fotografie':'musik';else reset();
+ if(Math.abs(dx)>Math.min(90,axisLen()*.16))location.hash=dx>0?'fotografie':'musik';else reset();
 }
 addEventListener('pointerup',endDrag);
 addEventListener('pointercancel',e=>{if(d&&e.pointerId===d.id){d=null;home.classList.remove('drag');reset()}});

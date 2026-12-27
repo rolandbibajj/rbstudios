@@ -22,3 +22,4 @@ The photography page is a white-walled gallery. The script hangs the first 6 fig
 - Fonts load from Google Fonts. Everything else is in this repository.
 - The page still contains dormant login and upload code (`MODE='static'` turns it off and hides the Login link). GitHub Pages cannot run PHP, so uploads are done by adding files here.
 - The intro is a camera aperture: an SVG of six blades (`#intro .bl`) that the script turns open (`openIris`), with the RB seal and name animated in CSS before it.
+- The start screen is two rooms: the bright gallery (Fotografie, `#hp`) and the dark studio (Musik, `#hm`). They sit side by side on wide screens and one above the other on phones (`max-aspect-ratio:4/5`). Its framed slideshow (`#hp .sl`) and the one on the photography page (`#hero .sl`) must list the same photos in the same order.
