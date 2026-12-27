@@ -343,8 +343,8 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 #pg-ph .steps li::before{box-shadow:0 0 0 6px rgba(18,18,18,.06)}
 #pg-ph .cta::before{background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent)}
 .mural{padding-bottom:clamp(36px,5vw,64px)}
-.mi{position:relative;height:clamp(440px,86vh,980px);overflow:hidden;background:#cfd8de}
-.mi img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:46% 52%;will-change:transform}
+.mi{background:#cfd8de}
+.mi img{width:100%;height:auto;aspect-ratio:2400/1601}
 .ml{padding-top:18px}
 @media (max-width:860px){.hx{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:440px}}
 @media (max-width:600px){.hero{padding-top:92px}.hx .acts .btn+.btn{display:none}.wall{--H:min(46vh,420px);--mw:74vw;gap:26px;padding-top:40px}.rh .rc{flex-basis:100%;order:3}.rb{margin-left:auto}.flt{gap:0 20px}.flt sup{display:none}.own .btn{flex:1 1 auto}.lab .t,.wall figcaption span:first-of-type{font-size:17px}}
@@ -371,7 +371,7 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
  </div>
 
  <section class="mural" aria-label="Wandbild: Blaue Stunde" data-al-en="Mural: Blue hour">
-  <div class="mi"><img src="img/13.webp" srcset="img/13.webp 1200w, img/13-xl.webp 2400w" sizes="(orientation: portrait) 135vh, 100vw" alt="Feldweg zu einer Hütte zur blauen Stunde" width="2400" height="1601" loading="lazy" decoding="async"></div>
+  <div class="mi"><img src="img/13.webp" srcset="img/13.webp 1200w, img/13-xl.webp 2400w" sizes="100vw" alt="Feldweg zu einer Hütte zur blauen Stunde" width="2400" height="1601" loading="lazy" decoding="async"></div>
   <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="Blue hour">Blaue Stunde</span><span data-en="Switzerland · Roland Bibaj">Schweiz · Roland Bibaj</span></p></div>
  </section>
 
@@ -935,13 +935,6 @@ const wallRO=new ResizeObserver(es=>es.forEach(x=>x.target._upd&&x.target._upd()
   b.addEventListener('click',()=>{fb.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});sec.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
  });
 })();
-/* the mural drifts a little slower than the page */
-const muralImg=document.querySelector('.mi img');
-if(muralImg&&!RM){
- let mr=0;
- const drift=()=>{mr=0;const r=muralImg.parentNode.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;const p=(r.top+r.height/2-innerHeight/2)/(innerHeight/2+r.height/2);muralImg.style.transform='translate3d(0,'+(p*-6).toFixed(2)+'%,0)'};
- addEventListener('scroll',()=>{if(!mr)mr=requestAnimationFrame(drift)},{passive:true});addEventListener('resize',drift,{passive:true});
-}
 const lb=$('lb'),lbi=$('lbi');
 let li=0,lbBack=null;
 function lbShow(i){li=(i+vis.length)%vis.length;const f=vis[li],im=f.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lbi.style.animation='none';void lbi.offsetWidth;lbi.style.animation='';$('lbc').textContent=$$('figcaption span',f).map(s=>s.textContent).join(', ')+'   '+(li+1)+' / '+vis.length}
