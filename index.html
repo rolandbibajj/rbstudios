@@ -136,6 +136,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#0b0b0b 0 1.4px,#191919 1.4px 2.8px);box-shadow:0 40px 90px -30px #000,inset 0 0 0 6px #090909;animation:spin 5s linear infinite;will-change:transform}
 .disc img{position:absolute;left:33%;top:33%;width:34%;height:34%;box-sizing:border-box;padding:3.5%;border-radius:50%;background:#0c0c0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .disc::after{content:"";position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#030303}
+.vin .arm{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
 .gl{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,transparent 0 5%,rgba(255,255,255,.16) 11%,transparent 19% 55%,rgba(255,255,255,.1) 61%,transparent 69%);pointer-events:none}
 .eq{position:absolute;left:0;right:0;bottom:0;height:30%;display:flex;align-items:flex-end;gap:clamp(2px,.35vw,5px);padding:0 var(--g);pointer-events:none}
 .eq i{flex:1;height:100%;border-radius:2px 2px 0 0;background:linear-gradient(to top,rgba(255,255,255,0),rgba(255,255,255,.38));transform-origin:bottom;animation:eq var(--t,1s) ease-in-out var(--d,0s) infinite alternate}
@@ -158,7 +159,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .badge{position:absolute;left:50%;top:50%;width:clamp(104px,11vw,150px);aspect-ratio:1;translate:-50% -50%}
 .badge::before{content:"";position:absolute;inset:3%;border-radius:50%;background:rgba(10,10,10,.86);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 60px -16px rgba(0,0,0,.7)}
 .badge>img{position:absolute;inset:21%;width:58%;height:58%}
-.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 28s linear infinite}
+.badge svg{position:absolute;inset:0;width:100%;height:100%}
 .badge text{fill:#e8e8e8;font:500 15px var(--sans)}
 .hint{position:absolute;left:50%;top:calc(50% + clamp(52px,5.5vw,75px) + 16px);translate:-50% 0;display:flex;align-items:center;gap:10px;white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgba(10,10,10,.78);font-size:13.5px;color:#e8e8e8}
 .hint b{font-weight:400;display:inline-block;animation:nl 1.8s ease-in-out infinite}
@@ -188,15 +189,16 @@ body.inpage #cur{display:none}
 @media (max-aspect-ratio:4/5){
  .half.ph{transform:translate3d(0,calc((var(--s) - 100) * 1%),0)}
  .half.ph .in{transform:translate3d(0,calc((100 - var(--s)) * 1%),0)}
- .half.ph .lay{transform:translate3d(0,calc((var(--s) - 100) * .5%),0)}
+ .half.ph .lay{transform:none}
  .half.mu{transform:translate3d(0,calc(var(--s) * 1%),0)}
  .half.mu .in{transform:translate3d(0,calc(var(--s) * -1%),0)}
- .half.mu .lay{transform:translate3d(0,calc(var(--s) * .5%),0)}
+ .half.mu .lay{transform:none}
+ #home{--s:60}
  .sm,.bw{transform:translate3d(0,calc((var(--s) - 50) * 1%),0)}
  .sm::before{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px;margin:-.5px 0 0;background:linear-gradient(90deg,transparent,rgba(150,150,150,.55) 25%,rgba(150,150,150,.55) 75%,transparent)}
- .pf{--bw:calc(min(84vw,340px) - 34px);--bh:max(150px,calc(50vh - 200px));top:calc(25% + 152px);translate:-50% 0}
+ .pf{--bw:calc(min(84vw,340px) - 34px);--bh:max(140px,calc(60svh - 226px));top:150px;translate:-50% 0}
  .pf .lab{display:none}
- .vin{--vd:min(78vw,calc(50vh - 120px));left:66%;top:calc(50% - 45px)}
+ .vin{--vd:min(54vw,calc(40svh - 112px));left:50%;top:calc(80% - 44px)}
  #home .eq{height:14%}
  .half .hc{width:auto;gap:4px}
  .half.ph .hc{top:clamp(70px,9vh,84px);bottom:auto}
@@ -204,7 +206,7 @@ body.inpage #cur{display:none}
  .half h2{font-size:clamp(40px,11vw,56px)}
  .half h2 .ar{display:block}
  .half .hc p.d,.half .go,.hint{display:none}
- .badge{width:84px;left:calc(100% - var(--g) - 40px)}
+ .badge{display:none}
  .top .id{display:none}
  .top{justify-content:space-between}
  .top .lang button{color:#8a8883}
@@ -239,7 +241,7 @@ body.inpage #cur{display:none}
   <div class="in">
    <div class="lay">
     <div class="mbg"></div>
-    <div class="vin"><div class="disc"><img src="img/mark-white.svg" alt="" draggable="false"></div><div class="gl"></div></div>
+    <div class="vin"><div class="disc"><img src="img/mark-white.svg" alt="" draggable="false"></div><div class="gl"></div><svg class="arm" viewBox="0 0 100 100" aria-hidden="true"><path d="M97 4 101 -3" stroke="#8d8d8d" stroke-width="3.2" stroke-linecap="round"/><path d="M96 7 L88 38 Q85 50 76 59" fill="none" stroke="#cfcfcf" stroke-width="1.5" stroke-linecap="round"/><path d="M73.4 56.2 79.6 61.6 76.6 65 70.4 59.6Z" fill="#bdbdbd"/><circle cx="96" cy="7" r="6.2" fill="#1c1c1c" stroke="#5c5c5c" stroke-width=".8"/><circle cx="96" cy="7" r="2.2" fill="#cfcfcf"/></svg></div>
     <div class="eq" data-bars="40"></div>
    </div>
    <div class="hc">
@@ -408,7 +410,8 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 #pg-ph .cta::before{background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent)}
 .mural{padding-bottom:clamp(36px,5vw,64px)}
 .mi{background:#cfd8de}
-.mi img{width:100%;height:auto;aspect-ratio:2400/1601}
+.mi img{width:100%;height:auto}
+.mi.dk{background:#161917}
 .ml{padding-top:18px}
 @media (max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}.ab .pr{max-width:280px}.hx{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.cards{grid-template-columns:minmax(0,1fr)}#hero .hf{--bw:calc(100vw - 2 * var(--g) - 34px);--bh:min(60vh,520px)}}
 @media (max-width:600px){.hero{padding-top:92px}.hx .acts .btn+.btn{display:none}.wall{--H:min(46vh,420px);--mw:74vw;gap:26px;padding-top:40px}.rh .rc{flex-basis:100%;order:3}.rb{margin-left:auto}.flt{gap:0 20px}.flt sup{display:none}.own .btn{flex:1 1 auto}.lab .t,.wall figcaption span:first-of-type{font-size:17px}}
@@ -479,6 +482,11 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
  </div>
 </div>
 
+ <section class="mural" aria-label="Wandbild: Der weisse Wolf" data-al-en="Mural: The white wolf">
+  <div class="mi dk"><img src="img/15.webp" srcset="img/15.webp 1200w, img/15-xl.webp 2400w" sizes="100vw" alt="Weisser Wolf im Wald" width="2400" height="1598" loading="lazy" decoding="async"></div>
+  <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="The white wolf">Der weisse Wolf</span><span data-en="Animals · Roland Bibaj">Tiere · Roland Bibaj</span></p></div>
+ </section>
+
  <div class="sec" id="ueber"><div class="w ab">
   <figure class="hf"><div class="pr"><img src="img/28.webp" alt="Kameraobjektiv vor schwarzem Hintergrund" width="960" height="1440" loading="lazy" decoding="async"></div><figcaption class="pc"><span class="lab"><b>RB Studios</b><span class="t">Roland Bibaj</span><span data-en="Photographer &amp; producer">Fotograf &amp; Produzent</span></span></figcaption></figure>
   <div>
@@ -489,6 +497,11 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
    <ul><li><span data-en="Photography">Fotografie</span><span data-en="Portraits, couples, events, cars, nature, products">Porträts, Paare, Events, Autos, Natur, Produkte</span></li><li><span data-en="Music">Musik</span><span data-en="Beats, recording, production">Beats, Aufnahme, Produktion</span></li><li><span>Studio</span><span data-en="Subingen, Solothurn">Subingen, Solothurn</span></li><li><span>Streams</span><span data-en="10M+ across my productions">10M+ über meine Produktionen</span></li></ul>
   </div>
  </div></div>
+
+ <section class="mural" aria-label="Wandbild: Schneefall" data-al-en="Mural: Snowfall">
+  <div class="mi dk"><img src="img/22.webp" srcset="img/22.webp 1200w, img/22-xl.webp 2400w" sizes="100vw" alt="Mann im Schneefall an einem Geländer, von hinten" width="2400" height="1601" loading="lazy" decoding="async"></div>
+  <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="Snowfall">Schneefall</span><span data-en="People · Roland Bibaj">Menschen · Roland Bibaj</span></p></div>
+ </section>
 
  <div class="sec"><div class="w">
   <div class="sh"><h2 data-en="Your shoot.">Dein Shooting.</h2><p data-en="Pick what fits. You get a personal reply to every request.">Wähle, was passt. Jede Anfrage beantworte ich persönlich.</p></div>
@@ -906,6 +919,7 @@ setLang(saved);show(0);
 /* views: start (split), fotografie (left), musik (right) */
 const VIEWS={fotografie:$('pg-ph'),musik:$('pg-mu')};
 const SEAM={start:50,fotografie:100,musik:0};
+const stackMQ=matchMedia('(max-aspect-ratio: 4/5)'),seamStart=()=>stackMQ.matches?60:50,seamOf=v=>v==='start'?seamStart():SEAM[v];
 const parse=()=>{const h=decodeURIComponent(location.hash.slice(1));return VIEWS[h]?h:'start'};
 const pb=$('pb');
 let view=null,busy=false;
@@ -930,17 +944,17 @@ async function go(v){
  busy=true;const from=view;view=v;
  closeLb();
  if(from===null){
-  seam(SEAM[v]);
+  seam(seamOf(v));
   if(v!=='start'){home.classList.add('exp','off');showPage(v)}
  }else if(v==='start'){
   home.classList.add('exp');home.classList.remove('off');body.classList.add('lock');
-  await wait(620);hidePages();home.classList.remove('exp');seam(50);await wait(700);
+  await wait(620);hidePages();home.classList.remove('exp');seam(seamStart());await wait(700);
  }else if(from==='start'){
-  home.classList.add('exp');seam(SEAM[v]);await wait(900);
+  home.classList.add('exp');seam(seamOf(v));await wait(900);
   showPage(v);home.classList.add('off');await wait(600);
  }else{
   home.classList.add('exp');home.classList.remove('off');body.classList.add('lock');
-  await wait(620);hidePages();seam(SEAM[v]);await wait(1000);
+  await wait(620);hidePages();seam(seamOf(v));await wait(1000);
   showPage(v);home.classList.add('off');await wait(600);
  }
  busy=false;
@@ -952,7 +966,8 @@ $$('[data-to]').forEach(b=>b.addEventListener('click',()=>{const t=$(b.dataset.t
 
 /* drag the seam on the start screen: pull right for photography, left for music */
 let d=null,noClick=0;
-const reset=()=>{if(view==='start'&&!busy)seam(50)};
+const reset=()=>{if(view==='start'&&!busy)seam(seamStart())};
+stackMQ.addEventListener('change',reset);
 const STACK=matchMedia('(max-aspect-ratio: 4/5)');
 const pos=e=>STACK.matches?e.clientY:e.clientX,axisLen=()=>STACK.matches?innerHeight:innerWidth;
 home.addEventListener('pointerdown',e=>{if(view!=='start'||busy||e.button>0||e.target.closest('.top'))return;d={x:pos(e),id:e.pointerId,moved:false}});
@@ -961,7 +976,7 @@ addEventListener('pointermove',e=>{
  if(!d||e.pointerId!==d.id)return;
  const dx=pos(e)-d.x;
  if(!d.moved){if(Math.abs(dx)<8)return;d.moved=true;home.classList.add('drag')}
- lastX=dx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(d)seam(Math.min(94,Math.max(6,50+lastX/axisLen()*100)).toFixed(2))});
+ lastX=dx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(d)seam(Math.min(94,Math.max(6,seamStart()+lastX/axisLen()*100)).toFixed(2))});
 },{passive:true});
 function endDrag(e){
  if(!d||e.pointerId!==d.id)return;
@@ -974,8 +989,8 @@ addEventListener('pointerup',endDrag);
 addEventListener('pointercancel',e=>{if(d&&e.pointerId===d.id){d=null;home.classList.remove('drag');reset()}});
 home.addEventListener('click',e=>{if(performance.now()<noClick){e.preventDefault();e.stopPropagation()}},true);
 if(FINE){
- hp.addEventListener('pointerenter',()=>{if(view==='start'&&!busy&&!d)seam(57)});
- hm.addEventListener('pointerenter',()=>{if(view==='start'&&!busy&&!d)seam(43)});
+ hp.addEventListener('pointerenter',()=>{if(view==='start'&&!busy&&!d)seam(seamStart()+7)});
+ hm.addEventListener('pointerenter',()=>{if(view==='start'&&!busy&&!d)seam(seamStart()-7)});
  home.addEventListener('pointerleave',()=>{if(!d)reset()});
 }
 
