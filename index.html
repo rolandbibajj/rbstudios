@@ -368,6 +368,13 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 .rh .rn{flex-basis:100%;font-size:14px;color:var(--mute)}
 .rh h3{font-size:clamp(36px,4.4vw,62px);line-height:1}
 .rh .rc{margin-right:auto;padding-bottom:4px;font-size:15px;color:var(--soft)}
+.rh .rt{flex-basis:100%;order:5;max-width:54ch;margin-top:8px;font-size:clamp(16px,1.4vw,18px);line-height:1.5;color:var(--soft)}
+.wb{display:flex;justify-content:flex-end;margin-top:clamp(16px,2.2vw,26px)}
+.room .mural{padding-bottom:0;margin-top:clamp(26px,3.6vw,44px)}
+.room .mural.end{margin-top:clamp(0px,1vw,12px)}
+.room .mi{cursor:zoom-in}
+.room .mi:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.ml .nr{display:flex;gap:10px;align-items:baseline}
 .rb{display:flex;gap:8px}
 .rb button{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:50%;transition:border-color .2s,opacity .2s}
 .rb button:hover{border-color:var(--ink)}
@@ -414,7 +421,7 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 .mi.dk{background:#161917}
 .ml{padding-top:18px}
 @media (max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}.ab .pr{max-width:280px}.hx{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.cards{grid-template-columns:minmax(0,1fr)}#hero .hf{--bw:calc(100vw - 2 * var(--g) - 34px);--bh:min(60vh,520px)}}
-@media (max-width:600px){.hero{padding-top:92px}.hx .acts .btn+.btn{display:none}.wall{--H:min(46vh,420px);--mw:74vw;gap:26px;padding-top:40px}.rh .rc{flex-basis:100%;order:3}.rb{margin-left:auto}.flt{gap:0 20px}.flt sup{display:none}.own .btn{flex:1 1 auto}.lab .t,.wall figcaption span:first-of-type{font-size:17px}}
+@media (max-width:600px){.hero{padding-top:92px}.hx .acts .btn+.btn{display:none}.wall{--H:min(46vh,420px);--mw:74vw;gap:26px;padding-top:40px}.rh .rc{flex-basis:100%;order:3}.rb{margin-left:auto}.flt{gap:0 22px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--g) * -1);padding-inline:var(--g)}.flt::-webkit-scrollbar{display:none}.flt button{flex:none}.flt sup{display:none}.own .btn{flex:1 1 auto}.lab .t,.wall figcaption span:first-of-type{font-size:17px}}
 </style>
 <section class="page" id="pg-ph" aria-label="Fotografie">
  <div class="hero" id="hero">
@@ -450,42 +457,71 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
    <input id="upf" class="vh" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
   </div>
   <nav class="flt" aria-label="Räume" data-al-en="Rooms">
-   <button type="button" class="on" aria-pressed="true" data-cat="now"><span data-en="Latest">Aktuell</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="portraits"><span data-en="People">Menschen</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="nature"><span data-en="Nature">Natur</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="city"><span data-en="City">Stadt</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="cars"><span data-en="Cars">Autos</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="products"><span data-en="Products">Produkte</span><sup></sup></button>
+   <button type="button" class="on" aria-pressed="true" data-cat="portraits"><span data-en="People">Menschen</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="family"><span data-en="Family">Familie</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="nature"><span data-en="Nature">Natur</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="animals"><span data-en="Animals">Tiere</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="city"><span data-en="City">Stadt</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="travel"><span data-en="Travel">Reisen</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="cars"><span data-en="Cars">Autos</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="products"><span data-en="Products">Produkte</span><sup></sup></button>
   </nav>
  </div>
  <div class="gal" id="gal">
-   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Porträt einer Frau in der Altstadt, Lichter im Hintergrund"><img loading="lazy" src="img/25.webp" alt="Porträt einer Frau in der Altstadt, Lichter im Hintergrund" width="960" height="1707" decoding="async"></button><figcaption><span data-en="Portraits">Porträts</span><span data-en="Old town">Altstadt</span></figcaption></figure>
-   <figure data-cat="products"><button class="pr" type="button" aria-label="Foto öffnen: Kameraobjektiv vor dunklem Verlauf"><img loading="lazy" src="img/26.webp" alt="Kameraobjektiv vor dunklem Verlauf" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Lens">Objektiv</span><span data-en="Product photography">Produktfotografie</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Weisser Wolf zwischen Steinen und Gras"><img loading="lazy" src="img/15.webp" alt="Weisser Wolf zwischen Steinen und Gras" width="1200" height="799" decoding="async"></button><figcaption><span data-en="Wolf">Wolf</span><span data-en="Animals">Tiere</span></figcaption></figure>
-   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Porträt eines Mannes in der Altstadt, Lichter im Hintergrund"><img loading="lazy" src="img/24.webp" alt="Porträt eines Mannes in der Altstadt, Lichter im Hintergrund" width="960" height="1439" decoding="async"></button><figcaption><span data-en="Portraits">Porträts</span><span data-en="Old town">Altstadt</span></figcaption></figure>
-   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Metallrahmen, in dem sich kahle Bäume spiegeln"><img loading="lazy" src="img/27.webp" alt="Metallrahmen, in dem sich kahle Bäume spiegeln" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Reflection">Spiegelung</span><span>Details</span></figcaption></figure>
-   <figure data-cat="products"><button class="pr" type="button" aria-label="Foto öffnen: Detail eines Kameraobjektivs vor schwarzem Hintergrund"><img loading="lazy" src="img/28.webp" alt="Detail eines Kameraobjektivs vor schwarzem Hintergrund" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Lens, detail">Objektiv, Detail</span><span data-en="Product photography">Produktfotografie</span></figcaption></figure>
-   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Zytglogge in der Altstadt von Solothurn bei Nacht, mit Weihnachtslichtern"><img loading="lazy" src="img/20.webp" alt="Zytglogge in der Altstadt von Solothurn bei Nacht, mit Weihnachtslichtern" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Old town at night">Altstadt bei Nacht</span><span>Solothurn</span></figcaption></figure>
-   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Person im Schneefall an einem Geländer, von hinten"><img loading="lazy" src="img/22.webp" alt="Person im Schneefall an einem Geländer, von hinten" width="1200" height="800" decoding="async"></button><figcaption><span data-en="People">Menschen</span><span>Winter</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Luchs im Profil vor dunklem Hintergrund"><img loading="lazy" src="img/18.webp" alt="Luchs im Profil vor dunklem Hintergrund" width="960" height="1442" decoding="async"></button><figcaption><span data-en="Lynx">Luchs</span><span data-en="Animals">Tiere</span></figcaption></figure>
-   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Turm der Urania-Sternwarte in Zürich im Herbstlicht"><img loading="lazy" src="img/21.webp" alt="Turm der Urania-Sternwarte in Zürich im Herbstlicht" width="960" height="1438" decoding="async"></button><figcaption><span data-en="Architecture">Architektur</span><span data-en="Zurich">Zürich</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Zwei Nymphensittiche auf einem Ast"><img loading="lazy" src="img/16.webp" alt="Zwei Nymphensittiche auf einem Ast" width="960" height="1442" decoding="async"></button><figcaption><span data-en="Cockatiels">Nymphensittiche</span><span data-en="Animals">Tiere</span></figcaption></figure>
-   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Fenster mit wildem Wein im Schneefall"><img loading="lazy" src="img/23.webp" alt="Fenster mit wildem Wein im Schneefall" width="960" height="1439" decoding="async"></button><figcaption><span>Details</span><span>Winter</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Kookaburra im Profil auf einem Ast"><img loading="lazy" src="img/17.webp" alt="Kookaburra im Profil auf einem Ast" width="960" height="1442" decoding="async"></button><figcaption><span>Kookaburra</span><span data-en="Animals">Tiere</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Kaninchen im Seitenlicht vor dunklem Hintergrund"><img loading="lazy" src="img/19.webp" alt="Kaninchen im Seitenlicht vor dunklem Hintergrund" width="960" height="1707" decoding="async"></button><figcaption><span data-en="Rabbit">Kaninchen</span><span data-en="Animals">Tiere</span></figcaption></figure>
+   <section class="mural" data-room="portraits" data-at="start" aria-label="Wandbild: Zu zweit" data-al-en="Mural: Together">
+    <div class="mi"><img src="img/30.webp" srcset="img/30.webp 1200w, img/30-xl.webp 2400w" sizes="100vw" alt="Paar im Studio, er lehnt sich lächelnd an sie, schwarzweiss" width="2400" height="1600" loading="lazy" decoding="async"></div>
+    <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="Together">Zu zweit</span><span data-en="Couple portrait · Roland Bibaj">Paarporträt · Roland Bibaj</span></p></div>
+   </section>
+   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Porträt einer Frau in der Altstadt, Lichter im Hintergrund"><img loading="lazy" src="img/25.webp" alt="Porträt einer Frau in der Altstadt, Lichter im Hintergrund" width="960" height="1707" decoding="async"></button><figcaption><span data-en="Portrait I">Porträt I</span><span data-en="Old town">Altstadt</span></figcaption></figure>
+   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Porträt eines Mannes in der Altstadt, Lichter im Hintergrund"><img loading="lazy" src="img/24.webp" alt="Porträt eines Mannes in der Altstadt, Lichter im Hintergrund" width="960" height="1439" decoding="async"></button><figcaption><span data-en="Portrait II">Porträt II</span><span data-en="Old town">Altstadt</span></figcaption></figure>
+   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Person im Schneefall an einem Geländer, von hinten"><img loading="lazy" src="img/22.webp" alt="Person im Schneefall an einem Geländer, von hinten" width="1200" height="800" decoding="async"></button><figcaption><span data-en="Snowfall">Schneefall</span><span>Winter</span></figcaption></figure>
+   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Drei Männer nebeneinander, einer blickt in die Kamera"><img loading="lazy" src="img/08.webp" alt="Drei Männer nebeneinander, einer blickt in die Kamera" width="960" height="638" decoding="async"></button><figcaption><span data-en="Encounter">Begegnung</span><span>Reportage</span></figcaption></figure>
+   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Fussballer auf dem Rasen, der Ball fliegt auf ihn zu"><img loading="lazy" src="img/45.webp" alt="Fussballer auf dem Rasen, der Ball fliegt auf ihn zu" width="960" height="1445" decoding="async"></button><figcaption><span data-en="On the ball">Am Ball</span><span>Sport</span></figcaption></figure>
+   <section class="mural" data-room="family" data-at="start" aria-label="Wandbild: Erste Begegnung" data-al-en="Mural: First encounter">
+    <div class="mi dk"><img src="img/34.webp" srcset="img/34.webp 1200w, img/34-xl.webp 2400w" sizes="100vw" alt="Baby im Herbstlaub streckt die Hand nach einer Katze aus" width="2400" height="1600" loading="lazy" decoding="async"></div>
+    <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="First encounter">Erste Begegnung</span><span data-en="Family · Roland Bibaj">Familie · Roland Bibaj</span></p></div>
+   </section>
+   <figure data-cat="family"><button class="pr" type="button" aria-label="Foto öffnen: Eltern küssen ihr Baby an der Taufe, vor ihnen die Torte"><img loading="lazy" src="img/37.webp" alt="Eltern küssen ihr Baby an der Taufe, vor ihnen die Torte" width="960" height="1439" decoding="async"></button><figcaption><span data-en="Christening I">Taufe I</span><span data-en="The kiss">Der Kuss</span></figcaption></figure>
+   <figure data-cat="family"><button class="pr" type="button" aria-label="Foto öffnen: Ein Mann füttert ein Baby mit Torte, eine Frau schaut zu"><img loading="lazy" src="img/39.webp" alt="Ein Mann füttert ein Baby mit Torte, eine Frau schaut zu" width="960" height="1438" decoding="async"></button><figcaption><span data-en="Christening II">Taufe II</span><span data-en="The first bite">Der erste Bissen</span></figcaption></figure>
+   <figure data-cat="family"><button class="pr" type="button" aria-label="Foto öffnen: Lachendes Baby im Herbstlaub, vorne läuft eine Katze vorbei"><img loading="lazy" src="img/33.webp" alt="Lachendes Baby im Herbstlaub, vorne läuft eine Katze vorbei" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Laughter">Lachen</span><span data-en="Autumn">Herbst</span></figcaption></figure>
+   <section class="mural" data-room="nature" data-at="start" aria-label="Wandbild: Gipfel in den Wolken" data-al-en="Mural: Summit in the clouds">
+    <div class="mi dk"><img src="img/47.webp" srcset="img/47.webp 1200w, img/47-xl.webp 2400w" sizes="100vw" alt="Verschneiter Berggipfel, die Spitze in den Wolken" width="2400" height="1593" loading="lazy" decoding="async"></div>
+    <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="Summit in the clouds">Gipfel in den Wolken</span><span data-en="Mountains · Roland Bibaj">Berge · Roland Bibaj</span></p></div>
+   </section>
    <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Nebelmeer im Tal, Alpen am Horizont"><img loading="lazy" src="img/14.webp" alt="Nebelmeer im Tal, Alpen am Horizont" width="960" height="1536" decoding="async"></button><figcaption><span data-en="Sea of fog">Nebelmeer</span><span data-en="Switzerland">Schweiz</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Feldweg zu einer Hütte zur blauen Stunde"><img loading="lazy" src="img/13.webp" alt="Feldweg zu einer Hütte zur blauen Stunde" width="1200" height="800" decoding="async"></button><figcaption><span data-en="Blue hour">Blaue Stunde</span><span data-en="Switzerland">Schweiz</span></figcaption></figure>
-   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Paarporträt in Florenz"><img loading="lazy" src="img/02.webp" alt="Paarporträt in Florenz" width="1200" height="797" decoding="async"></button><figcaption><span data-en="Couples / Portraits">Paare / Porträts</span><span data-en="Florence">Florenz</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Smaragdgrüner Bergsee"><img loading="lazy" src="img/05.webp" alt="Smaragdgrüner Bergsee" width="1020" height="1536" decoding="async"></button><figcaption><span data-en="Nature">Natur</span></figcaption></figure>
-   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Abendliche Strassenfotografie in der Schweiz"><img loading="lazy" src="img/01.webp" alt="Abendliche Strassenfotografie in der Schweiz" width="1200" height="801" decoding="async"></button><figcaption><span data-en="City after dark">Stadt bei Nacht</span><span data-en="Switzerland">Schweiz</span></figcaption></figure>
-   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Fassade in Florenz"><img loading="lazy" src="img/07.webp" alt="Fassade in Florenz" width="960" height="1446" decoding="async"></button><figcaption><span data-en="Architecture">Architektur</span><span data-en="Florence">Florenz</span></figcaption></figure>
-   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Spontanes Gruppenporträt"><img loading="lazy" src="img/08.webp" alt="Spontanes Gruppenporträt" width="960" height="638" decoding="async"></button><figcaption><span data-en="People">Menschen</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Baum unter dramatischem Himmel"><img loading="lazy" src="img/09.webp" alt="Baum unter dramatischem Himmel" width="960" height="1439" decoding="async"></button><figcaption><span data-en="Landscapes">Landschaften</span></figcaption></figure>
-   <figure data-cat="cars"><button class="pr" type="button" aria-label="Foto öffnen: Automotive-Fotografie"><img loading="lazy" src="img/10.webp" alt="Automotive-Fotografie" width="960" height="640" decoding="async"></button><figcaption><span data-en="Cars">Autos</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Vogel auf einem Ast"><img loading="lazy" src="img/12.webp" alt="Vogel auf einem Ast" width="1200" height="797" decoding="async"></button><figcaption><span data-en="Wildlife">Wildtiere</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Kurvige Passstrasse von oben"><img loading="lazy" src="img/03.webp" alt="Kurvige Passstrasse von oben" width="960" height="540" decoding="async"></button><figcaption><span data-en="Landscapes">Landschaften</span></figcaption></figure>
+   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Smaragdgrüner Bergsee"><img loading="lazy" src="img/05.webp" alt="Smaragdgrüner Bergsee" width="1020" height="1536" decoding="async"></button><figcaption><span data-en="Mountain lake">Bergsee</span><span data-en="Mountains">Berge</span></figcaption></figure>
+   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Stiller See mit Seerosenblättern, Herbstbäume spiegeln sich im Wasser"><img loading="lazy" src="img/36.webp" alt="Stiller See mit Seerosenblättern, Herbstbäume spiegeln sich im Wasser" width="1200" height="800" decoding="async"></button><figcaption><span data-en="Still lake">Stiller See</span><span data-en="Autumn">Herbst</span></figcaption></figure>
+   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Einzelner Baum unter dramatischem Himmel"><img loading="lazy" src="img/09.webp" alt="Einzelner Baum unter dramatischem Himmel" width="960" height="1439" decoding="async"></button><figcaption><span data-en="Tree under clouds">Baum unter Wolken</span><span data-en="Landscape">Landschaft</span></figcaption></figure>
+   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Trampelpfad durch eine Wiese, Büsche in Herbstfarben im Gegenlicht"><img loading="lazy" src="img/35.webp" alt="Trampelpfad durch eine Wiese, Büsche in Herbstfarben im Gegenlicht" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Autumn path">Herbstweg</span><span data-en="Fields">Felder</span></figcaption></figure>
+   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Rote Blüte in Nahaufnahme"><img loading="lazy" src="img/42.webp" alt="Rote Blüte in Nahaufnahme" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Red bloom">Rote Blüte</span><span data-en="Close-up">Nahaufnahme</span></figcaption></figure>
+   <section class="mural" data-room="nature" data-at="end" aria-label="Wandbild: Tau" data-al-en="Mural: Dew">
+    <div class="mi dk"><img src="img/31.webp" srcset="img/31.webp 1200w, img/31-xl.webp 2400w" sizes="100vw" alt="Spinnennetz voller Tautropfen vor grünem Hintergrund" width="2400" height="1602" loading="lazy" decoding="async"></div>
+    <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="Dew">Tau</span><span data-en="Close-up · Roland Bibaj">Nahaufnahme · Roland Bibaj</span></p></div>
+   </section>
+   <section class="mural" data-room="animals" data-at="start" aria-label="Wandbild: Der weisse Wolf" data-al-en="Mural: The white wolf">
+    <div class="mi dk"><img src="img/15.webp" srcset="img/15.webp 1200w, img/15-xl.webp 2400w" sizes="100vw" alt="Weisser Wolf zwischen Steinen und Gras" width="2400" height="1598" loading="lazy" decoding="async"></div>
+    <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="The white wolf">Der weisse Wolf</span><span data-en="Animals · Roland Bibaj">Tiere · Roland Bibaj</span></p></div>
+   </section>
+   <figure data-cat="animals"><button class="pr" type="button" aria-label="Foto öffnen: Luchs im Profil vor dunklem Hintergrund"><img loading="lazy" src="img/18.webp" alt="Luchs im Profil vor dunklem Hintergrund" width="960" height="1442" decoding="async"></button><figcaption><span data-en="Lynx">Luchs</span><span data-en="Animals">Tiere</span></figcaption></figure>
+   <figure data-cat="animals"><button class="pr" type="button" aria-label="Foto öffnen: Kaninchen im Seitenlicht vor dunklem Hintergrund"><img loading="lazy" src="img/19.webp" alt="Kaninchen im Seitenlicht vor dunklem Hintergrund" width="960" height="1707" decoding="async"></button><figcaption><span data-en="Rabbit">Kaninchen</span><span data-en="Animals">Tiere</span></figcaption></figure>
+   <figure data-cat="animals"><button class="pr" type="button" aria-label="Foto öffnen: Taube auf einem Ast"><img loading="lazy" src="img/12.webp" alt="Taube auf einem Ast" width="1200" height="797" decoding="async"></button><figcaption><span data-en="Pigeon">Taube</span><span data-en="Animals">Tiere</span></figcaption></figure>
+   <figure data-cat="animals"><button class="pr" type="button" aria-label="Foto öffnen: Rotschwanz auf einem bemoosten Ast"><img loading="lazy" src="img/50.webp" alt="Rotschwanz auf einem bemoosten Ast" width="960" height="1442" decoding="async"></button><figcaption><span data-en="Redstart">Rotschwanz</span><span data-en="Animals">Tiere</span></figcaption></figure>
+   <figure data-cat="animals"><button class="pr" type="button" aria-label="Foto öffnen: Zwei Nymphensittiche auf einem Ast"><img loading="lazy" src="img/16.webp" alt="Zwei Nymphensittiche auf einem Ast" width="960" height="1442" decoding="async"></button><figcaption><span data-en="Cockatiels">Nymphensittiche</span><span data-en="Animals">Tiere</span></figcaption></figure>
+   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Strasse mit Tramschienen in Basel im Abendlicht"><img loading="lazy" src="img/46.webp" alt="Strasse mit Tramschienen in Basel im Abendlicht" width="960" height="1438" decoding="async"></button><figcaption><span data-en="Golden hour">Goldene Stunde</span><span>Basel</span></figcaption></figure>
+   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Turm der Urania-Sternwarte in Zürich im Herbstlicht"><img loading="lazy" src="img/21.webp" alt="Turm der Urania-Sternwarte in Zürich im Herbstlicht" width="960" height="1438" decoding="async"></button><figcaption><span data-en="Urania Observatory">Urania-Sternwarte</span><span data-en="Zurich">Zürich</span></figcaption></figure>
+   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Prachtvolle Fassade in Luzern unter Abendwolken"><img loading="lazy" src="img/44.webp" alt="Prachtvolle Fassade in Luzern unter Abendwolken" width="1200" height="900" decoding="async"></button><figcaption><span data-en="Façade at dusk">Fassade am Abend</span><span data-en="Lucerne">Luzern</span></figcaption></figure>
+   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Metallrahmen, in dem sich kahle Bäume spiegeln"><img loading="lazy" src="img/27.webp" alt="Metallrahmen, in dem sich kahle Bäume spiegeln" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Reflection">Spiegelung</span><span>Details</span></figcaption></figure>
+   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Fenster mit wildem Wein im Schneefall"><img loading="lazy" src="img/23.webp" alt="Fenster mit wildem Wein im Schneefall" width="960" height="1439" decoding="async"></button><figcaption><span data-en="Window in the snow">Fenster im Schnee</span><span>Details</span></figcaption></figure>
+   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Nasse Strasse mit beleuchteten Restaurants bei Nacht"><img loading="lazy" src="img/01.webp" alt="Nasse Strasse mit beleuchteten Restaurants bei Nacht" width="1200" height="801" decoding="async"></button><figcaption><span data-en="City after dark">Stadt bei Nacht</span><span data-en="Switzerland">Schweiz</span></figcaption></figure>
+   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Uferweg mit beleuchtetem Herbstbaum bei Nacht"><img loading="lazy" src="img/41.webp" alt="Uferweg mit beleuchtetem Herbstbaum bei Nacht" width="960" height="1541" decoding="async"></button><figcaption><span data-en="By the river">Am Fluss</span><span data-en="Night">Nacht</span></figcaption></figure>
+   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Zytglogge in der Altstadt von Solothurn bei Nacht, mit Weihnachtslichtern"><img loading="lazy" src="img/20.webp" alt="Zytglogge in der Altstadt von Solothurn bei Nacht, mit Weihnachtslichtern" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Old town at night">Altstadt bei Nacht</span><span>Solothurn</span></figcaption></figure>
+   <figure data-cat="travel"><button class="pr" type="button" aria-label="Foto öffnen: Fassade des Doms von Florenz"><img loading="lazy" src="img/07.webp" alt="Fassade des Doms von Florenz" width="960" height="1446" decoding="async"></button><figcaption><span data-en="The cathedral">Der Dom</span><span data-en="Florence">Florenz</span></figcaption></figure>
+   <figure data-cat="travel"><button class="pr" type="button" aria-label="Foto öffnen: Marmorstatue von Herkules und Cacus vor dem Palazzo Vecchio in Florenz"><img loading="lazy" src="img/49.webp" alt="Marmorstatue von Herkules und Cacus vor dem Palazzo Vecchio in Florenz" width="960" height="1445" decoding="async"></button><figcaption><span data-en="Hercules and Cacus">Herkules und Cacus</span><span data-en="Florence">Florenz</span></figcaption></figure>
+   <figure data-cat="travel"><button class="pr" type="button" aria-label="Foto öffnen: Belebter Sandstrand mit Rettungsbooten, Berge im Hintergrund"><img loading="lazy" src="img/48.webp" alt="Belebter Sandstrand mit Rettungsbooten, Berge im Hintergrund" width="960" height="1446" decoding="async"></button><figcaption><span data-en="On the beach">Am Strand</span><span data-en="Italy">Italien</span></figcaption></figure>
+   <section class="mural" data-room="cars" data-at="start" aria-label="Wandbild: Kehre" data-al-en="Mural: Hairpin bend">
+    <div class="mi"><img src="img/52.webp" srcset="img/52.webp 1200w, img/52-xl.webp 2400w" sizes="100vw" alt="Auto in einer Haarnadelkurve einer Passstrasse, von oben" width="2400" height="1350" loading="lazy" decoding="async"></div>
+    <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="Hairpin bend">Kehre</span><span data-en="Mountain pass · Roland Bibaj">Passstrasse · Roland Bibaj</span></p></div>
+   </section>
+   <figure data-cat="cars"><button class="pr" type="button" aria-label="Foto öffnen: Verlassenes Auto neben einem Wegweiser"><img loading="lazy" src="img/10.webp" alt="Verlassenes Auto neben einem Wegweiser" width="960" height="640" decoding="async"></button><figcaption><span data-en="Left behind">Abgestellt</span><span data-en="Cars">Autos</span></figcaption></figure>
+   <figure data-cat="products"><button class="pr" type="button" aria-label="Foto öffnen: Drei gestapelte Holzhocker vor hellem Hintergrund, schwarzweiss"><img loading="lazy" src="img/32.webp" alt="Drei gestapelte Holzhocker vor hellem Hintergrund, schwarzweiss" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Wooden stools">Holzhocker</span><span data-en="Product photography">Produktfotografie</span></figcaption></figure>
+   <figure data-cat="products"><button class="pr" type="button" aria-label="Foto öffnen: Kameraobjektiv vor dunklem Verlauf"><img loading="lazy" src="img/26.webp" alt="Kameraobjektiv vor dunklem Verlauf" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Lens">Objektiv</span><span data-en="Product photography">Produktfotografie</span></figcaption></figure>
+   <figure data-cat="products"><button class="pr" type="button" aria-label="Foto öffnen: Detail eines Kameraobjektivs vor schwarzem Hintergrund"><img loading="lazy" src="img/28.webp" alt="Detail eines Kameraobjektivs vor schwarzem Hintergrund" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Lens, detail">Objektiv, Detail</span><span data-en="Product photography">Produktfotografie</span></figcaption></figure>
  </div>
 </div>
 
- <section class="mural" aria-label="Wandbild: Der weisse Wolf" data-al-en="Mural: The white wolf">
-  <div class="mi dk"><img src="img/15.webp" srcset="img/15.webp 1200w, img/15-xl.webp 2400w" sizes="100vw" alt="Weisser Wolf im Wald" width="2400" height="1598" loading="lazy" decoding="async"></div>
-  <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="The white wolf">Der weisse Wolf</span><span data-en="Animals · Roland Bibaj">Tiere · Roland Bibaj</span></p></div>
- </section>
 
  <div class="sec" id="ueber"><div class="w ab">
   <figure class="hf"><div class="pr"><img src="img/28.webp" alt="Kameraobjektiv vor schwarzem Hintergrund" width="960" height="1440" loading="lazy" decoding="async"></div><figcaption class="pc"><span class="lab"><b>RB Studios</b><span class="t">Roland Bibaj</span><span data-en="Photographer &amp; producer">Fotograf &amp; Produzent</span></span></figcaption></figure>
@@ -498,16 +534,12 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
   </div>
  </div></div>
 
- <section class="mural" aria-label="Wandbild: Schneefall" data-al-en="Mural: Snowfall">
-  <div class="mi dk"><img src="img/22.webp" srcset="img/22.webp 1200w, img/22-xl.webp 2400w" sizes="100vw" alt="Mann im Schneefall an einem Geländer, von hinten" width="2400" height="1601" loading="lazy" decoding="async"></div>
-  <div class="w ml"><p class="lab"><b data-en="Mural">Wandbild</b><span class="t" data-en="Snowfall">Schneefall</span><span data-en="People · Roland Bibaj">Menschen · Roland Bibaj</span></p></div>
- </section>
 
  <div class="sec"><div class="w">
   <div class="sh"><h2 data-en="Your shoot.">Dein Shooting.</h2><p data-en="Pick what fits. You get a personal reply to every request.">Wähle, was passt. Jede Anfrage beantworte ich persönlich.</p></div>
   <div class="cards">
    <article class="card"><img loading="lazy" src="img/25.webp" alt="" width="960" height="1707" style="object-position:50% 28%"><div class="cc"><h3 data-en="Photoshoot / Portrait">Fotoshooting / Porträt</h3><p data-en="Portraits, couples and groups.">Porträts, Paare und Gruppen.</p><button class="btn ch" type="button" data-book="photo"><span data-en="Book a shoot">Shooting anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></article>
-   <article class="card"><img loading="lazy" src="img/24.webp" alt="" width="960" height="1439" style="object-position:50% 24%"><div class="cc"><h3>Event / Content</h3><p data-en="Photos and content for events, brands and social media.">Bilder und Content für Events, Marken und Social Media.</p><button class="btn ch" type="button" data-book="event"><span data-en="Enquire about an event">Event anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></article>
+   <article class="card"><img loading="lazy" src="img/37.webp" alt="" width="960" height="1439" style="object-position:50% 30%"><div class="cc"><h3>Event / Content</h3><p data-en="Photos and content for events, brands and social media.">Bilder und Content für Events, Marken und Social Media.</p><button class="btn ch" type="button" data-book="event"><span data-en="Enquire about an event">Event anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></article>
   </div>
  </div></div>
 
@@ -858,7 +890,7 @@ $$('.pads').forEach(el=>{el.innerHTML=pat.map(r=>[...r].map((v,c)=>'<i class="'+
 /* MODE 'claude': saves through Claude. MODE 'server': on rbstudios.ch, api.php does the login and keeps the photos in /uploads */
 const MODE='static';
 document.getElementById('lgn').hidden=true;
-const CATS={portraits:['Menschen','People'],nature:['Natur','Nature'],city:['Stadt','City'],cars:['Autos','Cars'],products:['Produkte','Products']};
+const CATS={portraits:['Menschen','People'],family:['Familie','Family'],nature:['Natur','Nature'],animals:['Tiere','Animals'],city:['Stadt','City'],travel:['Reisen','Travel'],cars:['Autos','Cars'],products:['Produkte','Products']};
 let UP=[];
 try{const a=MODE==='server'?window.RB_UP:JSON.parse($('updata').textContent||'[]');if(Array.isArray(a))UP=a.filter(p=>p&&typeof p.id==='string'&&/^[\w.-]{1,128}$/.test(p.id)&&p.id.indexOf('..')<0)}catch(e){}
 const SRC=id=>(MODE==='server'?'uploads/':'/_blob/')+id;
@@ -1016,32 +1048,55 @@ if(FINE&&!RM){
 
 /* gallery and lightbox */
 const gal=$('gal'),cards=$$('#gal figure'),fb=$$('.flt button');
-/* the exhibition: the newest works hang in "Aktuell", the rest in one room per subject; each wall scrolls sideways */
-const NEW=6,ROOMS=[['now','Aktuell','Latest'],['portraits','Menschen','People'],['nature','Natur','Nature'],['city','Stadt','City'],['cars','Autos','Cars'],['products','Produkte','Products']],ROM=['I','II','III','IV','V','VI'];
+/* the exhibition: one room per theme, hung in the order of #gal; a room can open (and close) with a big wall print (.mural data-room data-at) */
+const ROOMS=[
+ ['portraits','Menschen','People','Porträts, Paare und Begegnungen, im Studio und draussen.','Portraits, couples and encounters, in the studio and outside.'],
+ ['family','Familie & Feste','Family & celebrations','Feste und Familienmomente, so wie sie passieren.','Celebrations and family moments, just as they happen.'],
+ ['nature','Natur','Nature','Von den Gipfeln über Seen und Felder bis ganz nah an ein Spinnennetz.','From the peaks, past lakes and fields, right up close to a spider’s web.'],
+ ['animals','Tiere','Animals','Tiere aus nächster Nähe, vom Wolf bis zum Rotschwanz.','Animals up close, from the wolf to the redstart.'],
+ ['city','Stadt','City','Strassen, Fassaden und Lichter, vom goldenen Nachmittag bis spät in die Nacht.','Streets, façades and lights, from golden afternoon to late at night.'],
+ ['travel','Reisen','Travel','Unterwegs in Italien: Florenz und das Meer.','On the road in Italy: Florence and the sea.'],
+ ['cars','Autos & Strassen','Cars & roads','Autos und die Strassen, auf denen sie fahren.','Cars and the roads they drive on.'],
+ ['products','Produkte','Products','Objekte, klar und ruhig in Szene gesetzt.','Objects, staged clean and calm.']
+],ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 let vis=[];
 const mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
 const txt=(e,de,en)=>{e.dataset.de=de;e.dataset.en=en;e.textContent=lang==='en'?en:de;return e};
 const al=(e,de,en)=>{e.dataset.alDe=de;e.dataset.alEn=en;e.setAttribute('aria-label',lang==='en'?en:de);return e};
 const wallRO=new ResizeObserver(es=>es.forEach(x=>x.target._upd&&x.target._upd()));
+const murals=$$('#gal .mural');
 (function build(){
- const groups=ROOMS.map(()=>[]);
- cards.forEach((f,i)=>{let k=ROOMS.findIndex(r=>r[0]===f.dataset.cat);if(i<NEW||k<1)k=i<NEW?0:2;groups[k].push(f)});
- let n=0;const secs=[];
+ const groups=ROOMS.map(()=>[]),ms=ROOMS.map(()=>({}));
+ cards.forEach(f=>{let k=ROOMS.findIndex(r=>r[0]===f.dataset.cat);groups[k<0?0:k].push(f)});
+ murals.forEach(m=>{const k=ROOMS.findIndex(r=>r[0]===m.dataset.room);if(k>-1)ms[k][m.dataset.at==='end'?'end':'start']=m});
+ let n=0;const secs=[],counts={};
+ const no=()=>'Nº '+String(++n).padStart(2,'0');
+ const hang=m=>{
+  const b=m.querySelector('.lab b'),row=mk('span','nr'),nb=mk('b','no'),mi=m.querySelector('.mi'),im=mi.querySelector('img');
+  nb.textContent=no();b.before(row);row.append(nb,b);
+  m.dataset.big=(im.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0]||im.getAttribute('src');
+  mi.tabIndex=0;mi.setAttribute('role','button');al(mi,'Foto öffnen: '+im.alt,'Open photo: '+im.alt);
+  const open=()=>{const i=vis.indexOf(m);if(i>-1)lbOpen(i)};
+  mi.addEventListener('click',open);mi.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  vis.push(m);
+ };
  ROOMS.forEach((r,k)=>{
-  const g=groups[k];if(!g.length)return;
-  const sec=mk('section','room'),head=mk('div','w rh'),rn=mk('p','rn'),h=mk('h3'),rc=mk('p','rc'),rb=mk('div','rb'),pv=mk('button'),nx=mk('button'),wall=mk('div','wall');
+  const g=groups[k],M=ms[k],total=g.length+(M.start?1:0)+(M.end?1:0);if(!total)return;counts[r[0]]=total;
+  const sec=mk('section','room'),head=mk('div','w rh'),rn=mk('p','rn'),h=mk('h3'),rc=mk('p','rc'),rt=mk('p','rt'),bar=mk('div','w wb'),rb=mk('div','rb'),pv=mk('button'),nx=mk('button'),wall=mk('div','wall');
   sec.id='raum-'+r[0];
-  txt(rn,'Raum '+ROM[secs.length],'Room '+ROM[secs.length]);txt(h,r[1],r[2]);
-  txt(rc,g.length+(g.length===1?' Werk':' Werke'),g.length+(g.length===1?' work':' works'));
+  txt(rn,'Raum '+ROM[secs.length],'Room '+ROM[secs.length]);txt(h,r[1],r[2]);txt(rt,r[3],r[4]);
+  txt(rc,total+(total===1?' Werk':' Werke'),total+(total===1?' work':' works'));
   pv.type=nx.type='button';
   pv.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>';nx.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>';
   al(pv,'Zurück','Back');al(nx,'Weiter','Next');al(wall,'Wand: '+r[1],'Wall: '+r[2]);wall.tabIndex=0;
+  if(M.start)hang(M.start);
   g.forEach(f=>{
-   n++;const im=f.querySelector('img'),no=mk('b','no');
+   const im=f.querySelector('img'),nb=mk('b','no');
    f.style.setProperty('--r',((+im.getAttribute('width')||3)/(+im.getAttribute('height')||2)).toFixed(4));
-   no.textContent='Nº '+String(n).padStart(2,'0');f.querySelector('figcaption').prepend(no);
+   nb.textContent=no();f.querySelector('figcaption').prepend(nb);
    wall.append(f);vis.push(f);
   });
+  if(M.end){M.end.classList.add('end');hang(M.end)}
   const step=d=>{const fs=wall.querySelector('figure');wall.scrollBy({left:d*Math.max(200,(fs?fs.offsetWidth:300)+parseFloat(getComputedStyle(wall).columnGap||0)),behavior:RM?'auto':'smooth'})};
   pv.addEventListener('click',()=>step(-1));nx.addEventListener('click',()=>step(1));
   wall.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
@@ -1054,19 +1109,23 @@ const wallRO=new ResizeObserver(es=>es.forEach(x=>x.target._upd&&x.target._upd()
   let fr=0;
   wall._upd=()=>{pv.disabled=wall.scrollLeft<6;nx.disabled=wall.scrollLeft+wall.clientWidth>=wall.scrollWidth-6;focus()};
   wall.addEventListener('scroll',()=>{if(!fr)fr=requestAnimationFrame(()=>{fr=0;wall._upd()})},{passive:true});wallRO.observe(wall);
-  rb.append(pv,nx);head.append(rn,h,rc,rb);sec.append(head,wall);secs.push(sec);
+  rb.append(pv,nx);bar.append(rb);head.append(rn,h,rc,rt);
+  sec.append(head);if(M.start)sec.append(M.start);
+  if(g.length){sec.append(bar,wall)}
+  if(M.end)sec.append(M.end);
+  secs.push(sec);
  });
  gal.replaceChildren(...secs);
  fb.forEach(b=>{
-  const k=ROOMS.findIndex(r=>r[0]===b.dataset.cat),sec=$('raum-'+b.dataset.cat);
+  const sec=$('raum-'+b.dataset.cat);
   if(!sec){b.hidden=true;return}
-  b.querySelector('sup').textContent=groups[k].length;
+  b.querySelector('sup').textContent=counts[b.dataset.cat];
   b.addEventListener('click',()=>{fb.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});sec.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
  });
 })();
 const lb=$('lb'),lbi=$('lbi');
 let li=0,lbBack=null;
-function lbShow(i){li=(i+vis.length)%vis.length;const f=vis[li],im=f.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lbi.style.animation='none';void lbi.offsetWidth;lbi.style.animation='';$('lbc').textContent=$$('figcaption span',f).map(s=>s.textContent).join(', ')+'   '+(li+1)+' / '+vis.length}
+function lbShow(i){li=(i+vis.length)%vis.length;const f=vis[li],im=f.querySelector('img');lbi.src=f.dataset.big||im.currentSrc||im.src;lbi.alt=im.alt;lbi.style.animation='none';void lbi.offsetWidth;lbi.style.animation='';$('lbc').textContent=$$(f.classList.contains('mural')?'.lab .t,.lab .t~span':'figcaption span',f).map(s=>s.textContent).join(', ')+'   '+(li+1)+' / '+vis.length}
 function lbOpen(i){lbBack=document.activeElement;lbShow(i);lb.hidden=false;body.classList.add('sheet');$('lbx').focus()}
 function closeLb(){if(lb.hidden)return;lb.hidden=true;body.classList.remove('sheet');lbi.removeAttribute('src');if(lbBack)lbBack.focus()}
 cards.forEach(f=>f.querySelector('button').addEventListener('click',()=>{const i=vis.indexOf(f);if(i>-1)lbOpen(i)}));
