@@ -9,13 +9,13 @@ Roland sends photos in the chat and says "add to website". Then:
 1. Convert each photo to WebP with Pillow: landscape 1200 px wide, portrait or square 960 px wide, quality about 84 (go lower, around 74, if a file comes out over 350 KB). Apply the EXIF rotation first. Crop away any phone or Instagram UI if it is a screenshot.
 2. Name the files with the next free numbers in `img/` (`24.webp`, `25.webp`, …).
 3. Add one `<figure>` per photo at the **top** of `<div class="gal" id="gal">`, newest first, in the same format as the existing ones:
-   `<figure data-cat="CAT"><button type="button" aria-label="Foto öffnen: ALT"><img loading="lazy" src="img/NN.webp" alt="ALT" width="W" height="H" decoding="async"></button><figcaption><span data-en="EN">DE</span><span data-en="EN">DE</span></figcaption></figure>`
+   `<figure data-cat="CAT"><button class="pr" type="button" aria-label="Foto öffnen: ALT"><img loading="lazy" src="img/NN.webp" alt="ALT" width="W" height="H" decoding="async"></button><figcaption><span data-en="EN">DE</span><span data-en="EN">DE</span></figcaption></figure>`
    - `CAT` is one of `portraits` (Menschen), `nature` (Natur), `city` (Stadt), `cars` (Cars).
    - Captions are German with an English `data-en`. Don't guess exact places: name a place only if Roland says it or it is unmistakable, and tell him so.
    - `width`/`height` are the real pixel size of the WebP.
 4. Check the page loads without script errors, then commit and push to `main`. The site updates a minute or two later.
 
-The filter counts and the gallery layout update by themselves. New photos at the top of the list appear across the top row.
+The photography page is a white-walled gallery. The script hangs the first 6 figures of `#gal` in room "Aktuell" and every other figure in its subject's room (Menschen, Natur, Stadt, Cars), numbers them Nº 01, 02 … and frames them. So a new photo at the top shows up first in "Aktuell", and the oldest one there moves into its own room by itself. Room counts and numbers update by themselves.
 
 ## Notes
 
