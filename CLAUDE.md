@@ -13,6 +13,7 @@ Roland sends photos in the chat and says "add to website". Then:
    - `CAT` is one of `portraits` (Menschen), `nature` (Natur), `city` (Stadt), `cars` (Cars), `products` (Produkte). A room with no photos outside "Aktuell" stays hidden until it has some.
    - Captions are German with an English `data-en`. Don't guess exact places: name a place only if Roland says it or it is unmistakable, and tell him so.
    - `width`/`height` are the real pixel size of the WebP.
+   - Every photo carries the RB seal in its bottom-right corner (white on dark corners, dark on bright ones). Stamp new photos the same way before saving: render `img/mark-white.svg` to a transparent PNG, size the seal at 8.5% of the photo's short side with a 3.5% margin (see `watermark.py` in Claude's working folder if it is still there; otherwise rebuild it from this description).
 4. Check the page loads without script errors, then commit and push to `main`. The site updates a minute or two later.
 
 The photography page is a white-walled gallery. The script hangs the first 6 figures of `#gal` in room "Aktuell" and every other figure in its subject's room (Menschen, Natur, Stadt, Cars, Produkte), numbers them Nº 01, 02 … and frames them. So a new photo at the top shows up first in "Aktuell", and the oldest one there moves into its own room by itself. Room counts and numbers update by themselves.
