@@ -57,52 +57,42 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <body class="lock">
 
 <style>
-/* Intro: the ring is drawn like one pen stroke from its thin end, the letters come in behind a soft edge, a glint runs over the silver, then the screen opens in two. */
+/* Intro: a closed camera aperture. The RB seal draws itself and comes into focus like a lens, the name glides together, then the aperture blades turn open onto the start page. */
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:transparent}
 #intro:not(.run) *,#intro:not(.run)~#skip{animation-play-state:paused!important}
-#intro .cur,#intro .ic,.iw span{will-change:transform,opacity}
-#intro .cur{position:absolute;top:0;bottom:0;width:50.3%}
-#intro .l{left:0;background:radial-gradient(90% 60% at 100% 50%,#262626 0%,#111 45%,#060606 100%);animation:curL 1.1s var(--e) 3.25s forwards}
-#intro .r{right:0;background:radial-gradient(90% 60% at 0% 50%,#262626 0%,#111 45%,#060606 100%);animation:curR 1.1s var(--e) 3.25s forwards}
-@keyframes curL{to{transform:translateX(-101%)}}
-@keyframes curR{to{transform:translateX(101%)}}
-#intro .ic{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;animation:icOut .55s ease-in 3s forwards}
-@keyframes icOut{to{opacity:0;transform:scale(1.06)}}
-.lg{position:relative;width:clamp(150px,24vw,214px);aspect-ratio:1}
-.lg svg,.lg .lt,.lg .glint{position:absolute;inset:0;width:100%;height:100%}
-.lg .ring{-webkit-mask:conic-gradient(from 305.6deg,#000 var(--a),transparent 0);mask:conic-gradient(from 305.6deg,#000 var(--a),transparent 0);animation:pen 1.6s cubic-bezier(.55,0,.25,1) .2s both}
+.iris{position:absolute;inset:0;width:100%;height:100%}
+#intro .ic{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;animation:icOut .7s cubic-bezier(.4,0,.2,1) 2.95s forwards}
+@keyframes icOut{to{opacity:0;filter:blur(6px);transform:scale(.94)}}
+.ic .glow{position:absolute;left:50%;top:40%;width:150vmin;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,255,255,.075),transparent);pointer-events:none;opacity:0;animation:fadeIn 1.6s ease .2s forwards}
+.lg{position:relative;width:clamp(132px,20vw,184px);aspect-ratio:1;animation:focus 1.7s cubic-bezier(.2,.7,.2,1) .3s both}
+@keyframes focus{from{opacity:0;filter:blur(18px);transform:scale(1.14)}to{opacity:1;filter:blur(0);transform:none}}
+.lg svg,.lg .lt{position:absolute;inset:0;width:100%;height:100%}
+.lg .ring{-webkit-mask:conic-gradient(from 305.6deg,#000 var(--a),transparent 0);mask:conic-gradient(from 305.6deg,#000 var(--a),transparent 0);animation:pen 1.8s cubic-bezier(.55,0,.25,1) .4s both}
 @keyframes pen{from{--a:0deg}to{--a:361deg}}
-.lg .lt{-webkit-mask:linear-gradient(90deg,#000 0 42%,transparent 58% 100%) 100% 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 0 42%,transparent 58% 100%) 100% 0/250% 100% no-repeat;animation:wipe 1.3s cubic-bezier(.45,0,.2,1) .9s forwards}
-@keyframes wipe{to{-webkit-mask-position:0 0;mask-position:0 0}}
-.lg .lt svg{animation:settle 1.8s var(--o) .9s both}
-@keyframes settle{from{transform:scale(1.035)}to{transform:none}}
-.lg .glint{-webkit-mask:url("img/mark-white.svg") center/100% 100% no-repeat;mask:url("img/mark-white.svg") center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 130% 0/260% 100% no-repeat;animation:glint 1.1s ease-in-out 2.05s forwards}
-@keyframes glint{to{background-position:-30% 0}}
-.iw{display:flex;margin:32px 0 0;padding-left:.22em;font:500 clamp(34px,5.4vw,52px)/1 var(--serif);letter-spacing:.22em}
-.iw span{display:inline-block;opacity:0;animation:rise 1s var(--o) calc(1.55s + var(--i) * 50ms) forwards}
-.it{margin-top:16px;color:var(--soft);font-size:14px;letter-spacing:.3em;padding-left:.3em;opacity:0;animation:rise 1s var(--o) 2.1s forwards}
-#intro .seam{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:linear-gradient(transparent,rgba(255,255,255,.9) 50%,transparent);transform:scaleY(0);animation:seam .65s var(--e) 2.75s forwards,fadeOut .5s ease 3.6s forwards}
-@keyframes seam{to{transform:scaleY(1)}}
+.iw{position:relative;display:flex;margin:36px 0 0;padding-left:.32em;font:500 clamp(28px,4.2vw,44px)/1 var(--serif);letter-spacing:.32em}
+.iw span{display:inline-block;opacity:0;animation:ltr 1.5s cubic-bezier(.2,.7,.2,1) calc(1.25s + var(--i) * 45ms) forwards}
+@keyframes ltr{from{opacity:0;filter:blur(10px);transform:translateX(calc((var(--i) - 4.5) * .4em))}to{opacity:1;filter:blur(0);transform:none}}
+.hl{position:relative;display:block;width:min(240px,54vw);height:1px;margin-top:24px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:scaleX(0);animation:hl 1.3s cubic-bezier(.2,.7,.2,1) 1.85s forwards}
+@keyframes hl{to{transform:scaleX(1)}}
+.it{position:relative;margin-top:18px;color:#9c9c9c;font-size:12.5px;letter-spacing:.44em;padding-left:.44em;opacity:0;animation:tag 1.3s ease 2.1s forwards}
+@keyframes tag{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
 @keyframes fadeOut{to{opacity:0}}
-#skip{position:fixed;right:var(--g);bottom:18px;z-index:201;min-height:44px;padding:0 16px;color:var(--soft);font-size:14px;opacity:0;animation:fadeIn .5s ease .9s forwards}
+#skip{position:fixed;right:var(--g);bottom:18px;z-index:201;min-height:44px;padding:0 16px;color:#8c8c8c;font-size:13.5px;opacity:0;animation:fadeIn .5s ease 1s forwards}
 #intro.skip .ic{animation:icOut .3s ease-in forwards}
-#intro.skip .seam{animation:fadeOut .2s forwards}
-#intro.skip .l{animation:curL .8s var(--e) .1s forwards}
-#intro.skip .r{animation:curR .8s var(--e) .1s forwards}
 </style>
 <div id="intro" aria-hidden="true">
- <div class="cur l"></div><div class="cur r"></div>
+ <svg class="iris" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ish" gradientUnits="userSpaceOnUse" x1="-46" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs><g transform="rotate(0)"><g class="bl"><rect x="-46" y="-1100" width="46" height="2200" fill="url(#ish)" class="ed"/><rect x="0" y="-1100" width="1500" height="2200" fill="#070707"/><rect x="0" y="-1100" width="2.2" height="2200" fill="#fff" opacity=".2" class="ed"/></g></g><g transform="rotate(60)"><g class="bl"><rect x="-46" y="-1100" width="46" height="2200" fill="url(#ish)" class="ed"/><rect x="0" y="-1100" width="1500" height="2200" fill="#070707"/><rect x="0" y="-1100" width="2.2" height="2200" fill="#fff" opacity=".2" class="ed"/></g></g><g transform="rotate(120)"><g class="bl"><rect x="-46" y="-1100" width="46" height="2200" fill="url(#ish)" class="ed"/><rect x="0" y="-1100" width="1500" height="2200" fill="#070707"/><rect x="0" y="-1100" width="2.2" height="2200" fill="#fff" opacity=".2" class="ed"/></g></g><g transform="rotate(180)"><g class="bl"><rect x="-46" y="-1100" width="46" height="2200" fill="url(#ish)" class="ed"/><rect x="0" y="-1100" width="1500" height="2200" fill="#070707"/><rect x="0" y="-1100" width="2.2" height="2200" fill="#fff" opacity=".2" class="ed"/></g></g><g transform="rotate(240)"><g class="bl"><rect x="-46" y="-1100" width="46" height="2200" fill="url(#ish)" class="ed"/><rect x="0" y="-1100" width="1500" height="2200" fill="#070707"/><rect x="0" y="-1100" width="2.2" height="2200" fill="#fff" opacity=".2" class="ed"/></g></g><g transform="rotate(300)"><g class="bl"><rect x="-46" y="-1100" width="46" height="2200" fill="url(#ish)" class="ed"/><rect x="0" y="-1100" width="1500" height="2200" fill="#070707"/><rect x="0" y="-1100" width="2.2" height="2200" fill="#fff" opacity=".2" class="ed"/></g></g></svg>
  <div class="ic">
+  <span class="glow"></span>
   <div class="lg">
-   <svg class="ring" viewBox="0 0 500 500"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="0" y1="36" x2="0" y2="464"><stop offset="0" stop-color="#ffffff"/><stop offset=".46" stop-color="#d6d6d6"/><stop offset=".56" stop-color="#8c8c8c"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient><linearGradient id="igl" gradientUnits="userSpaceOnUse" x1="0" y1="27.72" x2="0" y2="441.57"><stop offset="0" stop-color="#ffffff"/><stop offset=".46" stop-color="#d6d6d6"/><stop offset=".56" stop-color="#8c8c8c"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient></defs><path fill="url(#ig)" fill-rule="evenodd" d="M36.000 250.000a214.000 214.000 0 1 0 428.000 0a214.000 214.000 0 1 0 -428.000 0ZM39.046 244.875a203.800 203.800 0 1 0 407.600 0a203.800 203.800 0 1 0 -407.600 0Z"/></svg>
+   <svg class="ring" viewBox="0 0 500 500"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="0" y1="36" x2="0" y2="464"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".5" stop-color="#e2e2e0"/><stop offset=".58" stop-color="#bdbdbb"/><stop offset="1" stop-color="#f2f2f0"/></linearGradient><linearGradient id="igl" gradientUnits="userSpaceOnUse" x1="0" y1="27.72" x2="0" y2="441.57"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".5" stop-color="#e2e2e0"/><stop offset=".58" stop-color="#bdbdbb"/><stop offset="1" stop-color="#f2f2f0"/></linearGradient></defs><path fill="url(#ig)" fill-rule="evenodd" d="M36.000 250.000a214.000 214.000 0 1 0 428.000 0a214.000 214.000 0 1 0 -428.000 0ZM39.046 244.875a203.800 203.800 0 1 0 407.600 0a203.800 203.800 0 1 0 -407.600 0Z"/></svg>
    <div class="lt"><svg viewBox="0 0 500 500"><g transform="translate(-4.305 7.336) scale(1.03418)"><path fill="url(#igl)" d="M88.50 122.50C100.24 122.15 111.94 120.99 123.69 120.86C144.52 120.62 169.62 123.79 187.63 134.91C192.83 138.12 197.63 142.04 201.42 146.86C206.84 153.77 209.71 162.06 210.07 170.81C210.86 189.83 201.10 205.76 186.25 217.01C163.66 234.15 140.40 234.74 114.00 239.96C126.64 240.74 139.36 239.55 151.96 240.97C158.99 241.76 166.13 243.29 172.70 245.94C176.58 247.49 180.24 249.55 183.56 252.09C196.75 262.17 197.92 274.17 197.99 289.67C198.04 299.75 197.97 309.83 198.01 319.91C198.05 332.03 198.53 344.62 205.72 354.91C214.52 367.49 229.70 372.64 244.30 374.62C269.62 378.06 309.96 374.04 334.37 366.40C352.43 360.75 370.68 351.17 382.69 336.14C387.20 330.50 390.16 323.73 392.46 316.93C399.95 294.74 397.95 271.71 380.38 254.97C364.88 240.21 342.97 232.95 322.32 229.22C317.57 228.36 312.78 227.72 307.99 227.17C304.06 226.71 300.24 226.45 296.38 225.49C317.32 221.40 339.49 217.90 356.67 204.14C362.71 199.30 368.42 193.32 371.91 186.34C374.56 181.06 375.88 175.16 376.06 169.26C376.62 151.09 366.11 137.09 351.08 128.05C325.46 112.62 290.20 112.51 261.27 114.44C248.10 115.33 234.94 116.29 222.00 119.01C233.22 120.31 244.53 119.82 255.80 120.06C273.88 120.45 295.43 123.55 311.71 131.71C318.96 135.35 326.02 140.17 330.95 146.70C340.38 159.18 341.23 177.20 333.49 190.74C329.52 197.68 323.62 203.44 317.12 208.03C302.16 218.59 283.66 223.31 265.73 225.68C255.44 227.04 245.07 227.84 234.88 229.82C247.99 231.02 261.20 230.30 274.32 231.45C300.87 233.77 331.60 243.38 347.23 266.49C351.35 272.59 354.25 279.50 355.65 286.73C357.27 295.08 356.75 303.59 355.13 311.90C349.28 341.85 327.28 360.45 298.80 368.64C287.44 371.91 275.52 373.35 263.82 371.01C244.05 367.07 237.59 354.80 235.85 335.99C235.11 327.90 235.59 319.84 235.77 311.73C235.92 305.09 235.89 298.43 235.87 291.78C235.85 283.37 235.89 274.73 233.09 266.68C227.03 249.21 209.38 241.05 192.37 237.71C185.09 236.28 177.61 236.14 170.41 234.34C176.04 233.06 181.74 232.01 187.32 230.50C202.14 226.49 218.95 219.94 230.42 209.49C246.78 194.58 253.01 168.87 242.69 148.71C238.40 140.33 231.36 133.66 223.48 128.66C196.42 111.51 158.85 112.07 128.11 115.31C114.74 116.72 101.41 118.64 88.50 122.50Z"/></g></svg></div>
-   <span class="glint"></span>
   </div>
   <p class="iw"><span style="--i:0">R</span><span style="--i:1">B</span><span style="--i:2">&nbsp;</span><span style="--i:3">S</span><span style="--i:4">T</span><span style="--i:5">U</span><span style="--i:6">D</span><span style="--i:7">I</span><span style="--i:8">O</span><span style="--i:9">S</span></p>
+  <span class="hl"></span>
   <p class="it">VISUAL &amp; SOUND</p>
  </div>
- <span class="seam"></span>
 </div>
 <button id="skip" type="button" data-en="Skip">Überspringen</button>
 
@@ -384,12 +374,17 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
    <input id="upf" class="vh" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
   </div>
   <nav class="flt" aria-label="Räume" data-al-en="Rooms">
-   <button type="button" class="on" aria-pressed="true" data-cat="now"><span data-en="Latest">Aktuell</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="portraits"><span data-en="People">Menschen</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="nature"><span data-en="Nature">Natur</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="city"><span data-en="City">Stadt</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="cars"><span>Cars</span><sup></sup></button>
+   <button type="button" class="on" aria-pressed="true" data-cat="now"><span data-en="Latest">Aktuell</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="portraits"><span data-en="People">Menschen</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="nature"><span data-en="Nature">Natur</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="city"><span data-en="City">Stadt</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="cars"><span>Cars</span><sup></sup></button><button type="button" aria-pressed="false" data-cat="products"><span data-en="Products">Produkte</span><sup></sup></button>
   </nav>
  </div>
  <div class="gal" id="gal">
+   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Porträt einer Frau in der Altstadt, Lichter im Hintergrund"><img loading="lazy" src="img/25.webp" alt="Porträt einer Frau in der Altstadt, Lichter im Hintergrund" width="960" height="1707" decoding="async"></button><figcaption><span data-en="Portraits">Porträts</span><span data-en="Old town">Altstadt</span></figcaption></figure>
+   <figure data-cat="products"><button class="pr" type="button" aria-label="Foto öffnen: Kameraobjektiv vor dunklem Verlauf"><img loading="lazy" src="img/26.webp" alt="Kameraobjektiv vor dunklem Verlauf" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Lens">Objektiv</span><span data-en="Product photography">Produktfotografie</span></figcaption></figure>
+   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Weisser Wolf zwischen Steinen und Gras"><img loading="lazy" src="img/15.webp" alt="Weisser Wolf zwischen Steinen und Gras" width="1200" height="799" decoding="async"></button><figcaption><span data-en="Wolf">Wolf</span><span data-en="Animals">Tiere</span></figcaption></figure>
+   <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Porträt eines Mannes in der Altstadt, Lichter im Hintergrund"><img loading="lazy" src="img/24.webp" alt="Porträt eines Mannes in der Altstadt, Lichter im Hintergrund" width="960" height="1439" decoding="async"></button><figcaption><span data-en="Portraits">Porträts</span><span data-en="Old town">Altstadt</span></figcaption></figure>
+   <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Metallrahmen, in dem sich kahle Bäume spiegeln"><img loading="lazy" src="img/27.webp" alt="Metallrahmen, in dem sich kahle Bäume spiegeln" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Reflection">Spiegelung</span><span>Details</span></figcaption></figure>
+   <figure data-cat="products"><button class="pr" type="button" aria-label="Foto öffnen: Detail eines Kameraobjektivs vor schwarzem Hintergrund"><img loading="lazy" src="img/28.webp" alt="Detail eines Kameraobjektivs vor schwarzem Hintergrund" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Lens, detail">Objektiv, Detail</span><span data-en="Product photography">Produktfotografie</span></figcaption></figure>
    <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Zytglogge in der Altstadt von Solothurn bei Nacht, mit Weihnachtslichtern"><img loading="lazy" src="img/20.webp" alt="Zytglogge in der Altstadt von Solothurn bei Nacht, mit Weihnachtslichtern" width="960" height="1440" decoding="async"></button><figcaption><span data-en="Old town at night">Altstadt bei Nacht</span><span>Solothurn</span></figcaption></figure>
-   <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Weisser Wolf zwischen Steinen und Gras"><img loading="lazy" src="img/15.webp" alt="Weisser Wolf zwischen Steinen und Gras" width="960" height="1707" decoding="async"></button><figcaption><span data-en="Wolf">Wolf</span><span data-en="Animals">Tiere</span></figcaption></figure>
    <figure data-cat="portraits"><button class="pr" type="button" aria-label="Foto öffnen: Person im Schneefall an einem Geländer, von hinten"><img loading="lazy" src="img/22.webp" alt="Person im Schneefall an einem Geländer, von hinten" width="1200" height="800" decoding="async"></button><figcaption><span data-en="People">Menschen</span><span>Winter</span></figcaption></figure>
    <figure data-cat="nature"><button class="pr" type="button" aria-label="Foto öffnen: Luchs im Profil vor dunklem Hintergrund"><img loading="lazy" src="img/18.webp" alt="Luchs im Profil vor dunklem Hintergrund" width="960" height="1442" decoding="async"></button><figcaption><span data-en="Lynx">Luchs</span><span data-en="Animals">Tiere</span></figcaption></figure>
    <figure data-cat="city"><button class="pr" type="button" aria-label="Foto öffnen: Turm der Urania-Sternwarte in Zürich im Herbstlicht"><img loading="lazy" src="img/21.webp" alt="Turm der Urania-Sternwarte in Zürich im Herbstlicht" width="960" height="1438" decoding="async"></button><figcaption><span data-en="Architecture">Architektur</span><span data-en="Zurich">Zürich</span></figcaption></figure>
@@ -729,7 +724,7 @@ $$('.pads').forEach(el=>{el.innerHTML=pat.map(r=>[...r].map((v,c)=>'<i class="'+
 /* MODE 'claude': saves through Claude. MODE 'server': on rbstudios.ch, api.php does the login and keeps the photos in /uploads */
 const MODE='static';
 document.getElementById('lgn').hidden=true;
-const CATS={portraits:['Menschen','People'],nature:['Natur','Nature'],city:['Stadt','City'],cars:['Cars','Cars']};
+const CATS={portraits:['Menschen','People'],nature:['Natur','Nature'],city:['Stadt','City'],cars:['Cars','Cars'],products:['Produkte','Products']};
 let UP=[];
 try{const a=MODE==='server'?window.RB_UP:JSON.parse($('updata').textContent||'[]');if(Array.isArray(a))UP=a.filter(p=>p&&typeof p.id==='string'&&/^[\w.-]{1,128}$/.test(p.id)&&p.id.indexOf('..')<0)}catch(e){}
 const SRC=id=>(MODE==='server'?'uploads/':'/_blob/')+id;
@@ -884,7 +879,7 @@ if(FINE&&!RM){
 /* gallery and lightbox */
 const gal=$('gal'),cards=$$('#gal figure'),fb=$$('.flt button');
 /* the exhibition: the newest works hang in "Aktuell", the rest in one room per subject; each wall scrolls sideways */
-const NEW=6,ROOMS=[['now','Aktuell','Latest'],['portraits','Menschen','People'],['nature','Natur','Nature'],['city','Stadt','City'],['cars','Cars','Cars']],ROM=['I','II','III','IV','V'];
+const NEW=6,ROOMS=[['now','Aktuell','Latest'],['portraits','Menschen','People'],['nature','Natur','Nature'],['city','Stadt','City'],['cars','Cars','Cars'],['products','Produkte','Products']],ROM=['I','II','III','IV','V','VI'];
 let vis=[];
 const mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
 const txt=(e,de,en)=>{e.dataset.de=de;e.dataset.en=en;e.textContent=lang==='en'?en:de;return e};
@@ -1190,6 +1185,15 @@ if(sget('rb-own')==='1'){
 /* intro: the seal draws itself, then the screen splits open */
 const intro=$('intro'),skip=$('skip');
 let started=false,skipped=false;
+/* aperture: six blades turn and slide outward, the hole grows as a turning hexagon */
+const blades=$$('#intro .bl'),edges=$$('#intro .ed');let irisE=0,irisRun=0;
+function setIris(e){irisE=e;blades.forEach(g=>g.setAttribute('transform','rotate('+(26*(1-e)).toFixed(2)+') translate('+(e*780).toFixed(1)+' 0)'));const o=String(Math.min(1,e*7));edges.forEach(r=>r.style.opacity=r.getAttribute('fill')==='#fff'?String(.2*o):o)}
+function openIris(delay,dur){
+ const id=++irisRun,from=irisE,t0=performance.now()+delay;
+ const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+ (function f(t){if(id!==irisRun||!document.contains(intro))return;const p=Math.max(0,Math.min(1,(t-t0)/dur));setIris(from+(1-from)*ease(p));if(p<1)requestAnimationFrame(f)})(performance.now());
+}
+setIris(0);
 function ready(){if(started)return;started=true;body.classList.add('ready');auto()}
 function finish(){intro.remove();skip.remove()}
 const back=sget('rb-ret')==='1';
@@ -1200,9 +1204,9 @@ if(back)setTimeout(()=>$('galerie').scrollIntoView(),400);
 if(RM||back){finish();ready()}
 else{
  let t1=0,t2=0;
- const start=()=>{if(intro.classList.contains('run'))return;intro.classList.add('run');t1=setTimeout(ready,3350);t2=setTimeout(finish,4500)};
+ const start=()=>{if(intro.classList.contains('run'))return;intro.classList.add('run');openIris(3050,1300);t1=setTimeout(ready,3450);t2=setTimeout(finish,4450)};
  Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,900))]).then(start);
- const sk=()=>{if(skipped)return;skipped=true;clearTimeout(t1);clearTimeout(t2);intro.classList.add('run','skip');skip.remove();setTimeout(ready,200);setTimeout(finish,1000)};
+ const sk=()=>{if(skipped)return;skipped=true;clearTimeout(t1);clearTimeout(t2);intro.classList.add('run','skip');skip.remove();openIris(80,850);setTimeout(ready,260);setTimeout(finish,1000)};
  skip.addEventListener('click',sk);intro.addEventListener('click',sk);
  addEventListener('keydown',function k(e){removeEventListener('keydown',k);if(document.contains(intro)&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();sk()}});
 }

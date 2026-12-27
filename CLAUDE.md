@@ -10,14 +10,15 @@ Roland sends photos in the chat and says "add to website". Then:
 2. Name the files with the next free numbers in `img/` (`24.webp`, `25.webp`, …).
 3. Add one `<figure>` per photo at the **top** of `<div class="gal" id="gal">`, newest first, in the same format as the existing ones:
    `<figure data-cat="CAT"><button class="pr" type="button" aria-label="Foto öffnen: ALT"><img loading="lazy" src="img/NN.webp" alt="ALT" width="W" height="H" decoding="async"></button><figcaption><span data-en="EN">DE</span><span data-en="EN">DE</span></figcaption></figure>`
-   - `CAT` is one of `portraits` (Menschen), `nature` (Natur), `city` (Stadt), `cars` (Cars).
+   - `CAT` is one of `portraits` (Menschen), `nature` (Natur), `city` (Stadt), `cars` (Cars), `products` (Produkte). A room with no photos outside "Aktuell" stays hidden until it has some.
    - Captions are German with an English `data-en`. Don't guess exact places: name a place only if Roland says it or it is unmistakable, and tell him so.
    - `width`/`height` are the real pixel size of the WebP.
 4. Check the page loads without script errors, then commit and push to `main`. The site updates a minute or two later.
 
-The photography page is a white-walled gallery. The script hangs the first 6 figures of `#gal` in room "Aktuell" and every other figure in its subject's room (Menschen, Natur, Stadt, Cars), numbers them Nº 01, 02 … and frames them. So a new photo at the top shows up first in "Aktuell", and the oldest one there moves into its own room by itself. Room counts and numbers update by themselves.
+The photography page is a white-walled gallery. The script hangs the first 6 figures of `#gal` in room "Aktuell" and every other figure in its subject's room (Menschen, Natur, Stadt, Cars, Produkte), numbers them Nº 01, 02 … and frames them. So a new photo at the top shows up first in "Aktuell", and the oldest one there moves into its own room by itself. Room counts and numbers update by themselves.
 
 ## Notes
 
 - Fonts load from Google Fonts. Everything else is in this repository.
 - The page still contains dormant login and upload code (`MODE='static'` turns it off and hides the Login link). GitHub Pages cannot run PHP, so uploads are done by adding files here.
+- The intro is a camera aperture: an SVG of six blades (`#intro .bl`) that the script turns open (`openIris`), with the RB seal and name animated in CSS before it.
