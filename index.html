@@ -326,6 +326,8 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
 .rb button[disabled]{opacity:.28;pointer-events:none}
 .wall{--H:min(52vh,520px);--mw:80vw;--m:clamp(12px,2vw,26px);--f:clamp(5px,.6vw,8px);display:flex;align-items:center;gap:clamp(48px,7vw,124px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;--pi:max(var(--g),calc((100% - 1240px) / 2));scroll-padding-inline:var(--pi);padding:clamp(40px,5vw,72px) var(--pi) clamp(24px,3vw,40px);scrollbar-width:none;outline-offset:-3px}
 .wall::-webkit-scrollbar{display:none}
+.wall{position:relative}
+.wall figure{transform:scale(calc(1 - var(--d,0) * .16));opacity:calc(1 - var(--d,0) * .5);transform-origin:50% 42%;will-change:transform,opacity}
 .wall::after{content:"";flex:0 0 1px}
 .wall figure{position:relative;flex:none;margin:0;scroll-snap-align:center;width:min(calc(var(--H) * var(--r,1) + 2 * var(--m) + 2 * var(--f)),var(--mw))}
 .wall figcaption{display:grid;gap:4px;margin-top:22px;font-size:13.5px;line-height:1.35;color:var(--soft)}
@@ -910,8 +912,15 @@ const wallRO=new ResizeObserver(es=>es.forEach(x=>x.target._upd&&x.target._upd()
   const step=d=>{const fs=wall.querySelector('figure');wall.scrollBy({left:d*Math.max(200,(fs?fs.offsetWidth:300)+parseFloat(getComputedStyle(wall).columnGap||0)),behavior:RM?'auto':'smooth'})};
   pv.addEventListener('click',()=>step(-1));nx.addEventListener('click',()=>step(1));
   wall.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
-  wall._upd=()=>{pv.disabled=wall.scrollLeft<6;nx.disabled=wall.scrollLeft+wall.clientWidth>=wall.scrollWidth-6};
-  wall.addEventListener('scroll',wall._upd,{passive:true});wallRO.observe(wall);
+  /* the photo in the middle comes forward while you swipe, its neighbours step back */
+  const focus=()=>{
+   if(RM)return;
+   const c=wall.scrollLeft+wall.clientWidth/2,span=Math.max(240,wall.clientWidth*.55);
+   for(const f of wall.children){const d=Math.min(1,Math.abs(f.offsetLeft+f.offsetWidth/2-c)/span);f.style.setProperty('--d',d.toFixed(3))}
+  };
+  let fr=0;
+  wall._upd=()=>{pv.disabled=wall.scrollLeft<6;nx.disabled=wall.scrollLeft+wall.clientWidth>=wall.scrollWidth-6;focus()};
+  wall.addEventListener('scroll',()=>{if(!fr)fr=requestAnimationFrame(()=>{fr=0;wall._upd()})},{passive:true});wallRO.observe(wall);
   rb.append(pv,nx);head.append(rn,h,rc,rb);sec.append(head,wall);secs.push(sec);
  });
  gal.replaceChildren(...secs);
