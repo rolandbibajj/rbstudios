@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RB Studios Subingen</title>
 <!-- RB Studios website (GitHub Pages). New photos go at the top of #gal; see CLAUDE.md. -->
-<meta name="description" content="RB Studios von Roland Bibaj in Subingen: Fotografie und Musik. Porträts, Events, Recording und Produktion. Jetzt Termin anfragen.">
+<meta name="description" content="RB Studios von Roland Bibaj in Subingen (Solothurn): Fotografie und Musikproduktion. Porträts, Paare, Familien, Events, Autos, Produkte und Food, dazu Recording, Mixing, Mastering und Beats. Alle Preise online, Termin unverbindlich anfragen.">
 <meta name="theme-color" content="#080808">
 <meta property="og:title" content="RB Studios | Visual & Sound">
 <meta property="og:description" content="Fotografie und Musik aus einem Studio in Subingen.">
@@ -315,7 +315,7 @@ body.inpage #pb{display:block}
 </style>
 <header id="pb"><div class="w">
  <a class="bb" href="#start" aria-label="Zur Startseite" data-al-en="Back to start"><img src="img/mark-white.svg" alt=""><span>RB Studios<small data-en="Back to start">Zur Startseite</small></span></a>
- <nav class="pn" aria-label="Seiten"><a href="#fotografie" data-en="Photography">Fotografie</a><a href="#musik" data-en="Music">Musik</a></nav>
+ <nav class="pn" aria-label="Seiten"><a href="#fotografie" data-en="Photography">Fotografie</a><a href="#musik" data-en="Music">Musik</a><button type="button" id="pnp" data-en="Prices">Preise</button></nav>
  <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
  <button class="btn ch" type="button" data-book=""><span data-en="Book a session">Termin anfragen</span></button>
 </div></header>
@@ -541,12 +541,11 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
  </div></div>
 
 
- <div class="sec"><div class="w">
-  <div class="sh"><h2 data-en="Your shoot.">Dein Shooting.</h2><p data-en="Pick what fits. You get a personal reply to every request.">Wähle, was passt. Jede Anfrage beantworte ich persönlich.</p></div>
-  <div class="cards">
-   <article class="card"><img loading="lazy" src="img/25.webp" alt="" width="960" height="1707" style="object-position:50% 28%"><div class="cc"><h3 data-en="Photoshoot / Portrait">Fotoshooting / Porträt</h3><p data-en="Portraits, couples and groups.">Porträts, Paare und Gruppen.</p><button class="btn ch" type="button" data-book="photo"><span data-en="Book a shoot">Shooting anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></article>
-   <article class="card"><img loading="lazy" src="img/37.webp" alt="" width="960" height="1439" style="object-position:50% 30%"><div class="cc"><h3>Event / Content</h3><p data-en="Photos and content for events, brands and social media.">Bilder und Content für Events, Marken und Social Media.</p><button class="btn ch" type="button" data-book="event"><span data-en="Enquire about an event">Event anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></article>
-  </div>
+ <div class="sec pz" id="preise-ph"><div class="w">
+  <div class="sh"><h2 data-en="Your moment. Your shoot.">Dein Moment. Dein Shooting.</h2><p data-en="Professional photography in Subingen and the Solothurn region.">Professionelle Fotografie in Subingen und der Region Solothurn.</p></div>
+  <div class="pl pq" data-prices="photo"></div>
+  <div class="gzw pq" data-good></div>
+  <div class="sigw pq" data-sig></div>
  </div></div>
 
  <div class="sec"><div class="w">
@@ -641,12 +640,10 @@ button.pr:hover{transform:translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.16),
   </div>
  </div>
 
- <div class="sec"><div class="w">
-  <div class="sh"><h2 data-en="In the studio.">Im Studio.</h2><p data-en="Recording and production in Subingen, from the first idea to the finished track.">Aufnahme und Produktion in Subingen, von der ersten Idee bis zum fertigen Track.</p></div>
-  <div class="mcards">
-   <article class="mc"><div class="vis"><div class="wave" data-bars="44"></div></div><h3 data-en="Recording / Vocals">Aufnahme / Gesang</h3><p data-en="Vocal recording for your song.">Gesangsaufnahmen für deinen Song.</p><button class="btn ch" type="button" data-book="recording"><span data-en="Book recording">Aufnahme anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></article>
-   <article class="mc"><div class="vis"><div class="pads"></div></div><h3 data-en="Beats / Production">Beats / Produktion</h3><p data-en="Beats, remixes and production.">Beats, Remixes und Produktion.</p><button class="btn ch" type="button" data-book="production"><span data-en="Enquire about a beat">Beat anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></article>
-  </div>
+ <div class="sec pz" id="preise-mu"><div class="w">
+  <div class="sh"><h2 data-en="Your sound. Your identity.">Dein Sound. Deine Identität.</h2><p data-en="From the first take to the finished production. Music production in Subingen, with experience from productions with more than 10 million streams.">Von der ersten Aufnahme bis zur fertigen Produktion. Musikproduktion in Subingen mit Erfahrung aus Produktionen mit über 10 Millionen Streams.</p></div>
+  <div class="pl pq" data-prices="music"></div>
+  <div class="sigw pq" data-sig></div>
  </div></div>
 
  <div class="sec"><div class="w">
@@ -746,31 +743,172 @@ body.inpage #ft{display:block}
 @media (max-width:700px){#bk,#us,#lg,#im{align-items:flex-end}#bk .pnl,#us .pnl,#lg .pnl,#im .pnl{height:auto;max-height:94svh;border-left:0;border-top:1px solid var(--line2);border-radius:20px 20px 0 0;animation-name:slideUp;padding-bottom:max(28px,env(safe-area-inset-bottom))}}
 @media (max-width:440px){.svcs{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+/* ===== Preise: quiet rows, glowing info buttons, glass info window ===== */
+.pz{scroll-margin-top:70px}
+.pz .sh p{max-width:54ch}
+#pg-ph .pz{--hl:rgba(196,160,96,.075);--gl:201,166,104;--sgb:rgba(166,132,74,.5);--sgb2:rgba(166,132,74,.2);--sgc:#8f7140}
+#pg-mu .pz{--hl:rgba(255,255,255,.045);--gl:214,222,236;--sgb:rgba(220,226,236,.34);--sgb2:rgba(220,226,236,.12);--sgc:#c6cbd4}
+.pl{display:grid;gap:clamp(34px,4.4vw,54px);margin-top:clamp(28px,4vw,46px)}
+.pcat,.gzw,.sigw{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:10px clamp(24px,5vw,84px);align-items:start}
+.gzw>*,.sigw>*{grid-column:2}
+.pch{padding-top:21px;font:500 12.5px/1.4 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--mute)}
+.prl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.prl li{border-bottom:1px solid var(--line)}
+.prw{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:4px 14px;min-height:62px;padding:8px 0 8px 2px;text-align:left;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.prw::before{content:"";position:absolute;inset:2px -14px;border-radius:12px;background:var(--hl);opacity:0;transition:opacity .4s var(--o);pointer-events:none}
+.prw:hover::before,.prw:focus-visible::before{opacity:1}
+.prw:focus-visible{outline:none}
+.prw:focus-visible .ifc{outline:2px solid var(--ink);outline-offset:4px}
+.prn{position:relative;font:500 clamp(19px,1.65vw,22px)/1.2 var(--serif);color:var(--ink);transition:transform .5s var(--o)}
+.prw:hover .prn{transform:translateX(3px)}
+.prp{position:relative;font:400 15px/1.25 var(--sans);color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+/* the info button: 24px glass disc in a 44px touch area */
+.inf{position:relative;width:44px;height:44px;display:grid;place-items:center;justify-self:end;--dl:calc(var(--k,0) * -.47s)}
+.inf::before,.inf::after,.rp{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none}
+.inf::before{background:radial-gradient(circle,rgba(var(--gl),.42) 0,rgba(var(--gl),.12) 48%,rgba(var(--gl),0) 70%);opacity:.2;transform:scale(1.35);animation:infGlow 3.5s ease-in-out var(--dl) infinite}
+.inf::after{border:1px solid rgba(var(--gl),.45);opacity:0;animation:infHalo 3.5s cubic-bezier(.25,.6,.3,1) var(--dl) infinite}
+.ibr{display:grid;place-items:center;animation:infBreathe 3.5s ease-in-out var(--dl) infinite}
+.ifc{position:relative;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;overflow:hidden;transition:transform .5s var(--o),box-shadow .5s var(--o)}
+.ifc::before{content:"";position:absolute;left:3px;right:3px;top:1px;height:48%;border-radius:50% 50% 46% 46%;opacity:.7;transition:opacity .45s}
+.ifc svg{position:relative;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.ifc svg circle{fill:currentColor;stroke:none}
+#pg-ph .ifc{color:#2a2318;background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(253,249,240,.78) 50%,rgba(236,223,196,.7));border:1px solid rgba(170,136,78,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(170,136,78,.16),0 1px 2px rgba(60,44,14,.12),0 3px 10px -3px rgba(var(--gl),.55)}
+#pg-ph .ifc::before{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0))}
+#pg-mu .ifc{color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 52%,rgba(255,255,255,.03));border:1px solid rgba(235,240,248,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.25),0 3px 12px -3px rgba(var(--gl),.4)}
+#pg-mu .ifc::before{background:linear-gradient(180deg,rgba(240,246,255,.55),rgba(240,246,255,0))}
+.prw:hover .ifc,.gz:hover .ifc{transform:scale(1.12)}
+.prw:hover .ifc::before,.gz:hover .ifc::before{opacity:1}
+#pg-ph .prw:hover .ifc,#pg-ph .gz:hover .ifc{box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(170,136,78,.16),0 1px 2px rgba(60,44,14,.12),0 0 18px 2px rgba(var(--gl),.5)}
+#pg-mu .prw:hover .ifc,#pg-mu .gz:hover .ifc{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 4px rgba(0,0,0,.25),0 0 18px 2px rgba(var(--gl),.38)}
+.prw.press .ifc,.gz.press .ifc{transform:scale(.94);transition-duration:.12s}
+.rp{background:rgba(var(--gl),.4);animation:infRipple .65s var(--o) forwards}
+@keyframes infBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes infGlow{0%,100%{opacity:.18;transform:scale(1.35)}50%{opacity:.5;transform:scale(1.75)}}
+@keyframes infHalo{0%{opacity:0;transform:scale(1)}14%{opacity:.5}72%,100%{opacity:0;transform:scale(2.05)}}
+@keyframes infRipple{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2.7)}}
+.pq:not(.onscr) .inf::before,.pq:not(.onscr) .inf::after,.pq:not(.onscr) .ibr{animation-play-state:paused}
+/* good to know */
+.gzw{margin-top:clamp(18px,2.4vw,26px)}
+.gz{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding-left:2px;font-size:15px;color:var(--soft);transition:color .25s}
+.gz:hover{color:var(--ink)}
+.gzp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--o)}
+.gzp>div{overflow:hidden}
+.gzw.open .gzp{grid-template-rows:1fr}
+.gzp ul{list-style:none;margin:0;padding:6px 0 4px;display:grid;gap:9px;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .5s var(--o)}
+.gzw.open .gzp ul{opacity:1;transform:none}
+.gzp li{position:relative;padding-left:22px;font-size:15px;line-height:1.5;color:var(--soft)}
+.gzp li::before{content:"";position:absolute;left:2px;top:.75em;width:10px;height:1px;background:rgba(var(--gl),.9)}
+/* signature */
+.sigw{margin-top:clamp(40px,5vw,62px)}
+.sig{position:relative;padding:clamp(18px,2.4vw,26px) clamp(18px,2.6vw,30px) clamp(8px,1.2vw,12px);border:1px solid var(--sgb);border-radius:3px;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px var(--sgb2)}
+.sgl{font:500 11px/1.3 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--sgc)}
+.sgr .prn{font-size:clamp(23px,2vw,27px)}
+@media (max-width:760px){.pcat,.gzw,.sigw{grid-template-columns:minmax(0,1fr)}.gzw>*,.sigw>*{grid-column:1}.pch{padding-top:0}.prp{font-size:14px}.prw{gap:4px 10px;min-height:58px}}
+@media (prefers-reduced-motion:reduce){.inf::before,.inf::after,.ibr{animation:none}.inf::after{display:none}.prn,.ifc,.gzp,.gzp ul{transition:none}}
+.pn button{position:relative;min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--soft);transition:color .2s}
+.pn button:hover{color:var(--ink)}
+.pn button::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .45s var(--o)}
+.pn button:hover::after{transform:scaleX(1)}
+@media (max-width:440px){.pn{gap:14px}#pb .w{gap:14px}}
+
+/* info window: centred glass on desktop, bottom sheet on phones */
+#pi{position:fixed;inset:0;z-index:118;display:grid;place-items:center;padding:24px}
+#pi[hidden]{display:none}
+#pi.ph{--ink:#17130d;--soft:#5d564a;--mute:#8a8274;--line:rgba(60,44,14,.11);--ck:#a4824a;--gbg:linear-gradient(160deg,rgba(255,253,248,.84),rgba(246,240,228,.74));--gbd:rgba(255,255,255,.8);--gft:rgba(255,252,246,.6);--gsh:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(120,96,50,.2),0 34px 90px -28px rgba(60,40,10,.45);--scr:rgba(36,28,14,.26);color-scheme:light}
+#pi.mu{--ink:#f4f5f7;--soft:#babec6;--mute:#8e929b;--line:rgba(255,255,255,.1);--ck:#e4e8f0;--gbg:linear-gradient(160deg,rgba(46,48,54,.74),rgba(14,15,18,.8));--gbd:rgba(255,255,255,.14);--gft:rgba(14,15,18,.5);--gsh:inset 0 1px 0 rgba(255,255,255,.12),0 44px 100px -24px rgba(0,0,0,.85);--scr:rgba(0,0,0,.5);color-scheme:dark}
+.pis{position:absolute;inset:0;background:var(--scr);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .45s ease}
+#pi.on .pis{opacity:1}
+#pi.out .pis{opacity:0;transition-duration:.3s}
+.pib{position:relative;width:min(520px,100%);max-height:min(86vh,800px);display:flex;flex-direction:column;border:1px solid var(--gbd);border-radius:26px;overflow:hidden;background:var(--gbg);-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%);box-shadow:var(--gsh);color:var(--ink);opacity:0;transform:translateY(10px) scale(.95);transition:opacity .45s var(--o),transform .6s var(--o)}
+#pi.on .pib{opacity:1;transform:none}
+#pi.out .pib{opacity:0;transform:scale(.97);transition:opacity .28s ease,transform .3s ease}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#pi.ph .pib{background:#fbf8f1}#pi.mu .pib{background:#17181b}}
+.pih{display:none}
+.pix{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--soft);transition:background .25s,color .25s,rotate .45s var(--o)}
+.pix:hover{color:var(--ink);background:var(--line);rotate:90deg}
+.pix svg{width:18px;height:18px}
+.pic{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:32px clamp(24px,4vw,38px) 22px;scrollbar-width:thin}
+.pik{padding-right:44px;font:500 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.pic h3{margin-top:10px;padding-right:28px;font:500 clamp(30px,4vw,38px)/1.06 var(--serif);color:var(--ink);outline:none}
+.pip{margin-top:8px;font-size:16px;color:var(--soft);font-variant-numeric:tabular-nums}
+.pip span{color:var(--ink)}
+.pid{margin-top:16px;font-size:16px;line-height:1.62;color:var(--soft)}
+.pic h4{margin:24px 0 11px;font:500 11.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.pft{font-size:15px;line-height:1.75;color:var(--soft)}
+.pft span{white-space:nowrap}
+.pft i{font-style:normal;color:var(--ck)}
+.pgn{margin:16px 0 8px;font:500 18px/1.2 var(--serif);color:var(--ink)}
+.pgn:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.chk li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:11px;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.chk svg{width:16px;height:16px;margin-top:2px;fill:none;stroke:var(--ck);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pnt{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:7px}
+.pnt li{font-size:14px;line-height:1.5;color:var(--soft)}
+.pif{flex:none;padding:16px clamp(24px,4vw,38px) 20px;border-top:1px solid var(--line);background:var(--gft)}
+.pif .btn{width:100%}
+#pi.ph .pif .btn.ch{background:#17130d;color:#f8f4ec;box-shadow:0 16px 34px -18px rgba(40,28,8,.6)}
+.pnb{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--mute);text-align:center}
+@media (max-width:700px){
+ #pi{place-items:end stretch;padding:0}
+ .pib{width:100%;max-height:92svh;border-radius:24px 24px 0 0;border-bottom:0;opacity:1;transform:translateY(100%);transition:transform .62s cubic-bezier(.2,1.16,.34,1)}
+ .pib::after{content:"";position:absolute;left:0;right:0;top:100%;height:80px;background:var(--gbg)}
+ #pi.on .pib{transform:translateY(var(--dy,0px))}
+ #pi.drag .pib{transition:none}
+ #pi.out .pib{opacity:1;transform:translateY(105%);transition:transform .32s cubic-bezier(.4,0,1,1)}
+ .pih{display:block;flex:none;padding:9px 0 0;touch-action:none}
+ .pih span{display:block;width:40px;height:5px;margin:0 auto;border-radius:3px;background:var(--mute);opacity:.45}
+ .pix{top:10px;right:10px}
+ .pic{padding:16px 22px 18px}
+ .pif{padding:14px 22px max(16px,env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.pib,#pi.on .pib,#pi.out .pib{transition:opacity .2s ease!important;transform:none!important}.pis{transition:opacity .2s}}
+
+/* booking form: package, summary, steppers */
+.sel{position:relative}
+.sel select{-webkit-appearance:none;appearance:none;width:100%;min-height:56px;padding:12px 46px 12px 14px;background:rgba(4,7,12,.7);border:1px solid var(--line2);border-radius:10px;font:400 16px/1.3 var(--sans);color:var(--ink);color-scheme:dark;outline:none;transition:border-color .2s}
+.sel select:focus{border-color:var(--ink)}
+.sel svg{position:absolute;right:15px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none;color:var(--soft)}
+.psum{margin-top:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);animation:fadeIn .35s ease both}
+.psum[hidden]{display:none}
+.ps1{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.ps1 b{font:500 22px/1.15 var(--serif)}
+.ps1 span{font-size:15px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ps2{margin-top:6px;font-size:14px;line-height:1.5;color:var(--mute)}
+.ps3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.ps3 b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.ps3 span{flex-basis:100%;font-size:13.5px;color:var(--mute)}
+.ps4{margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.f[hidden]{display:none}
+.stp{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:rgba(4,7,12,.7)}
+.stp button{min-height:52px;font-size:20px;color:var(--soft);transition:color .2s,background .2s}
+.stp button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.f .stp input{min-height:52px;border:0;border-radius:0;background:transparent;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.stp input::-webkit-inner-spin-button,.stp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stp:focus-within{border-color:var(--ink)}
+.pkf{margin-top:24px}
+</style>
 <div id="bk" role="dialog" aria-modal="true" aria-labelledby="bkt" hidden>
  <div class="scrim" data-close></div>
  <div class="pnl">
   <button id="bkx" type="button" data-close aria-label="Schliessen" data-al-en="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <h2 id="bkt" data-en="Book a session">Termin anfragen</h2>
-  <p class="sub" data-en="Pick your service and preferred date. Your date is confirmed personally.">Wähle deinen Service und Wunschtermin. Der Termin wird persönlich bestätigt.</p>
+  <p class="sub" data-en="Choose your offer and preferred date. Your appointment is confirmed personally.">Wähle dein Angebot und deinen Wunschtermin. Dein Termin wird persönlich bestätigt.</p>
   <form id="bf" novalidate>
-   <p class="svl" id="svl" data-en="Service *">Service *</p>
-   <div class="svcs" role="radiogroup" aria-labelledby="svl">
-    <label class="chip"><input type="radio" name="svc" value="photo"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-en="Photoshoot / Portrait">Fotoshooting / Porträt</span></label>
-    <label class="chip"><input type="radio" name="svc" value="event"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg><span>Event / Content</span></label>
-    <label class="chip"><input type="radio" name="svc" value="recording"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-en="Recording / Vocals">Aufnahme / Gesang</span></label>
-    <label class="chip"><input type="radio" name="svc" value="production"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M5 7V4M12 20v-5M12 11V4M19 20v-3M19 13V4M3 9h4M10 13h4M17 15h4"/></svg><span data-en="Beats / Production">Beats / Produktion</span></label>
-    <label class="chip x"><input type="radio" name="svc" value="other"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-en="Other request">Andere Anfrage</span></label>
-   </div>
+   <div class="f pkf"><label for="pkg" data-en="Offer *">Angebot *</label><div class="sel"><select id="pkg" required></select><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div></div>
+   <div class="psum" id="psum" aria-live="polite" hidden></div>
    <div class="fg">
-    <div class="f"><label for="date" data-en="Preferred date *">Wunschdatum *</label><input id="date" type="date" required></div>
-    <div class="f"><label for="time" data-en="Time *">Uhrzeit *</label><input id="time" type="time" required value="15:00"></div>
+    <div class="f" id="fdt"><label for="date" id="ldate">Wunschdatum *</label><input id="date" type="date" required></div>
+    <div class="f" id="ftm"><label for="time" data-en="Time *">Uhrzeit *</label><input id="time" type="time" required value="15:00"></div>
+    <div class="f" id="fhr" hidden><label for="hrs" data-en="Duration (hours) *">Dauer (Stunden) *</label><div class="stp"><button type="button" data-d="-1" aria-label="Weniger" data-al-en="Less">−</button><input id="hrs" type="number" inputmode="numeric" min="1" max="12" value="2"><button type="button" data-d="1" aria-label="Mehr" data-al-en="More">+</button></div></div>
+    <div class="f" id="fim" hidden><label for="imgs" data-en="Number of images *">Anzahl Bilder *</label><div class="stp"><button type="button" data-d="-1" aria-label="Weniger" data-al-en="Less">−</button><input id="imgs" type="number" inputmode="numeric" min="1" max="500" value="6"><button type="button" data-d="1" aria-label="Mehr" data-al-en="More">+</button></div></div>
     <div class="f x"><label for="name">Name *</label><input id="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Vorname und Name" data-ph-en="First and last name"></div>
     <div class="f"><label for="email">E-Mail</label><input id="email" type="email" maxlength="160" autocomplete="email" placeholder="name@beispiel.ch" data-ph-en="name@example.com"></div>
     <div class="f"><label for="phone" data-en="Phone">Telefon</label><input id="phone" type="tel" maxlength="60" autocomplete="tel" placeholder="+41 …"></div>
     <div class="f x"><label for="details" data-en="Message (optional)">Nachricht (optional)</label><textarea id="details" maxlength="1000" placeholder="Deine Idee in 1–2 Sätzen" data-ph-en="Your idea in a sentence or two"></textarea></div>
    </div>
    <div class="fa"><a class="btn ch" id="wa" href="https://wa.me/41768349300" target="_blank" rel="noopener"><span data-en="Request via WhatsApp">Über WhatsApp anfragen</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn" id="ml" href="mailto:info@rbstudios.ch"><span data-en="Request by email">Per E-Mail anfragen</span></a></div>
-   <p class="note" data-en="Request only. Your date is confirmed personally. This website does not store your details.">Unverbindliche Anfrage. Der Termin wird persönlich bestätigt. Die Website speichert keine Eingaben.</p>
+   <p class="note" data-en="Non-binding request. Your appointment is confirmed personally. This website does not store your details.">Unverbindliche Anfrage. Dein Termin wird persönlich bestätigt. Die Website speichert keine Eingaben.</p>
    <p class="status" id="fs" role="status" aria-live="polite"></p>
   </form>
   <ul class="ct">
@@ -779,6 +917,15 @@ body.inpage #ft{display:block}
    <li><small>E-Mail</small><a href="mailto:info@rbstudios.ch">info@rbstudios.ch</a></li>
    <li><small>Studio</small><span data-en="Subingen, Solothurn, Switzerland">Subingen, Solothurn</span></li>
   </ul>
+ </div>
+</div>
+<div id="pi" class="ph" role="dialog" aria-modal="true" aria-labelledby="pit" hidden>
+ <div class="pis"></div>
+ <div class="pib">
+  <div class="pih" aria-hidden="true"><span></span></div>
+  <button class="pix" type="button" aria-label="Schliessen"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="pic"></div>
+  <div class="pif"></div>
  </div>
 </div>
 
@@ -940,6 +1087,7 @@ function auto(){clearInterval(timer);if(!RM)timer=setInterval(next,6500)}
 ticks.forEach((t,i)=>t.addEventListener('click',()=>{show(i);auto()}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else if(body.classList.contains('ready'))auto()});
 
+const langHooks=[];
 function setLang(v){
  lang=v==='en'?'en':'de';
  document.documentElement.lang=lang==='en'?'en':'de-CH';
@@ -949,6 +1097,7 @@ function setLang(v){
  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
  try{localStorage.setItem('rb-lang',lang)}catch(e){}
  setCap();
+ langHooks.forEach(f=>f());
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.l)}));
 let saved='de';try{saved=localStorage.getItem('rb-lang')||'de'}catch(e){}
@@ -1144,26 +1293,335 @@ lb.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX},{passive:tr
 lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)lbShow(li+(dx<0?1:-1))},{passive:true});
 $('art').addEventListener('click',()=>$('art').classList.toggle('play'));
 
-/* booking sheet */
-const bk=$('bk'),form=$('bf'),chips=$$('.chip');
+/* ================= PREISE ================================================
+   Alle Angebote an einem Ort. Preise und Texte nur hier ändern: Preisliste,
+   Info-Fenster, Anfrageformular und WhatsApp-/E-Mail-Text übernehmen sie.
+   price: Betrag in CHF · from: true = "Ab"-Preis · unit: 'hour' oder 'image'
+   when: 'appt' = Termin mit Uhrzeit, 'delivery' = Wunsch-Lieferdatum
+   hours: {min,max} Stundenwahl · minOrder: Mindestauftrag in CHF
+   In Texten: {minDur} {minTotal} {minOrder} {extraImage} {price:ID}
+   ========================================================================= */
+const OFFERS={
+ extraImage:10,
+ sections:{
+  photo:{name:{de:'Fotografie',en:'Photography'},cats:[
+   {name:{de:'Porträts & Menschen',en:'Portraits & People'},items:['bewerbung','mini','portrait','premium','paar','familie']},
+   {name:{de:'Automotive & Events',en:'Automotive & Events'},items:['auto','event']},
+   {name:{de:'Business & Commercial',en:'Business & Commercial'},items:['produkt','food','business']}],
+   good:{name:{de:'Gut zu wissen',en:'Good to know'},
+    de:['Jedes zusätzliche bearbeitete Bild {extraImage}','Anfahrt bis 15 km ab Subingen inklusive','Weitere Anfahrten nach Absprache','Professionelle Bildbearbeitung inklusive','Digitale Lieferung innerhalb von 5–10 Werktagen','Expressbearbeitung auf Anfrage','Unbearbeitete RAW-Dateien sind nicht enthalten','Individuelle Projekte auf Anfrage','Erweiterte kommerzielle Nutzungsrechte nach Absprache'],
+    en:['Each additional edited photo {extraImage}','Travel up to 15 km from Subingen included','Longer distances by arrangement','Professional editing included','Digital delivery within 5–10 working days','Express editing on request','Unedited RAW files are not included','Individual projects on request','Extended commercial usage rights by arrangement']}},
+  music:{name:{de:'Musik',en:'Music'},cats:[
+   {name:{de:'Recording',en:'Recording'},items:['vocal']},
+   {name:{de:'Mixing & Mastering',en:'Mixing & Mastering'},items:['mixing','mastering','mixmaster','recmix']},
+   {name:{de:'Beats & Produktion',en:'Beats & Production'},items:['custom','exclusive','song']}]}
+ },
+ signature:{label:{de:'RB Studios Signature',en:'RB Studios Signature'},item:'artist'},
+ items:{
+  bewerbung:{name:{de:'Bewerbungsfoto',en:'Application Photo'},price:39,
+   desc:{de:'Der erste Eindruck zählt. Professionelle Bewerbungsbilder für Lebensläufe, LinkedIn und berufliche Profile. Gemeinsam finden wir einen natürlichen Ausdruck, der Kompetenz und Persönlichkeit vermittelt.',en:'First impressions count. Professional application photos for CVs, LinkedIn and business profiles. Together we find a natural expression that conveys competence and personality.'},
+   inc:{de:['15 Minuten Fotoshooting','1 Outfit','Professionelle Lichtsetzung','2 professionell bearbeitete Bilder','Natürliche Hautretusche','Hochauflösende Dateien','Weboptimierte Versionen','Digitale Lieferung'],en:['15-minute photo shoot','1 outfit','Professional lighting','2 professionally edited photos','Natural skin retouching','High-resolution files','Web-optimised versions','Digital delivery']},
+   btn:{de:'Bewerbungsfoto anfragen',en:'Request application photo'}},
+  mini:{name:{de:'Mini Shooting',en:'Mini Shoot'},price:59,
+   desc:{de:'Ein kurzes und unkompliziertes Fotoshooting für neue Profilbilder, Social Media oder persönliche Erinnerungen.',en:'A short, easy-going photo shoot for new profile pictures, social media or personal memories.'},
+   inc:{de:['20 Minuten Fotoshooting','1 Person','1 Outfit','1 Location','3 professionell bearbeitete Bilder','Farbkorrektur','Natürliche Retusche','Digitale Lieferung in hoher Auflösung'],en:['20-minute photo shoot','1 person','1 outfit','1 location','3 professionally edited photos','Colour correction','Natural retouching','Digital delivery in high resolution']},
+   btn:{de:'Mini Shooting anfragen',en:'Request mini shoot'}},
+  portrait:{name:{de:'Portrait Shooting',en:'Portrait Shoot'},price:99,
+   desc:{de:'Authentische Porträts, die deine Persönlichkeit zeigen. Ob elegant, natürlich, modern oder kreativ – wir entwickeln gemeinsam einen Bildstil, der zu dir passt.',en:'Authentic portraits that show your personality. Elegant, natural, modern or creative – together we develop a look that suits you.'},
+   inc:{de:['45 Minuten Fotoshooting','1 Person','Bis zu 2 Outfits','Studio oder Outdoor','Unterstützung bei Posen und Ausdruck','8 professionell bearbeitete Bilder','Individuelle Farbgebung','Professionelle Hautretusche','Digitale Lieferung in hoher Auflösung'],en:['45-minute photo shoot','1 person','Up to 2 outfits','Studio or outdoor','Guidance on posing and expression','8 professionally edited photos','Individual colour grading','Professional skin retouching','Digital delivery in high resolution']},
+   btn:{de:'Portrait Shooting anfragen',en:'Request portrait shoot'}},
+  premium:{name:{de:'Premium Shooting',en:'Premium Shoot'},price:149,
+   desc:{de:'Ein individuelles Fotoshooting mit mehr Zeit für kreative Ideen, verschiedene Looks und besondere Lichtstimmungen. Ideal für Models, Künstler, persönliche Portfolios und hochwertigen Social-Media-Content.',en:'A tailored photo shoot with more time for creative ideas, different looks and special lighting moods. Ideal for models, artists, personal portfolios and high-quality social media content.'},
+   inc:{de:['75 Minuten Fotoshooting','1 Person','Bis zu 3 Outfits','Individuelle Konzeptbesprechung','Verschiedene Lichtstimmungen','Studio oder Outdoor','15 professionell bearbeitete Bilder','Erweiterte Bildretusche','Hochauflösende Dateien und Webversionen'],en:['75-minute photo shoot','1 person','Up to 3 outfits','Individual concept meeting','Different lighting moods','Studio or outdoor','15 professionally edited photos','Advanced retouching','High-resolution files and web versions']},
+   btn:{de:'Premium Shooting anfragen',en:'Request premium shoot'}},
+  paar:{name:{de:'Paarshooting',en:'Couple Shoot'},price:129,
+   desc:{de:'Eure Verbindung in natürlichen und emotionalen Bildern festgehalten. Ob frisch verliebt, verlobt oder seit Jahren zusammen – wir schaffen Erinnerungen, die bleiben.',en:'Your connection captured in natural, emotional pictures. Newly in love, engaged or together for years – we create memories that last.'},
+   inc:{de:['60 Minuten Fotoshooting','2 Personen','Bis zu 2 Outfits','Studio oder Outdoor','Unterstützung bei natürlichen Posen','12 professionell bearbeitete Bilder','Individuelle Farbgebung','Digitale Lieferung in hoher Auflösung'],en:['60-minute photo shoot','2 people','Up to 2 outfits','Studio or outdoor','Guidance on natural poses','12 professionally edited photos','Individual colour grading','Digital delivery in high resolution']},
+   btn:{de:'Paarshooting anfragen',en:'Request couple shoot'}},
+  familie:{name:{de:'Familienshooting',en:'Family Shoot'},price:149,
+   desc:{de:'Gemeinsame Momente, ehrliche Emotionen und kleine Augenblicke, die eure Familie besonders machen. In entspannter Atmosphäre entstehen natürliche und zeitlose Familienbilder.',en:'Shared moments, honest emotions and the little things that make your family special. In a relaxed atmosphere we create natural, timeless family pictures.'},
+   inc:{de:['60 Minuten Fotoshooting','Bis zu 5 Personen','Familienbilder und Einzelporträts','Verschiedene Gruppenkombinationen','Studio oder Outdoor nach Absprache','15 professionell bearbeitete Bilder','Professionelle Farbkorrektur','Digitale Lieferung in hoher Auflösung'],en:['60-minute photo shoot','Up to 5 people','Family photos and individual portraits','Different group combinations','Studio or outdoor, as agreed','15 professionally edited photos','Professional colour correction','Digital delivery in high resolution']},
+   btn:{de:'Familienshooting anfragen',en:'Request family shoot'}},
+  auto:{name:{de:'Automotive Shooting',en:'Automotive Shoot'},price:99,
+   desc:{de:'Dein Fahrzeug aus einer neuen Perspektive. Mit gezielter Lichtsetzung und kreativen Blickwinkeln bringen wir Design, Charakter und besondere Details deines Fahrzeugs zur Geltung.',en:'Your vehicle from a new perspective. With deliberate lighting and creative angles we bring out the design, character and special details of your car.'},
+   inc:{de:['45 Minuten Fotoshooting','1 Fahrzeug','1 Location','Aussenaufnahmen','Innenraumaufnahmen','Detailaufnahmen','10 professionell bearbeitete Bilder','Professionelle Farbgebung','Optimierte Versionen für Social Media'],en:['45-minute photo shoot','1 vehicle','1 location','Exterior shots','Interior shots','Detail shots','10 professionally edited photos','Professional colour grading','Versions optimised for social media']},
+   btn:{de:'Automotive Shooting anfragen',en:'Request automotive shoot'}},
+  event:{name:{de:'Eventfotografie',en:'Event Photography'},price:89,unit:'hour',hours:{min:2,max:12},
+   desc:{de:'Die wichtigsten Momente deiner Veranstaltung professionell festgehalten. Eine authentische fotografische Reportage voller Emotionen, Menschen und besonderer Details.',en:'The most important moments of your event, professionally captured. An authentic photo reportage full of emotion, people and special details.'},
+   fit:{de:['Geburtstage','Firmenveranstaltungen','Private Feiern','Taufen und Kommunionen','Konzerte','Vereinsveranstaltungen','Sportveranstaltungen'],en:['Birthdays','Corporate events','Private celebrations','Christenings and communions','Concerts','Club events','Sports events']},
+   inc:{de:['Fotografische Begleitung vor Ort','Professionelle Bildauswahl','Farb- und Belichtungskorrektur','Ca. 25–40 bearbeitete Bilder pro Stunde','Gruppenbilder','Spontane und emotionale Aufnahmen','Digitale Lieferung in hoher Auflösung'],en:['Photographic coverage on site','Professional photo selection','Colour and exposure correction','Approx. 25–40 edited photos per hour','Group photos','Candid and emotional shots','Digital delivery in high resolution']},
+   notes:{de:['Mindestbuchung: {minDur} / {minTotal}','Hochzeitsreportagen auf individuelle Anfrage.'],en:['Minimum booking: {minDur} / {minTotal}','Wedding reportage on individual request.']},
+   btn:{de:'Event anfragen',en:'Request event'}},
+  produkt:{name:{de:'Produktfotografie',en:'Product Photography'},price:15,from:true,unit:'image',minOrder:90,
+   desc:{de:'Professionelle Produktbilder für Onlineshops, Websites, Werbung und Social Media. Klare Details, präzise Farben und kontrollierte Lichtsetzung präsentieren deine Produkte hochwertig und ansprechend.',en:'Professional product photos for online shops, websites, advertising and social media. Crisp details, accurate colours and controlled lighting present your products at their best.'},
+   inc:{de:['Professionelle Produktbeleuchtung','Neutraler Hintergrund','Verschiedene Perspektiven nach Absprache','Farbkorrektur','Grundretusche und Staubentfernung','Hochauflösende Dateien','Weboptimierte Versionen','Nutzung für eigene Website und Social Media'],en:['Professional product lighting','Neutral background','Different angles as agreed','Colour correction','Basic retouching and dust removal','High-resolution files','Web-optimised versions','Use on your own website and social media']},
+   notes:{de:['Mindestauftrag: {minOrder}','Der Einstiegspreis gilt für einfache Produktaufnahmen. Aufwendige Inszenierungen und Spezialretuschen nach individueller Offerte.'],en:['Minimum order: {minOrder}','The starting price applies to simple product shots. Elaborate set-ups and special retouching are quoted individually.']},
+   btn:{de:'Produktfotografie anfragen',en:'Request product photography'}},
+  food:{name:{de:'Restaurant & Food',en:'Restaurant & Food'},price:199,from:true,
+   desc:{de:'Hochwertige Foodfotografie für Restaurants, Cafés, Hotels und Gastronomiebetriebe. Wir präsentieren deine Gerichte appetitlich, authentisch und passend zum Charakter deines Betriebs.',en:'High-quality food photography for restaurants, cafés, hotels and hospitality businesses. We present your dishes appetisingly, authentically and in keeping with the character of your venue.'},
+   inc:{de:['Bis zu 90 Minuten Fotoshooting vor Ort','Bis zu 5 vorbereitete Gerichte','Professionelle Lichtsetzung','Unterstützung bei der Präsentation','Detail- und Gesamtaufnahmen','15 professionell bearbeitete Bilder','Optimierung für Speisekarten','Optimierung für Websites und Social Media','Nutzung für eigene Unternehmenskommunikation'],en:['Up to 90 minutes of shooting on site','Up to 5 prepared dishes','Professional lighting','Help with presentation','Detail and overall shots','15 professionally edited photos','Optimised for menus','Optimised for websites and social media','Use in your own company communication']},
+   notes:{de:['Die Gerichte werden vom Betrieb bereitgestellt.'],en:['The dishes are provided by the venue.']},
+   btn:{de:'Food Shooting anfragen',en:'Request food shoot'}},
+  business:{name:{de:'Business & Content',en:'Business & Content'},price:189,from:true,
+   desc:{de:'Professioneller visueller Content für Unternehmen, Selbstständige und Marken. Bilder, die Vertrauen schaffen und dein Unternehmen authentisch präsentieren.',en:'Professional visual content for companies, freelancers and brands. Pictures that build trust and present your business authentically.'},
+   inc:{de:['Bis zu 60 Minuten Fotoshooting','Individuelle Konzeptbesprechung','1 Unternehmensstandort','Businessporträts oder Arbeitsaufnahmen','Detailaufnahmen und Atmosphäre','15 professionell bearbeitete Bilder','Hochauflösende Dateien','Weboptimierte Versionen','Nutzung für eigene Website und Social Media'],en:['Up to 60 minutes of shooting','Individual concept meeting','1 company location','Business portraits or work shots','Detail and atmosphere shots','15 professionally edited photos','High-resolution files','Web-optimised versions','Use on your own website and social media']},
+   notes:{de:['Grössere Teams und umfangreiche Werbekampagnen nach individueller Offerte.'],en:['Larger teams and extensive advertising campaigns are quoted individually.']},
+   btn:{de:'Business Shooting anfragen',en:'Request business shoot'}},
+
+  vocal:{name:{de:'Vocal Recording',en:'Vocal Recording'},price:70,unit:'hour',hours:{min:1,max:10},
+   desc:{de:'Professionelle Gesangs- und Sprachaufnahmen in persönlicher Studioatmosphäre. Gemeinsam arbeiten wir an deiner Performance, deinem Ausdruck und der bestmöglichen Aufnahmequalität.',en:'Professional vocal and voice recordings in a personal studio atmosphere. Together we work on your performance, your expression and the best possible recording quality.'},
+   fit:{de:['Rap und Hip-Hop','Trap','Pop und R&B','Gesang','Voice-over','Sprachaufnahmen'],en:['Rap and hip-hop','Trap','Pop and R&B','Singing','Voice-over','Spoken word']},
+   inc:{de:['Persönliche Betreuung durch den Produzenten','Professionelle Mikrofonaufnahme','Individuelles Mikrofon- und Kopfhörer-Setup','Unterstützung bei Timing und Performance','Aufnahme mehrerer Takes','Aufnahme von Doubles und Adlibs','Grober Vocal-Mix zur Vorschau','Export der aufgenommenen Audiospuren'],en:['Personal guidance from the producer','Professional microphone recording','Individual microphone and headphone set-up','Help with timing and performance','Recording of multiple takes','Recording of doubles and ad-libs','Rough vocal mix for preview','Export of the recorded audio tracks']},
+   notes:{de:['Mindestbuchung: {minDur}.','Finales Mixing und Mastering separat erhältlich.'],en:['Minimum booking: {minDur}.','Final mixing and mastering available separately.']},
+   btn:{de:'Recording anfragen',en:'Request recording'}},
+  mixing:{name:{de:'Mixing',en:'Mixing'},price:149,from:true,when:'delivery',
+   desc:{de:'Beim Mixing werden die einzelnen Tonspuren deines Songs klanglich aufeinander abgestimmt. Stimmen, Instrumente und Effekte erhalten ihren eigenen Platz im Gesamtbild. Das Ergebnis ist ein klarer, ausgewogener und druckvoller Sound.',en:'Mixing balances the individual tracks of your song. Vocals, instruments and effects each get their own place in the overall picture. The result is a clear, balanced and powerful sound.'},
+   inc:{de:['Lautstärkeabstimmung','Equalizing','Kompression','De-Essing','Vocal Processing','Hall und Delay','Panorama und Tiefenstaffelung','Grundlegende Tonhöhenkorrektur','2 Korrekturrunden','Export als hochwertige WAV-Datei'],en:['Level balancing','Equalising','Compression','De-essing','Vocal processing','Reverb and delay','Panning and depth','Basic pitch correction','2 rounds of revisions','Export as a high-quality WAV file']},
+   notes:{de:['Einstiegspreis für bis zu 15 Audiospuren und maximal 5 Minuten Songdauer.','Grössere Projekte nach individueller Offerte.'],en:['Starting price for up to 15 audio tracks and a song length of up to 5 minutes.','Larger projects are quoted individually.']},
+   btn:{de:'Mixing anfragen',en:'Request mixing'}},
+  mastering:{name:{de:'Mastering',en:'Mastering'},price:59,when:'delivery',
+   desc:{de:'Das Mastering ist der letzte klangliche Feinschliff deiner Produktion. Der fertige Mix wird hinsichtlich Lautstärke, Dynamik und Frequenzbalance optimiert, damit dein Song auf unterschiedlichen Wiedergabesystemen überzeugend klingt.',en:'Mastering is the final sonic polish of your production. The finished mix is optimised for loudness, dynamics and frequency balance, so your song sounds convincing on every playback system.'},
+   inc:{de:['Analyse des fertigen Stereo-Mixes','Frequenzoptimierung','Dynamikbearbeitung','Lautstärkeoptimierung','Kontrolle des Stereobildes','True-Peak-Kontrolle','Qualitätskontrolle','1 Korrekturrunde','WAV- und MP3-Export'],en:['Analysis of the finished stereo mix','Frequency optimisation','Dynamics processing','Loudness optimisation','Stereo image control','True-peak control','Quality check','1 round of revisions','WAV and MP3 export']},
+   notes:{de:['Voraussetzung ist ein fertig gemischter Song ohne störendes Clipping.'],en:['Requires a finished mix without disturbing clipping.']},
+   btn:{de:'Mastering anfragen',en:'Request mastering'}},
+  mixmaster:{name:{de:'Mixing & Mastering',en:'Mixing & Mastering'},price:189,from:true,when:'delivery',
+   desc:{de:'Die komplette klangliche Nachbearbeitung deines Songs. Vom Ausbalancieren der Einzelspuren bis zum finalen Master erhält deine Produktion einen einheitlichen und professionellen Klang.',en:'The complete sonic finishing of your song. From balancing the individual tracks to the final master, your production gets a consistent, professional sound.'},
+   inc:{de:['Vollständiges Mixing','Vocal Processing','EQ und Kompression','Kreative Effekte','Grundlegende Tonhöhenkorrektur','Finales Mastering','Streamingoptimierte Audiodateien','2 Korrekturrunden','WAV- und MP3-Export'],en:['Complete mixing','Vocal processing','EQ and compression','Creative effects','Basic pitch correction','Final mastering','Audio files optimised for streaming','2 rounds of revisions','WAV and MP3 export']},
+   notes:{de:['Einstiegspreis für bis zu 15 Audiospuren und maximal 5 Minuten Songdauer.'],en:['Starting price for up to 15 audio tracks and a song length of up to 5 minutes.']},
+   btn:{de:'Mix & Master anfragen',en:'Request mix & master'}},
+  recmix:{name:{de:'Recording + Mixing & Mastering',en:'Recording + Mixing & Mastering'},price:299,
+   desc:{de:'Du bringst deinen Beat und deinen Text mit. Wir kümmern uns gemeinsam um die Aufnahme und die komplette klangliche Bearbeitung deines Songs.',en:'You bring your beat and your lyrics. Together we take care of the recording and the complete sonic finishing of your song.'},
+   inc:{de:['2 Stunden Vocal Recording','Persönliche Betreuung','Aufnahme von Lead Vocals','Doubles und Adlibs','Auswahl der besten Takes','Grundlegende Vocal-Korrektur','Professionelles Mixing','Finales Mastering','2 Korrekturrunden','Fertiger Song als WAV und MP3'],en:['2 hours of vocal recording','Personal guidance','Recording of lead vocals','Doubles and ad-libs','Selection of the best takes','Basic vocal correction','Professional mixing','Final mastering','2 rounds of revisions','Finished song as WAV and MP3']},
+   notes:{de:['Gültig für einen Song mit maximal 5 Minuten und bis zu 15 Audiospuren.','Zusätzliche Aufnahmezeit {price:vocal} pro Stunde.','Beat-Lizenz nicht enthalten.'],en:['Valid for one song of up to 5 minutes and up to 15 audio tracks.','Additional recording time {price:vocal} per hour.','Beat licence not included.']},
+   btn:{de:'Komplettpaket anfragen',en:'Request complete package'}},
+  custom:{name:{de:'Custom Beat',en:'Custom Beat'},price:299,from:true,when:'delivery',
+   desc:{de:'Ein individuell produziertes Instrumental, abgestimmt auf deinen Stil, deine Stimme und deine musikalische Vision. Gemeinsam entwickeln wir den passenden Sound für dein nächstes Projekt.',en:'An individually produced instrumental, tailored to your style, your voice and your musical vision. Together we develop the right sound for your next project.'},
+   inc:{de:['Persönliche Konzeptbesprechung','Individuelle Musikproduktion','Eigene Melodien und Drum-Arrangements','Individuelle Songstruktur','Auswahl von Tempo und Tonart','Professioneller Instrumental-Mix','2 Korrekturrunden','WAV- und MP3-Dateien','Nicht-exklusive Nutzungslizenz gemäss Vereinbarung'],en:['Personal concept meeting','Individual music production','Original melodies and drum arrangements','Individual song structure','Choice of tempo and key','Professional instrumental mix','2 rounds of revisions','WAV and MP3 files','Non-exclusive usage licence as agreed']},
+   notes:{de:['Einzelspuren und erweiterte Nutzungsrechte auf Anfrage.'],en:['Stems and extended usage rights on request.']},
+   btn:{de:'Custom Beat anfragen',en:'Request custom beat'}},
+  exclusive:{name:{de:'Exclusive Beat',en:'Exclusive Beat'},price:599,from:true,when:'delivery',
+   desc:{de:'Eine individuelle Produktion mit exklusiver Lizenz für dein Musikprojekt. Der Beat wird nach Abschluss der Vereinbarung nicht erneut an andere Künstler lizenziert.',en:'An individual production with an exclusive licence for your music project. Once the agreement is concluded, the beat is not licensed to other artists again.'},
+   inc:{de:['Individuelle Beat-Produktion oder Auswahl aus verfügbaren Produktionen','Persönliche kreative Abstimmung','Professionelles Arrangement','Hochauflösende WAV-Datei','Separate Instrumentenspuren','3 Korrekturrunden','Schriftliche exklusive Lizenzvereinbarung'],en:['Individual beat production or a choice of available productions','Personal creative coordination','Professional arrangement','High-resolution WAV file','Separate instrument tracks','3 rounds of revisions','Written exclusive licence agreement']},
+   notes:{de:['Bestehende Lizenzen, Urheberrechte, Publishing und mögliche Umsatzbeteiligungen werden vor Vertragsabschluss transparent vereinbart.'],en:['Existing licences, copyrights, publishing and any revenue shares are agreed transparently before the contract is signed.']},
+   btn:{de:'Exclusive Beat anfragen',en:'Request exclusive beat'}},
+  song:{name:{de:'Komplette Songproduktion',en:'Full Song Production'},price:699,from:true,
+   desc:{de:'Von der ersten Idee bis zum fertigen Song. Wir begleiten dich durch den gesamten Produktionsprozess und entwickeln gemeinsam einen individuellen Sound, der zu dir als Künstler passt.',en:'From the first idea to the finished song. We guide you through the entire production process and develop an individual sound that suits you as an artist.'},
+   inc:{de:['Persönliche Projektbesprechung','Individuelle Beat-Produktion','Songstruktur und Arrangement','Kreative Unterstützung','Bis zu 3 Stunden Vocal Recording','Vocal Editing','Tonhöhen- und Timingkorrektur','Professionelles Mixing','Finales Mastering','3 Korrekturrunden','WAV- und MP3-Export'],en:['Personal project meeting','Individual beat production','Song structure and arrangement','Creative support','Up to 3 hours of vocal recording','Vocal editing','Pitch and timing correction','Professional mixing','Final mastering','3 rounds of revisions','WAV and MP3 export']},
+   notes:{de:['Lizenzbedingungen und Nutzungsrechte werden vor Projektbeginn individuell vereinbart.','Eine exklusive Beat-Lizenz ist nicht automatisch enthalten.'],en:['Licence terms and usage rights are agreed individually before the project starts.','An exclusive beat licence is not automatically included.']},
+   btn:{de:'Songproduktion anfragen',en:'Request song production'}},
+
+  artist:{name:{de:'Artist Package',en:'Artist Package'},price:449,
+   head:{de:'Dein Sound. Dein Look. Dein Release.',en:'Your sound. Your look. Your release.'},
+   desc:{de:'Musik und Fotografie aus einer Hand. Das Artist Package verbindet professionelle Musikproduktion mit hochwertigen Künstlerporträts und einem individuellen Single-Cover.',en:'Music and photography from a single source. The Artist Package combines professional music production with high-quality artist portraits and an individual single cover.'},
+   groups:[
+    {name:{de:'Musik',en:'Music'},de:['2 Stunden Vocal Recording','Persönliche Betreuung','Vocal Editing','Professionelles Mixing','Finales Mastering','2 Korrekturrunden','WAV- und MP3-Export'],en:['2 hours of vocal recording','Personal guidance','Vocal editing','Professional mixing','Final mastering','2 rounds of revisions','WAV and MP3 export']},
+    {name:{de:'Fotografie',en:'Photography'},de:['45 Minuten Artist Shooting','Bis zu 2 Outfits','Individuelles Lichtkonzept','8 professionell bearbeitete Künstlerporträts','Hochauflösende Bilder für Social Media und Promotion'],en:['45-minute artist shoot','Up to 2 outfits','Individual lighting concept','8 professionally edited artist portraits','High-resolution photos for social media and promotion']},
+    {name:{de:'Design',en:'Design'},de:['1 individuelles digitales Single-Cover auf Basis des Shootings','Professionelle Typografie','3000 × 3000 Pixel','1 Korrekturrunde'],en:['1 individual digital single cover based on the shoot','Professional typography','3000 × 3000 pixels','1 round of revisions']}],
+   notes:{de:['Für einen Song mit bereitgestelltem Instrumental. Beat-Lizenz und Musikdistribution sind nicht enthalten.'],en:['For one song with an instrumental you provide. Beat licence and music distribution are not included.']},
+   btn:{de:'Artist Package anfragen',en:'Request Artist Package'}}
+ }
+};
+/* ---- helpers for the price data ---- */
+const tl=o=>o==null?'':typeof o==='string'?o:(o[lang]!=null?o[lang]:o.de);
+const tla=o=>o?(o[lang]||o.de||[]):[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chf=n=>'CHF '+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'’')+'.–';
+const OI=OFFERS.items;
+const secOf=id=>id===OFFERS.signature.item?'sig':Object.keys(OFFERS.sections).find(s=>OFFERS.sections[s].cats.some(c=>c.items.includes(id)));
+const catOf=id=>{for(const s of Object.values(OFFERS.sections))for(const c of s.cats)if(c.items.includes(id))return c;return null};
+const UNIT={hour:{de:'Stunde',en:'hour'},image:{de:'Bild',en:'image'}};
+const dur=n=>lang==='en'?n+(n===1?' hour':' hours'):n+(n===1?' Stunde':' Stunden');
+const imgs=n=>lang==='en'?n+(n===1?' image':' images'):n+(n===1?' Bild':' Bilder');
+function priceLabel(it,lower){
+ const from=it.from?(lang==='en'?(lower?'from ':'From '):(lower?'ab ':'Ab ')):'';
+ return from+chf(it.price)+(it.unit?' / '+tl(UNIT[it.unit]):'');
+}
+const minTotal=it=>it.hours?it.hours.min*it.price:it.minOrder||it.price;
+function fill(s,it){
+ return String(s).replace(/\{(\w+)(?::(\w+))?\}/g,(m,k,a)=>{
+  if(k==='minDur'&&it&&it.hours)return dur(it.hours.min);
+  if(k==='minTotal'&&it)return chf(minTotal(it));
+  if(k==='minOrder'&&it&&it.minOrder)return chf(it.minOrder);
+  if(k==='extraImage')return chf(OFFERS.extraImage);
+  if(k==='price'&&a&&OI[a])return chf(OI[a].price);
+  return m});
+}
+function summary(it){
+ const xs=it.groups?it.groups.map(g=>tla(g)[0]):tla(it.inc).slice(0,3);
+ return xs.join(' · ');
+}
+
+/* ---- price lists ---- */
+const IC='<span class="inf" aria-hidden="true"><span class="ibr"><span class="ifc"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="1.35"/><path d="M12 11v6.6"/></svg></span></span></span>';
+let rowK=0;
+function rowHTML(id,cls){
+ const it=OI[id];rowK++;
+ return '<button type="button" class="prw'+(cls?' '+cls:'')+'" data-pid="'+id+'" aria-haspopup="dialog" style="--k:'+rowK+'" aria-label="'+esc(tl(it.name)+', '+priceLabel(it)+'. '+(lang==='en'?'Show details':'Details anzeigen'))+'"><span class="prn">'+esc(tl(it.name))+'</span><span class="prp">'+esc(priceLabel(it))+'</span>'+IC+'</button>';
+}
+function renderPrices(){
+ rowK=0;
+ $$('[data-prices]').forEach(el=>{
+  const S=OFFERS.sections[el.dataset.prices];
+  el.innerHTML=S.cats.map(c=>'<div class="pcat"><h3 class="pch">'+esc(tl(c.name))+'</h3><ul class="prl">'+c.items.map(id=>'<li>'+rowHTML(id)+'</li>').join('')+'</ul></div>').join('');
+ });
+ $$('[data-good]').forEach(el=>{
+  const G=OFFERS.sections.photo.good,open=el.classList.contains('open');
+  el.innerHTML='<div class="gzc"><button type="button" class="gz" aria-expanded="'+open+'" aria-controls="gzl"><span>'+esc(tl(G.name))+'</span>'+IC+'</button><div class="gzp" id="gzl" role="region"><div><ul>'+tla(G).map(s=>'<li>'+esc(fill(s))+'</li>').join('')+'</ul></div></div></div>';
+  el.querySelector('.gz').addEventListener('click',e=>{const b=e.currentTarget,o=!el.classList.contains('open');el.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));pressFx(b)});
+ });
+ $$('[data-sig]').forEach(el=>{
+  el.innerHTML='<div class="sig"><p class="sgl">'+esc(tl(OFFERS.signature.label))+'</p>'+rowHTML(OFFERS.signature.item,'sgr')+'</div>';
+ });
+ $$('.prw').forEach(b=>{
+  b.addEventListener('pointerdown',()=>b.classList.add('press'));
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>b.classList.remove('press')));
+  b.addEventListener('click',()=>{pressFx(b);setTimeout(()=>piOpen(b.dataset.pid,b),RM?0:140)});
+ });
+}
+function pressFx(b){
+ if(RM)return;const ic=b.querySelector('.inf');if(!ic)return;
+ const r=document.createElement('span');r.className='rp';ic.append(r);setTimeout(()=>r.remove(),700);
+}
+/* breathing only while the list is on screen */
+const pqIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('onscr',x.isIntersecting)),{rootMargin:'80px'}):null;
+$$('.pq').forEach(el=>{if(pqIO)pqIO.observe(el);else el.classList.add('onscr')});
+
+/* ---- info window ---- */
+const PI=$('pi'),pib=PI.querySelector('.pib'),pic=PI.querySelector('.pic'),pif=PI.querySelector('.pif');
+let piId=null,piBack=null,piTm=0;
+const CHK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3 3 6.6-7"/></svg>';
+const lst=a=>'<ul class="chk">'+a.map(s=>'<li>'+CHK+'<span>'+esc(s)+'</span></li>').join('')+'</ul>';
+function piRender(){
+ const it=OI[piId],en=lang==='en',sig=piId===OFFERS.signature.item,c=catOf(piId);
+ let h='<p class="pik">'+esc(sig?tl(OFFERS.signature.label):tl(c&&c.name))+'</p>';
+ h+='<h3 id="pit">'+esc(sig?tl(it.head):tl(it.name))+'</h3>';
+ h+='<p class="pip">'+(sig?'<span>'+esc(tl(it.name))+'</span> · ':'')+esc(priceLabel(it))+'</p>';
+ h+='<p class="pid">'+esc(tl(it.desc))+'</p>';
+ if(it.fit)h+='<h4>'+(en?'Ideal for':'Geeignet für')+'</h4><p class="pft">'+tla(it.fit).map(x=>'<span>'+esc(x)+'</span>').join(' <i>·</i> ')+'</p>';
+ h+='<h4>'+(en?'What’s included':'Das ist enthalten')+'</h4>';
+ if(it.groups)h+=it.groups.map(g=>'<p class="pgn">'+esc(tl(g.name))+'</p>'+lst(tla(g))).join('');
+ else h+=lst(tla(it.inc));
+ const notes=tla(it.notes).map(s=>fill(s,it));
+ if(it.from)notes.unshift(en?'Starting price. The final price is confirmed individually.':'Ab-Preis. Der finale Preis wird individuell bestätigt.');
+ if(notes.length)h+='<ul class="pnt">'+notes.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
+ pic.innerHTML=h;
+ pif.innerHTML='<button type="button" class="btn ch pbk"><span>'+esc(tl(it.btn))+'</span><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><p class="pnb">'+(en?'Non-binding request. Your appointment is confirmed personally.':'Unverbindliche Anfrage. Dein Termin wird persönlich bestätigt.')+'</p>';
+ pif.querySelector('.pbk').addEventListener('click',()=>{const id=piId;piClose(()=>openBook(id))});
+ PI.querySelector('.pix').setAttribute('aria-label',en?'Close':'Schliessen');
+}
+function piOpen(id,from){
+ if(!OI[id])return;
+ clearTimeout(piTm);piId=id;piBack=from||document.activeElement;
+ const s=secOf(id);PI.classList.toggle('mu',s==='music'||(s==='sig'&&view==='musik'));PI.classList.toggle('ph',!PI.classList.contains('mu'));
+ piRender();pic.scrollTop=0;pib.style.removeProperty('--dy');
+ PI.classList.remove('out','on','drag');PI.hidden=false;body.classList.add('sheet');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>PI.classList.add('on')));
+ setTimeout(()=>{const h=$('pit');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},RM?0:60);
+}
+function piClose(then){
+ if(PI.hidden)return;
+ PI.classList.remove('on','drag');PI.classList.add('out');
+ piTm=setTimeout(()=>{
+  PI.hidden=true;PI.classList.remove('out');pib.style.removeProperty('--dy');
+  if(then)then();else{if(bk.hidden&&lb.hidden)body.classList.remove('sheet');if(piBack&&piBack.focus)piBack.focus({preventScroll:true})}
+ },RM?0:330);
+}
+PI.querySelector('.pis').addEventListener('click',()=>piClose());
+PI.querySelector('.pix').addEventListener('click',()=>piClose());
+PI.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();piClose();return}
+ if(e.key!=='Tab')return;
+ const f=$$('button,a[href],[tabindex="0"]',pib).filter(x=>x.offsetParent!==null);if(!f.length)return;
+ const a=f[0],z=f[f.length-1];
+ if(e.shiftKey&&(document.activeElement===a||document.activeElement===$('pit'))){e.preventDefault();z.focus()}
+ else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+/* swipe the sheet down to close (phones) */
+const sheetMQ=matchMedia('(max-width: 700px)');
+let sy=null,sdy=0,st=0;
+pib.addEventListener('touchstart',e=>{
+ if(!sheetMQ.matches||e.touches.length>1)return;
+ const inContent=pic.contains(e.target);
+ if(inContent&&pic.scrollTop>0){sy=null;return}
+ if(pif.contains(e.target)){sy=null;return}
+ sy=e.touches[0].clientY;sdy=0;st=performance.now();
+},{passive:true});
+pib.addEventListener('touchmove',e=>{
+ if(sy===null)return;
+ const dy=e.touches[0].clientY-sy;
+ if(dy<=0&&!PI.classList.contains('drag')){return}
+ if(e.cancelable)e.preventDefault();
+ sdy=Math.max(0,dy);PI.classList.add('drag');pib.style.setProperty('--dy',sdy+'px');
+},{passive:false});
+pib.addEventListener('touchend',()=>{
+ if(sy===null)return;sy=null;
+ if(!PI.classList.contains('drag'))return;
+ const v=sdy/Math.max(1,performance.now()-st);
+ PI.classList.remove('drag');
+ if(sdy>110||v>.65)piClose();else pib.style.setProperty('--dy','0px');
+});
+
+/* ---- booking request ---- */
+const bk=$('bk'),form=$('bf'),pkg=$('pkg');
+const LEG={photo:'',event:'event',recording:'vocal',production:'custom',other:'other'};
 let bkBack=null;
-function mark(){chips.forEach(c=>c.classList.toggle('sel',c.querySelector('input').checked))}
-chips.forEach(c=>{const r=c.querySelector('input');r.addEventListener('change',mark);r.addEventListener('focus',()=>c.classList.add('fo'));r.addEventListener('blur',()=>c.classList.remove('fo'))});
+function pkgOptions(){
+ const v=pkg.value,en=lang==='en',order=view==='musik'?['music','photo']:['photo','music'];
+ let h='<option value="">'+(en?'Choose an offer…':'Angebot wählen…')+'</option>';
+ order.forEach(s=>{const S=OFFERS.sections[s];S.cats.forEach(c=>{h+='<optgroup label="'+esc(tl(S.name)+' · '+tl(c.name))+'">'+c.items.map(id=>'<option value="'+id+'">'+esc(tl(OI[id].name)+' · '+priceLabel(OI[id]))+'</option>').join('')+'</optgroup>'})});
+ const a=OFFERS.signature.item;
+ h+='<optgroup label="'+esc(tl(OFFERS.signature.label))+'"><option value="'+a+'">'+esc(tl(OI[a].name)+' · '+priceLabel(OI[a]))+'</option></optgroup>';
+ h+='<option value="other">'+(en?'Other request':'Andere Anfrage')+'</option>';
+ pkg.innerHTML=h;pkg.value=v;
+}
+const clampN=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v||a)));
+function est(it){
+ if(it.unit==='hour'){const h=clampN($('hrs').value,it.hours.min,it.hours.max);return{n:h,total:h*it.price,detail:dur(h)+' × '+chf(it.price)}}
+ if(it.unit==='image'){const n=clampN($('imgs').value,1,500);const raw=n*it.price;return{n,total:Math.max(it.minOrder||0,raw),detail:imgs(n)+' × '+chf(it.price)+(it.minOrder&&raw<it.minOrder?(lang==='en'?', minimum order ':', Mindestauftrag ')+chf(it.minOrder):'')}}
+ return null;
+}
+let lastPkg=null;
+function pkgSync(){
+ const id=pkg.value,it=OI[id],en=lang==='en',del=it&&it.when==='delivery';
+ if(id!==lastPkg){lastPkg=id;if(it&&it.hours)$('hrs').value=it.hours.min;if(it&&it.unit==='image')$('imgs').value=Math.max(1,Math.ceil((it.minOrder||it.price)/it.price))}
+ $('fhr').hidden=!(it&&it.unit==='hour');$('fim').hidden=!(it&&it.unit==='image');
+ $('ftm').hidden=!!del;$('time').required=!del;$('date').required=!del;
+ $('ldate').textContent=del?(en?'Preferred delivery date':'Gewünschtes Lieferdatum'):(en?'Preferred date *':'Wunschdatum *');
+ if(it&&it.hours){const h=$('hrs');h.min=it.hours.min;h.max=it.hours.max;h.value=clampN(h.value||it.hours.min,it.hours.min,it.hours.max)}
+ const ps=$('psum');
+ if(!it){ps.hidden=true;ps.innerHTML='';return}
+ const e=est(it);
+ let h='<div class="ps1"><b>'+esc(tl(it.name))+'</b><span>'+esc(priceLabel(it))+'</span></div><p class="ps2">'+esc(summary(it))+'</p>';
+ if(e)h+='<p class="ps3">'+(it.unit==='image'?(en?'Estimated minimum price':'Geschätzter Mindestpreis'):(en?'Estimated total':'Geschätzter Preis'))+': <b>'+chf(e.total)+'</b><span>'+esc(e.detail)+'</span></p>';
+ if(it.hours)h+='<p class="ps4">'+esc((en?'Minimum booking: ':'Mindestbuchung: ')+dur(it.hours.min))+'</p>';
+ if(it.from)h+='<p class="ps4">'+(en?'Starting price. The final price is confirmed individually.':'Ab-Preis. Der finale Preis wird individuell bestätigt.')+'</p>';
+ if(del)h+='<p class="ps4">'+(en?'Works online: no appointment needed, just tell me when you would like it delivered.':'Läuft online: kein Termin nötig, nenne einfach deinen Wunschtermin für die Lieferung.')+'</p>';
+ ps.innerHTML=h;ps.hidden=false;
+}
+pkg.addEventListener('change',()=>{pkgSync();$('fs').textContent=''});
+$$('.stp').forEach(s=>{const inp=s.querySelector('input');
+ s.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{inp.value=clampN((+inp.value||0)+ +b.dataset.d,+inp.min||1,+inp.max||500);pkgSync()}));
+ inp.addEventListener('input',pkgSync);inp.addEventListener('change',()=>{inp.value=clampN(inp.value,+inp.min||1,+inp.max||500);pkgSync()});
+});
 function openBook(svc){
- bkBack=document.activeElement;
- const r=svc&&form.querySelector('input[name=svc][value="'+svc+'"]');if(r){r.checked=true;mark()}
+ bkBack=document.activeElement&&document.activeElement!==document.body?document.activeElement:piBack;
+ pkgOptions();
+ const id=svc in LEG?LEG[svc]:svc;
+ pkg.value=(OI[id]||id==='other')?id:'';
+ pkgSync();
  $('fs').textContent='';bk.hidden=false;body.classList.add('sheet');setTimeout(()=>$('bkx').focus(),60);
 }
-function closeBook(){if(bk.hidden)return;bk.hidden=true;if(lb.hidden)body.classList.remove('sheet');if(bkBack&&bkBack.focus)bkBack.focus()}
-$$('[data-book]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openBook(b.dataset.book||(view==='musik'?'recording':view==='fotografie'?'photo':''))}));
+function closeBook(){if(bk.hidden)return;bk.hidden=true;if(lb.hidden&&PI.hidden)body.classList.remove('sheet');if(bkBack&&bkBack.focus)bkBack.focus({preventScroll:true})}
+$$('[data-book]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openBook(b.dataset.book||'')}));
 $$('[data-close]',bk).forEach(b=>b.addEventListener('click',closeBook));
 document.addEventListener('keydown',e=>{
+ if(!PI.hidden){if(e.key==='Escape')piClose();return}
  if(!lb.hidden){if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')lbShow(li-1);if(e.key==='ArrowRight')lbShow(li+1);return}
  if(!bk.hidden){if(e.key==='Escape')closeBook();return}
  if(!$('lg').hidden){if(e.key==='Escape')closeSh($('lg'));return}
  if(!$('im').hidden){if(e.key==='Escape')closeSh($('im'));return}
  if(!$('us').hidden){if(e.key==='Escape'&&!busyUp)closeSh($('us'));return}
- if(view==='start'&&!busy&&!e.target.closest('input,textarea')){if(e.key==='ArrowLeft')location.hash='fotografie';if(e.key==='ArrowRight')location.hash='musik'}
+ if(view==='start'&&!busy&&!e.target.closest('input,textarea,select')){if(e.key==='ArrowLeft')location.hash='fotografie';if(e.key==='ArrowRight')location.hash='musik'}
 });
 
 const pad=n=>String(n).padStart(2,'0');
@@ -1172,23 +1630,42 @@ $('yr').textContent=now.getFullYear();
 $('date').min=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
 $('date').addEventListener('input',()=>$('date').setCustomValidity(''));
 function valid(){
- const sel=form.querySelector('input[name=svc]:checked');
- if(!sel){$('fs').textContent=lang==='en'?'Please choose a service first.':'Bitte wähle zuerst einen Service.';chips[0].querySelector('input').focus();return false}
+ if(!pkg.value){$('fs').textContent=lang==='en'?'Please choose an offer first.':'Bitte wähle zuerst ein Angebot.';pkg.focus();return false}
  const d=$('date');d.setCustomValidity('');
  if(d.value&&d.value<d.min)d.setCustomValidity(lang==='en'?'Please choose a future date.':'Bitte ein zukünftiges Datum wählen.');
  return form.reportValidity();
 }
 function msg(){
- const de=lang==='de',sel=form.querySelector('input[name=svc]:checked');
- const d=new Date($('date').value+'T12:00:00').toLocaleDateString(de?'de-CH':'en-GB',{day:'numeric',month:'long',year:'numeric'});
- const v=id=>$(id).value.trim()||'–';
- return[de?'Hallo RB Studios, ich möchte einen Termin anfragen:':'Hi RB Studios, I would like to book a session:','',
-  'Service: '+sel.closest('.chip').querySelector('span').textContent,(de?'Termin: ':'Date: ')+d+', '+$('time').value,'Name: '+v('name'),'E-Mail: '+v('email'),(de?'Telefon: ':'Phone: ')+v('phone'),(de?'Nachricht: ':'Message: ')+v('details'),'',
-  de?'Bitte gib mir Bescheid, ob das passt.':'Please let me know if this works.'].join('\n');
+ const en=lang==='en',id=pkg.value,it=OI[id],v=x=>$(x).value.trim()||'–',del=it&&it.when==='delivery';
+ const dv=$('date').value,d=dv?new Date(dv+'T12:00:00').toLocaleDateString(en?'en-GB':'de-CH',{day:'numeric',month:'long',year:'numeric'}):'–';
+ let price=en?'by arrangement':'nach Absprache',extra=[];
+ if(it){
+  const e=est(it);
+  if(e&&it.unit==='hour'){price=(en?'approx. ':'ca. ')+chf(e.total)+' ('+e.detail+')';extra.push((en?'Duration: ':'Dauer: ')+dur(e.n))}
+  else if(e&&it.unit==='image'){price=(en?'from ':'ab ')+chf(e.total)+' ('+e.detail+')';extra.push((en?'Number of images: ':'Anzahl Bilder: ')+e.n)}
+  else price=priceLabel(it,true);
+  if(it.from)price+=en?' – final price confirmed individually':' – finaler Preis wird individuell bestätigt';
+ }
+ const L=[en?'Hello RB Studios':'Hallo RB Studios','',en?'I’m interested in the following offer:':'Ich interessiere mich für folgendes Angebot:','',
+  (en?'Offer: ':'Angebot: ')+(it?tl(it.name):(en?'Other request':'Andere Anfrage')),(en?'Price: ':'Preis: ')+price,...extra];
+ if(del)L.push((en?'Preferred delivery date: ':'Gewünschtes Lieferdatum: ')+d);
+ else L.push((en?'Preferred date: ':'Wunschdatum: ')+d,(en?'Time: ':'Uhrzeit: ')+v('time'));
+ L.push('Name: '+v('name'),(en?'Phone: ':'Telefon: ')+v('phone'),(en?'Email: ':'E-Mail: ')+v('email'),(en?'Message: ':'Nachricht: ')+v('details'),'',en?'I look forward to hearing from you.':'Ich freue mich auf deine Rückmeldung.');
+ return L.join('\n');
 }
 $('wa').addEventListener('click',e=>{if(!valid()){e.preventDefault();return}$('wa').href='https://wa.me/41768349300?text='+encodeURIComponent(msg());$('fs').textContent=lang==='en'?'WhatsApp opens with your message. Just press send.':'WhatsApp öffnet sich mit deiner Nachricht. Nur noch senden.'});
-$('ml').addEventListener('click',e=>{if(!valid()){e.preventDefault();return}$('ml').href='mailto:info@rbstudios.ch?subject='+encodeURIComponent('RB Studios: '+(lang==='en'?'Booking request':'Terminanfrage'))+'&body='+encodeURIComponent(msg());$('fs').textContent=lang==='en'?'Your email app opens with the request. Just press send.':'Dein E-Mail-Programm öffnet sich mit der Anfrage. Nur noch senden.'});
+$('ml').addEventListener('click',e=>{if(!valid()){e.preventDefault();return}const it=OI[pkg.value];$('ml').href='mailto:info@rbstudios.ch?subject='+encodeURIComponent('RB Studios: '+(lang==='en'?'Enquiry':'Anfrage')+(it?' – '+tl(it.name):''))+'&body='+encodeURIComponent(msg());$('fs').textContent=lang==='en'?'Your email app opens with the request. Just press send.':'Dein E-Mail-Programm öffnet sich mit der Anfrage. Nur noch senden.'});
 form.addEventListener('submit',e=>e.preventDefault());
+
+/* "Preise" in the page bar jumps to the price list of the page you are on */
+$('pnp').addEventListener('click',()=>{const t=$(view==='musik'?'preise-mu':'preise-ph');if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+
+/* search engines get the offers from the same data */
+(function(){const s=document.querySelector('script[type="application/ld+json"]');if(!s)return;try{const j=JSON.parse(s.textContent);j.makesOffer=Object.keys(OI).map(id=>{const it=OI[id],o={'@type':'Offer',name:it.name.de,description:it.desc.de,priceCurrency:'CHF',areaServed:'Subingen, Solothurn'};if(it.from||it.unit)o.priceSpecification={'@type':'UnitPriceSpecification',priceCurrency:'CHF',[it.from?'minPrice':'price']:it.price,...(it.unit?{unitText:it.unit==='hour'?'Stunde':'Bild'}:{})};else o.price=it.price;return o});s.textContent=JSON.stringify(j)}catch(e){}})();
+
+renderPrices();
+langHooks.push(()=>{renderPrices();if(!PI.hidden)piRender();if(!bk.hidden){pkgOptions();pkgSync()}else{pkgOptions();pkgSync()}});
+pkgOptions();pkgSync();
 
 /* owner login and uploads. The password is the door; saving itself only works with Roland's own Claude account (the page publishes a new version of itself). */
 const OWN='';

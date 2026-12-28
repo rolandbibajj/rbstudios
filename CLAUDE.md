@@ -21,13 +21,23 @@ The photography page is a white-walled gallery in eight themed rooms (`ROOMS` in
 
 A room can open with a big wall print (Wandbild): `<section class="mural" data-room="CAT" data-at="start">` inside `#gal` (Natur and Autos & Strassen also close with one, `data-at="end"`). Only very sharp landscape photos become Wandbilder (check them at 2400 px): a 1200 px file plus a 2400 px `-xl` file in `srcset`, made from the original upload and watermarked. Wandbilder are uncropped, numbered, and open in the lightbox. Current ones: Zu zweit (30), Erste Begegnung (34), Gipfel in den Wolken (47) and Tau (31, closing Natur), Der weisse Wolf (15), Im Licht (53, Audi) and Kehre (52, closing Autos & Strassen). "Blaue Stunde" (13) hangs on its own between the entrance and the gallery.
 
+## Prices (Preise)
+
+All 20 offers live in one object, `OFFERS`, at the top of the booking part of the script (search for `PREISE`). Change a price, a text or an inclusion there and it updates everywhere: the price lists, the info windows, the booking form (package picker, summary, estimates) and the WhatsApp/email text, plus the offers in the JSON-LD for search engines.
+- Each item: `name`, `price`, optional `from:true` (shown as "Ab"), `unit:'hour'|'image'`, `hours:{min,max}`, `minOrder`, `when:'delivery'` (online work: delivery date instead of an appointment), `desc`, `fit` (Geeignet für), `inc` (or `groups` for the Artist Package), `notes`, `btn`. Every text is `{de,en}`; German uses Swiss spelling (ss, never ß).
+- Notes can use `{minDur}`, `{minTotal}`, `{minOrder}`, `{extraImage}` and `{price:ID}` so prices are never typed twice.
+- Categories and order are in `OFFERS.sections`; the Artist Package (`OFFERS.signature`) shows on both pages; "Gut zu wissen" is `OFFERS.sections.photo.good`.
+- Rows show only name, price and the glowing ⓘ. A tap opens the info window (`#pi`: glass modal on desktop, bottom sheet that swipes down on phones). Its button closes it and opens the booking form with that package selected.
+- "Preise" in the page bar (`#pnp`) scrolls to the price list of the page you are on.
+- Careful with class names: the page already uses `.ic` (intro), `.vis` (old music cards) and `.ib` (lightbox buttons).
+
 ## Notes
 
 - Fonts load from Google Fonts. Everything else is in this repository.
 - The page still contains dormant login and upload code (`MODE='static'` turns it off and hides the Login link). GitHub Pages cannot run PHP, so uploads are done by adding files here.
 - The intro is a camera aperture: an SVG of six blades (`#intro .bl`) that the script turns open (`openIris`), with the RB seal and name animated in CSS before it.
 - The start screen is two rooms: the bright gallery (Fotografie, `#hp`) and the dark studio (Musik, `#hm`). They sit side by side on wide screens and one above the other on phones (`max-aspect-ratio:4/5`). On phones the gallery room takes 60% of the height (`seamStart()` in the script, `--s:60` in CSS), the framed photo is sized in `svh` so it never reaches the line between the rooms, the RB seal badge is hidden, and the record sits centred with a still tonearm. The badge never spins. Its framed slideshow (`#hp .sl`) and the one on the photography page (`#hero .sl`) must list the same photos in the same order. Each slide needs its real `width`/`height`: the frame takes that shape (portrait stays portrait, landscape stays landscape) and changes smoothly between slides. Never crop a photo into a frame of the other orientation.
-- Photography page order: entrance, Wandbild "Blaue Stunde" (13), gallery rooms (with their Wandbilder), "Über mich" (`#ueber`), shooting offers (the Event card shows the christening photo 37), steps, call to action. The about text uses only facts Roland has given; replace the lens photo there with a portrait of him when he sends one.
+- Photography page order: entrance, Wandbild "Blaue Stunde" (13), gallery rooms (with their Wandbilder), "Über mich" (`#ueber`), prices (`#preise-ph`), steps, call to action. Music page: entrance, prices (`#preise-mu`), Reinhören, steps, call to action. The about text uses only facts Roland has given; replace the lens photo there with a portrait of him when he sends one.
 - Impressum & Datenschutz open from the footer (`#im`). The Impressum still lacks Roland's street address: add it when he gives it. If a new outside service is added (fonts, embeds, analytics), add it to the privacy text.
 - Music page: the Spotify artist player loads only when tapped (`#spl`), for privacy and speed.
 - `img/og.jpg` (1200×630) is the picture shown when the link is shared.
